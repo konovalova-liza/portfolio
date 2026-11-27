@@ -1,0 +1,275 @@
+<!doctype html>
+<!-- TrashOut case. Shell: DESIGN.md §4.17 (unchanged). Body theme: §5.10, scope .trashout, styles in trashout.css.
+     Images are gray placeholders (.to-ph) at their final sizes until the WebP exports arrive. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TrashOut — Konovalova</title>
+<meta name="description" content="A mobile app that helps people sort household waste, with an eco-store built in.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%230a0a0a' d='M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Geist+Mono:wght@500&family=Lato:wght@400&display=swap">
+<link rel="stylesheet" href="trashout.css?v=20261127">
+<link rel="stylesheet" href="../../shared/type.css?v=20261127">
+<link rel="stylesheet" href="../../shared/components.css?v=20261127">
+<link rel="stylesheet" href="../shared/case.css?v=20261127">
+</head>
+<body class="case-trashout" data-totop="light">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 48 48"><path fill="currentColor" d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-ur" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+</svg>
+
+<a class="skip t-label" href="#main">Skip to content</a>
+
+<div class="ink case-hero">
+  <header class="top" id="hdr">
+    <div class="shell">
+      <a class="logo" href="../../" aria-label="Liza Konovalova, home" data-holo="md"><svg class="ico" aria-hidden="true"><use href="#i-logo"/></svg>Konovalova</a>
+      <nav aria-label="Primary"><ul class="pnav t-label">
+        <li><a href="../../#home">Home</a></li>
+        <li><a href="../../#works" aria-current="page">Work</a></li>
+        <li><a href="../../about/">About</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul></nav>
+      <div class="chip t-caption"><span class="lbl">Kyiv time</span><span class="t t-mono" data-time>9:41am</span><span class="sep">•</span><span class="dt t-mono" data-date>5 November, 2026</span></div>
+    </div>
+  </header>
+
+  <section class="shell intro" id="intro" aria-labelledby="intro-title">
+    <a class="back t-label" href="../../#works" data-holo="md"><svg class="ico" aria-hidden="true"><use href="#i-l"/></svg>All work</a>
+    <div><span class="eyebrow t-mono">Mobile app · Study project</span></div>
+    <h1 class="t-h1" id="intro-title" tabindex="-1">TrashOut</h1>
+    <p class="sum t-body">A mobile app that helps people sort household waste, with an eco-store built in.</p>
+    <ul class="tags t-body-sm" aria-label="Project facts">
+      <li><b class="t-mono">Role</b>UX/UI designer, end-to-end</li>
+      <li><b class="t-mono">Team</b>Solo</li>
+      <li><b class="t-mono">Year</b>2021</li>
+      <li><b class="t-mono">Platform</b>iOS &amp; Android</li>
+      <li><b class="t-mono">Status</b>Study project</li>
+    </ul>
+    <p class="ctx t-body">Waste sorting was catching on, but people kept getting stuck on the basics: what is recyclable, which category an item belongs to, where the nearest collection point is. The goal was an app that makes daily sorting easy and also lets people buy eco-friendly replacements.</p>
+  </section>
+</div>
+
+<main id="main" class="trashout">
+  <!-- Cover (ref 01): meta row, huge title over the B/W photo, subtitle across its right edge, instruments under it. -->
+  <section class="shell to-cover" aria-label="Cover">
+    <ul class="to-meta t-body-sm">
+      <li>UI/UX Design</li>
+      <li>Mobile App</li>
+      <li>Liza Konovalova</li>
+    </ul>
+    <div class="to-cover-grid">
+      <p class="to-hero-t">TrashOut</p>
+      <div class="to-cover-art">
+        <div class="to-ph to-ph--cover t-mono" role="img" aria-label="Hand holding a plastic bag, black and white photo"><span>photo: hand holding a plastic bag<br>830×744</span></div>
+        <p class="to-hero-sub">Garbage sorting</p>
+      </div>
+      <div class="to-tools">
+        <h2 class="to-h t-body">Instruments</h2>
+        <ul class="t-body-sm">
+          <li>Figma</li>
+          <li>Adobe XD</li>
+          <li>Miro</li>
+          <li>Maze</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- About + Approach (ref 01): three columns, then the wide cart photo with the approach text over its top. -->
+  <section class="shell to-sec to-about" aria-labelledby="about-h">
+    <div class="to-cols">
+      <h2 class="to-label" id="about-h">About</h2>
+      <p class="t-body to-measure">The main goal was to create an app that helps users with their daily waste sorting. The work also included designing an online eco-store inside the app.</p>
+      <h3 class="to-h t-body" id="approach-h">Approach</h3>
+    </div>
+    <div class="to-approach">
+      <div class="to-approach-text to-cols" aria-labelledby="approach-h">
+        <p class="t-body to-kw">CJM · User interviews · Analysis · Prototype</p>
+        <p class="t-body to-measure">First, I built a CJM from the pains and gains I found in the interviews. Then I analysed the market, built a prototype and tested it with users.</p>
+        <p class="t-body to-measure-sm">What I learned let me trace user patterns and design the first UI version of the app.</p>
+      </div>
+      <div class="to-ph to-ph--cart t-mono" role="img" aria-label="Shopping cart full of plastic waste, black and white photo"><span>photo: shopping cart with waste<br>1340×909</span></div>
+    </div>
+  </section>
+
+  <!-- Design process (ref 02): label, note at column 3, four equal columns. -->
+  <section class="shell to-sec" aria-labelledby="process-h">
+    <div class="to-cols4 to-head">
+      <h2 class="to-label" id="process-h">Design process</h2>
+      <p class="t-body to-col3">Built on the Double Diamond method.</p>
+    </div>
+    <ol class="to-process">
+      <li><h3 class="to-t-label">Study of the problem</h3><ul class="t-body"><li>Survey</li><li>Competitor analysis</li><li>5 in-depth interviews</li></ul></li>
+      <li><h3 class="to-t-label">Analysis of the collected data</h3><ul class="t-body"><li>Job stories</li><li>CJM</li><li>User flow</li><li>Information architecture</li></ul></li>
+      <li><h3 class="to-t-label">Search for ideas</h3><ul class="t-body"><li>Prototype</li><li>Usability testing in Maze</li><li>Kano model</li></ul></li>
+      <li><h3 class="to-t-label">Design</h3><ul class="t-body"><li>UI</li><li>UI kit</li></ul></li>
+    </ol>
+  </section>
+
+  <!-- CJM (ref 02): a real table; scrolls sideways below 1024. -->
+  <section class="shell to-sec" aria-labelledby="cjm-h">
+    <div class="to-head to-head--split">
+      <h2 class="to-label" id="cjm-h">Customer journey map</h2>
+      <p class="t-body to-cjm-intro">Based on the market analysis and in-depth interviews, I created a persona and a Customer Journey Map to capture the key pain points.</p>
+    </div>
+    <div class="to-cjm" tabindex="0" role="region" aria-labelledby="cjm-h">
+      <table class="t-body-sm">
+        <caption class="to-sr">Customer journey map: action, goals, pains and joy for six stages</caption>
+        <thead>
+          <tr><td></td><th scope="col">Search for information</th><th scope="col">Waste collection</th><th scope="col">Sorting</th><th scope="col">Recycling</th><th scope="col">Action history</th><th scope="col">Conscious consumption</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Action</th><td>Search apps and sites</td><td>Understand which waste is sorted and which is not</td><td>Understand what category the waste belongs to</td><td>Find the nearest point on the map</td><td>Find out if the waste has reached the recycling site</td><td>Look for news from the world of sorting</td></tr>
+          <tr><th scope="row">Goals</th><td>I'd like to support the waste sorting trend</td><td>I want to understand which waste can be recycled and which can't</td><td>I want to know where to give away clothes I no longer wear</td><td>I don't want to call a courier, so I don't spend money</td><td>I want to know where the waste goes after disposal</td><td>When I stop using plastic or paper, I want to know what to replace them with</td></tr>
+          <tr><th scope="row">Pains</th><td>No tutorial at the start of the app</td><td>I don't want to spend long in the app</td><td>Not every package type is covered; there are often disputed cases</td><td>Is a coffee cup plastic or paper?</td><td>I want financial compensation, like in Europe</td><td>What is going on in the world?</td></tr>
+          <tr><th scope="row">Joy</th><td>More and more people are getting interested</td><td>It's great when an app helps even a beginner figure it out</td><td>Waste can be stored compactly in bags on the balcony</td><td>It becomes a habit and a way of thinking</td><td>I feel like I'm helping the planet</td><td>It's great when you can donate to charity or another person</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Information architecture (ref 03): bin photo top right (bleeds off the right edge), IA tree over its lower part. -->
+  <section class="shell to-sec to-ia" aria-labelledby="ia-h">
+    <h2 class="to-label" id="ia-h">Information architecture</h2>
+    <div class="to-ia-art">
+      <div class="to-ph to-ph--ia-photo t-mono" role="img" aria-label="Plastic bag of waste on a windowsill, black and white photo"><span>photo: waste bag on windowsill<br>692×499</span></div>
+      <div class="to-ph to-ph--ia-tree t-mono" role="img" aria-label="Information architecture tree of the app"><span>image: IA tree<br>1290×550</span></div>
+    </div>
+  </section>
+
+  <!-- High-fidelity prototype (ref 03): eight screens in a full-bleed horizontal scroll strip. -->
+  <section class="shell to-sec" aria-labelledby="hifi-h">
+    <div class="to-head to-head--split to-head--center">
+      <h2 class="to-label" id="hifi-h">High-fidelity prototype</h2>
+      <p class="t-body">40+ screens</p>
+    </div>
+    <div class="to-strip" tabindex="0" role="region" aria-label="High-fidelity prototype, 8 screens, scrolls sideways">
+      <ul>
+        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="Reception point screen"><span>screen: reception point<br>168×364</span></div></li>
+        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="Sign in screen"><span>screen: sign in<br>168×364</span></div></li>
+        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="Categories screen"><span>screen: categories<br>168×364</span></div></li>
+        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="Waste card screen"><span>screen: waste card<br>168×364</span></div></li>
+        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="How to sort article screen"><span>screen: how-to-sort article<br>168×364</span></div></li>
+        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="Map screen"><span>screen: map<br>168×364</span></div></li>
+        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="Bag screen"><span>screen: bag<br>168×364</span></div></li>
+        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="Payment screen"><span>screen: payment<br>168×364</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Visual language (ref 04): full-bleed gradient band, outline "A" in Lato, five swatches in two offset rows. -->
+  <section class="to-sec to-font" aria-labelledby="font-h">
+    <div class="shell">
+      <div class="to-row3">
+        <h2 class="to-label" id="font-h">Visual language</h2>
+        <div class="to-spec">
+          <p class="to-spec-a" aria-hidden="true">A</p>
+          <p class="to-spec-name">Lato</p>
+        </div>
+      </div>
+      <div class="to-swatches">
+        <h3 class="to-sr">Palette</h3>
+        <ul class="to-sw-row">
+          <li class="to-sw to-sw--1"><span class="to-sr">#3B3949</span></li>
+          <li class="to-sw to-sw--2"><span class="to-sr">#747373</span></li>
+          <li class="to-sw to-sw--3"><span class="to-sr">#FFFFFF</span></li>
+        </ul>
+        <ul class="to-sw-row to-sw-row--2">
+          <li class="to-sw to-sw--4"><span class="to-sr">#C0C0C0</span></li>
+          <li class="to-sw to-sw--5"><span class="to-sr">#101112</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Designed screens (ref 04): splash in a phone frame, centred; three phones below. -->
+  <section class="shell to-sec" aria-labelledby="designed-h">
+    <div class="to-row3">
+      <h2 class="to-label" id="designed-h">Designed screens</h2>
+      <div class="to-phone"><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Splash screen"><span>screen: splash<br>260×562</span></div></div>
+    </div>
+    <ul class="to-phones">
+      <li class="to-phone"><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Sign in screen"><span>screen: sign in<br>260×562</span></div></li>
+      <li class="to-phone"><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Categories screen"><span>screen: categories<br>260×562</span></div></li>
+      <li class="to-phone"><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Product card screen"><span>screen: product card<br>260×562</span></div></li>
+    </ul>
+  </section>
+
+  <!-- Categories and waste card (ref 05): three screens at different heights. -->
+  <section class="shell to-sec" aria-labelledby="cat-h">
+    <h2 class="to-label" id="cat-h">Categories and waste card</h2>
+    <ul class="to-stagger to-stagger--cat">
+      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Waste card: clear plastic bottle"><span>screen: waste card<br>260×562</span></div></li>
+      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="How to sort plastic, article"><span>screen: how-to-sort article<br>260×562</span></div></li>
+      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Plastic categories list"><span>screen: plastic categories list<br>260×562</span></div></li>
+    </ul>
+  </section>
+
+  <!-- Scan (ref 05): wide photo flush left with the scanning phone on it; label mirrored right, result screen under it. -->
+  <section class="shell to-sec to-scan" aria-labelledby="scan-h">
+    <div class="to-scan-photo">
+      <div class="to-ph to-ph--scan t-mono" role="img" aria-label="Phone scanning a metal bottle held against the sunset"><span>photo + mockup: scanning<br>999×707</span></div>
+    </div>
+    <div class="to-scan-side">
+      <h2 class="to-label to-label--end" id="scan-h">Scan</h2>
+      <p class="t-body to-scan-text">Point the camera at packaging or a label, and the app suggests the waste type.</p>
+      <div class="to-ph to-ph--screen t-mono" role="img" aria-label="Scan result: metal bottle"><span>screen: scan result<br>260×562</span></div>
+    </div>
+  </section>
+
+  <!-- Map (ref 06): one phone frame, centred. -->
+  <section class="shell to-sec" aria-labelledby="map-h">
+    <div class="to-row3">
+      <h2 class="to-label" id="map-h">Map</h2>
+      <div class="to-phone"><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Map with a reception point"><span>screen: map with reception point<br>260×562</span></div></div>
+    </div>
+  </section>
+
+  <!-- Eco-store (ref 06): gradient band behind; four screens descending left to right. -->
+  <section class="shell to-sec to-eco" aria-labelledby="eco-h">
+    <h2 class="to-label" id="eco-h">Eco-store</h2>
+    <ul class="to-stagger to-stagger--eco">
+      <li><div class="to-ph to-ph--store t-mono" role="img" aria-label="Eco-store catalogue"><span>screen: store<br>240×809</span></div></li>
+      <li><div class="to-ph to-ph--eco t-mono" role="img" aria-label="Bag"><span>screen: bag<br>240×520</span></div></li>
+      <li><div class="to-ph to-ph--eco t-mono" role="img" aria-label="Delivery details form"><span>screen: delivery details<br>240×520</span></div></li>
+      <li><div class="to-ph to-ph--eco t-mono" role="img" aria-label="Bank card"><span>screen: bank card<br>240×520</span></div></li>
+    </ul>
+  </section>
+
+  <!-- More screens (ref 07): 3 + 4 screens, centred. -->
+  <section class="shell to-sec to-more" aria-labelledby="more-h">
+    <h2 class="to-label" id="more-h">More screens</h2>
+    <ul class="to-grid3">
+      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Waste card FAQ"><span>screen: waste card FAQ<br>260×562</span></div></li>
+      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Filter"><span>screen: filter<br>260×562</span></div></li>
+      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Reception point"><span>screen: reception point<br>260×562</span></div></li>
+    </ul>
+    <ul class="to-grid4">
+      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Order success"><span>screen: order success<br>260×562</span></div></li>
+      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Add card"><span>screen: add card<br>260×562</span></div></li>
+      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Profile"><span>screen: profile<br>260×562</span></div></li>
+      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Edit profile"><span>screen: edit profile<br>260×562</span></div></li>
+    </ul>
+  </section>
+</main>
+
+<section class="ink case-end" id="case-end" aria-label="Next">
+  <div class="shell">
+    <a class="cend-next" href="../../#works" data-holo="md"><span class="t t-h4"><svg class="ico l" aria-hidden="true"><use href="#i-l"/></svg>All work</span></a>
+    <a class="pill light arrow" href="../../#contact" data-holo="md">Start a conversation<span class="bd"><svg class="ico ur" aria-hidden="true"><use href="#i-ur"/></svg></span></a>
+  </div>
+</section>
+
+<script src="../shared/case.js?v=20261127"></script>
+<script src="../../shared/totop.js?v=20261127" defer></script>
+</body>
+</html>

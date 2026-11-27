@@ -1,0 +1,238 @@
+/* TrashOut case theme (DESIGN.md §5.10): pure-black case body that follows the Figma case ("Desktop - 5"), scoped to
+   cases/trashout/ only. Linked before shared/type.css, like nxp.css. The shell (header, intro sheet, end block) is untouched.
+   The body does not use the .cb-* components: it is the Figma composition (section labels with a vertical line, a cover,
+   staggered screens), so every block has its own .to-* rule. Layout widths come from the Figma frame (1440, content 1340);
+   compositions with offsets apply only at >=1024, below that everything is a stack or a 2-up grid. */
+
+/* tokens: --to-* (§5.10), used only on this page */
+.case-trashout{
+  --to-bg:#000000;
+  --to-text:#ffffff;
+  --to-text-2:rgba(255,255,255,.6);
+  --to-line:rgba(255,255,255,.3);
+  --to-ph:#262626;
+  --to-phone-line:#bfbfbf;
+  --to-band-peak:#2a2826;
+  --to-band:linear-gradient(180deg, var(--to-bg) 0, var(--to-band-peak) 50%, var(--to-bg) 100%);
+  --to-scrim:linear-gradient(180deg, rgba(0,0,0,.7) 0, rgba(0,0,0,0) 100%);
+  --to-sw-1:#3b3949; --to-sw-2:#747373; --to-sw-3:#ffffff; --to-sw-4:#c0c0c0; --to-sw-5:#101112;
+  --to-font-spec:"Lato", "Helvetica Neue", Arial, sans-serif;
+
+  /* type (case scale) */
+  --to-t-hero:3.5rem;          /* 56 → 96 (640) → 150 (1024) */
+  --to-t-sub:2rem;             /* 32 → 48 (1024) */
+  --to-t-label:1.25rem;        /* 20: section labels, process titles */
+  --to-t-spec:10rem;           /* 160 → 270 (1024) */
+
+  /* layout */
+  --to-sec:5rem;               /* gap between sections: 80 → 112 (768) → 200 (1024) */
+  --to-col-2:25%;              /* Figma columns on the 1340 content: column 2 starts at 337px */
+  --to-col-3:63%;              /* column 3 starts at 848px */
+  --to-label-line:2.75rem;     /* 44: the vertical line of a section label */
+  --to-screen-w:16.25rem;      /* 260 × 562 screens */
+  --to-eco-w:15rem;            /* 240 × 520 and 240 × 809 eco-store screens */
+  --to-hifi-w:10.5rem;         /* 168 × 364 strip screens */
+  --to-hifi-gap:1.75rem;       /* 28 */
+  --to-phone-r:2.25rem;        /* 36: phone frame outline */
+  --to-phone-pad:.75rem;
+  --to-swatch:3.125rem;        /* 50 */
+}
+@media (min-width:640px){.case-trashout{--to-t-hero:6rem}}
+@media (min-width:768px){.case-trashout{--to-sec:7rem}}
+@media (min-width:1024px){.case-trashout{--to-t-hero:9.375rem;--to-t-sub:3rem;--to-t-spec:16.875rem;--to-sec:12.5rem}}
+
+body.case-trashout{background:var(--to-bg)}
+body.case-trashout .skip:focus-visible{outline-color:var(--to-text)}
+
+main.trashout{
+  color-scheme:dark;
+  --background:var(--to-bg); --text:var(--to-text); --text-2:var(--to-text-2); --line:var(--to-line);
+  --ring-light:var(--to-text);       /* the global --accent ring is 3.8:1 on black */
+  color:var(--to-text);
+  padding-bottom:var(--to-sec);
+}
+/* resets at zero specificity, so every single-class rule below wins */
+:where(.trashout) :where(ul,ol){list-style:none;margin:0;padding:0}
+:where(.trashout) :where(h2,h3,p){margin:0}
+.to-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* shared pieces */
+.to-sec{padding-top:var(--to-sec)}
+.to-h{font-weight:500}
+.to-t-label{font-size:var(--to-t-label);font-weight:400;line-height:1.3}
+.to-measure{max-width:27.125rem}      /* 434: the Figma text column */
+.to-measure-sm{max-width:20rem}       /* 320 */
+.to-label{display:flex;align-items:center;gap:1.75rem;min-height:var(--to-label-line);font-size:var(--to-t-label);font-weight:400;line-height:1.3}
+.to-label::before{content:"";flex:none;align-self:stretch;width:1px;background:var(--to-text)}
+.to-label--end{flex-direction:row-reverse;justify-content:flex-start}   /* main-start is the right edge */
+@media (max-width:1023px){.to-label--end{flex-direction:row}}   /* stacked: the usual label, line on the left */
+.to-head{display:flex;flex-direction:column;gap:1.5rem;margin-bottom:3rem}
+@media (min-width:1024px){
+  .to-head{margin-bottom:9rem}
+  .to-head--split{flex-direction:row;justify-content:space-between;align-items:flex-start;gap:2.5rem}
+  .to-head--center{align-items:center;margin-bottom:3.5rem}
+}
+
+/* placeholders: neutral gray boxes at the final image sizes, labelled with their future content */
+.to-ph{display:grid;place-items:center;width:100%;background:var(--to-ph);color:var(--to-text-2);text-align:center;padding:1rem}
+.to-ph--cover{aspect-ratio:830/744}
+.to-ph--cart{aspect-ratio:1340/909}
+.to-ph--ia-photo{aspect-ratio:692/499}
+.to-ph--ia-tree{aspect-ratio:1290/550}
+.to-ph--hifi{width:var(--to-hifi-w);aspect-ratio:168/364;padding:.5rem}
+.to-ph--screen{width:var(--to-screen-w);max-width:100%;aspect-ratio:260/562}
+.to-ph--eco{width:var(--to-eco-w);max-width:100%;aspect-ratio:240/520}
+.to-ph--store{width:var(--to-eco-w);max-width:100%;aspect-ratio:240/809}
+.to-ph--scan{aspect-ratio:999/707}
+
+/* phone frame: 1px light-gray outline, 36px radius, around the screen */
+.to-phone{display:block;width:calc(var(--to-screen-w) + 2 * var(--to-phone-pad) + 2px);max-width:100%;padding:var(--to-phone-pad);border:1px solid var(--to-phone-line);border-radius:var(--to-phone-r)}
+.to-phone .to-ph{width:100%;border-radius:var(--r-card-sm)}
+/* screen lists: each item fills its cell and centres its screen, so a screen shrinks with a narrow cell instead of overflowing */
+.to-stagger>li,.to-grid3>li,.to-grid4>li{display:flex;justify-content:center;width:100%;min-width:0}
+
+/* columns: Figma's three text columns (0 / 337 / 848 px on 1340) */
+.to-cols{display:grid;gap:1.5rem}
+@media (min-width:1024px){
+  .to-cols{grid-template-columns:var(--to-col-2) calc(var(--to-col-3) - var(--to-col-2)) 1fr;gap:0}
+  .to-cols>*{padding-right:2rem}
+}
+.to-cols4{display:grid;gap:1.5rem}
+@media (min-width:1024px){.to-cols4{grid-template-columns:repeat(4,minmax(0,1fr))}.to-col3{grid-column:3/-1}}
+/* label left, one item centred on the page (Designed screens, Map, Visual language) */
+.to-row3{display:grid;gap:3rem;justify-items:center}
+.to-row3>.to-label{justify-self:start}
+@media (min-width:1024px){
+  .to-row3{grid-template-columns:1fr auto 1fr;align-items:start;gap:0}
+}
+
+/* 1 · Cover */
+.to-cover{padding-top:5rem}
+.to-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem}
+.to-cover-grid{display:grid;gap:1.5rem;margin-top:3rem}
+.to-hero-t,.to-hero-sub{font-weight:300;line-height:1;text-transform:uppercase;letter-spacing:0}
+.to-hero-t{font-size:var(--to-t-hero)}
+.to-hero-sub{font-size:var(--to-t-sub)}
+.to-cover-art{display:flex;flex-direction:column-reverse;gap:1.5rem}
+.to-tools ul{margin-top:1rem;display:grid;gap:.75rem}
+@media (min-width:1024px){
+  .to-cover-grid{grid-template-columns:var(--to-col-3) 1fr;gap:0;margin-top:7rem}
+  .to-hero-t{grid-column:1/-1;position:relative;z-index:var(--z-raised)}
+  .to-cover-art{display:block;position:relative;margin-top:-4.5rem;margin-right:1rem}
+  .to-hero-sub{position:absolute;left:64%;top:32%;white-space:nowrap;z-index:var(--z-raised)}
+  .to-tools{align-self:end;padding-left:.25rem}
+}
+
+/* 2 · About + Approach */
+.to-approach{margin-top:3rem;display:flex;flex-direction:column;gap:2rem}
+.to-kw{color:var(--to-text)}
+@media (min-width:1024px){
+  .to-about>.to-cols{align-items:start}
+  .to-approach{position:relative;display:block;margin-top:2rem}
+  .to-approach-text{position:absolute;inset:0 0 auto 0;z-index:var(--z-raised);padding:2.25rem 0 7rem;background:var(--to-scrim)}
+  .to-approach-text .to-kw{padding-left:1.75rem;max-width:14rem}
+}
+
+/* 3 · Design process */
+.to-process{display:grid;gap:3rem 1.5rem}
+.to-process h3{padding-bottom:.75rem;border-bottom:1px solid var(--to-text)}
+.to-process ul{display:grid;gap:1.125rem;margin-top:1.75rem}
+@media (min-width:640px){.to-process{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.to-process{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 4 · CJM table: no cell borders, 1px rules between rows; scrolls sideways below 1024 */
+.to-cjm-intro{max-width:25.3125rem}   /* 405 */
+.to-cjm{overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:.75rem;scrollbar-color:var(--to-line) transparent}
+.to-cjm:focus-visible{outline:2px solid var(--ring-light);outline-offset:2px}
+.to-cjm table{width:100%;min-width:60rem;border-collapse:collapse;table-layout:fixed}
+.to-cjm th,.to-cjm td{text-align:left;vertical-align:top;font-weight:400;padding:1.5rem 1.5rem 3.5rem 0}
+.to-cjm thead th{padding-block:0 1rem;color:var(--to-text)}
+.to-cjm thead td,.to-cjm tbody th{width:6rem}
+.to-cjm tbody tr{border-top:1px solid var(--to-line)}
+.to-cjm tbody th{color:var(--to-text)}
+.to-cjm tbody td{color:var(--to-text-2)}
+@media (min-width:1024px){.to-cjm{overflow:visible;padding-bottom:0}.to-cjm table{min-width:0}}
+
+/* 5 · Information architecture: photo top right, bleeding off the right edge; tree over its lower part */
+.to-ia-art{display:grid;gap:1.5rem;margin-top:3rem}
+@media (min-width:1024px){
+  .to-ia-art{display:block;margin-top:calc(-1 * var(--to-label-line));margin-right:calc(50% - 50vw)}
+  .to-ph--ia-photo{width:43.25rem;margin-left:auto}          /* 692 */
+  .to-ph--ia-tree{position:relative;z-index:var(--z-raised);width:auto;margin:-6rem 0 0 6.5rem;border:1px solid var(--to-line)}
+}
+
+/* 6 · High-fidelity strip: full bleed, first screen on the content edge, scrolls sideways */
+.to-strip{margin-inline:calc(50% - 50vw);overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:.75rem;scrollbar-color:var(--to-line) transparent}
+.to-strip:focus-visible{outline:2px solid var(--ring-light);outline-offset:-2px}
+.to-strip ul{display:flex;gap:var(--to-hifi-gap);width:max-content;padding-inline:1.25rem}
+/* the strip is 100vw wide, so the shell's content edge is (100vw - 88rem) / 2 + 2rem from it */
+@media (min-width:640px){.to-strip ul{padding-inline:max(2rem, calc((100vw - 88rem) / 2 + 2rem))}}
+.to-strip li{flex:none}
+
+/* 7 · Visual language: full-bleed gradient band, outline A, two offset rows of swatches */
+.to-font{margin-top:var(--to-sec);padding-block:5rem;background:var(--to-band)}
+.to-spec{position:relative;font-family:var(--to-font-spec);font-weight:400}
+.to-spec-a{font-size:var(--to-t-spec);line-height:1;color:transparent;-webkit-text-stroke:1px var(--to-text)}
+@supports not (-webkit-text-stroke:1px #fff){.to-spec-a{color:var(--to-text)}}
+.to-spec-name{font-size:.875rem;line-height:1.5;text-align:right}
+.to-swatches{display:grid;gap:2.5rem;margin-top:3rem}
+.to-sw-row{display:flex;flex-wrap:wrap;gap:2.5rem}
+.to-sw{width:var(--to-swatch);height:var(--to-swatch)}
+.to-sw--1{background:var(--to-sw-1)}.to-sw--2{background:var(--to-sw-2)}.to-sw--3{background:var(--to-sw-3)}
+.to-sw--4{background:var(--to-sw-4)}.to-sw--5{background:var(--to-sw-5)}
+@media (min-width:1024px){
+  .to-font{padding-block:9rem 8rem}
+  .to-spec-name{position:absolute;left:100%;bottom:1rem;margin-left:1.5rem}
+  .to-swatches{gap:6rem;margin-top:9rem}
+  .to-sw-row{margin-left:17%}
+  .to-sw-row--2{margin-left:var(--to-col-3)}
+}
+
+/* 8 · Designed screens: three phones below the splash */
+.to-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 1rem;margin-top:3rem;justify-items:center}
+@media (min-width:768px){.to-phones{grid-template-columns:repeat(3,minmax(0,auto));justify-content:center;gap:2rem}}
+@media (min-width:1024px){.to-phones{gap:7rem;margin-top:7rem}}
+
+/* 9 + 12 · staggered screens: offsets at >=1024 only; below, a 2-up grid */
+.to-stagger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 1rem;margin-top:3rem;justify-items:center}
+@media (min-width:768px){.to-stagger{gap:2rem}}
+@media (min-width:1024px){
+  .to-stagger{display:flex;justify-content:center;align-items:flex-start;margin-top:calc(-1 * var(--to-label-line))}
+  .to-stagger>li{width:auto;flex:0 1 var(--to-screen-w)}
+  .to-stagger--eco>li{flex-basis:var(--to-eco-w)}
+  .to-stagger--cat{gap:6rem}
+  .to-stagger--cat>li:nth-child(1){margin-top:21rem}
+  .to-stagger--cat>li:nth-child(2){margin-top:35rem}
+  .to-stagger--eco{gap:2.5rem;margin-left:6rem}
+  .to-stagger--eco>li:nth-child(1){margin-top:1rem}
+  .to-stagger--eco>li:nth-child(2){margin-top:13rem}
+  .to-stagger--eco>li:nth-child(3),.to-stagger--eco>li:nth-child(4){margin-top:47.75rem}
+}
+
+/* 10 · Scan: photo flush to the left viewport edge; mirrored label, text and result screen on the right */
+.to-scan{display:flex;flex-direction:column;gap:3rem}
+.to-scan-side{display:flex;flex-direction:column;gap:1.5rem}
+@media (max-width:1023px){.to-scan-side{order:-1}.to-scan-side .to-ph{align-self:center}}
+@media (min-width:1024px){
+  .to-scan{flex-direction:row;align-items:stretch;gap:7rem}
+  .to-scan-photo{flex:1;min-width:0;margin-left:calc(50% - 50vw);align-self:end}
+  .to-scan-side{flex:none;width:var(--to-screen-w)}
+  .to-scan-side .to-ph{margin-top:auto}
+  .to-scan-text{text-align:right}
+}
+
+/* 12 · Eco-store band */
+.to-eco{position:relative}
+.to-eco::before{content:"";position:absolute;top:var(--to-sec);left:calc(50% - 50vw);right:calc(50% - 50vw);height:43.75rem;background:var(--to-band);pointer-events:none}
+.to-eco>*{position:relative}
+
+/* 13 · More screens: 3 + 4, centred */
+.to-grid3,.to-grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 1rem;justify-items:center}
+.to-grid3{margin-top:3rem}
+.to-grid4{margin-top:1.5rem}
+@media (min-width:768px){.to-grid3,.to-grid4{gap:2rem}}
+@media (min-width:1024px){
+  .to-grid3,.to-grid4{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,var(--to-screen-w));justify-content:center;gap:4rem}
+  .to-grid3{margin-top:2.5rem}
+  .to-grid4{margin-top:6rem}
+}
