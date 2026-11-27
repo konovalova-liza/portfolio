@@ -24,7 +24,7 @@ How to read the doc:
 | D4 | Loader | The `000→100` loader stays. **Note:** it was not visible during the review; find the cause in Stage 3. | [§4.12](#412-loader), backlog #27 |
 | D5 | Band "I / Design / → / Ship" | The last word uses `--accent`. The words are temporary (placeholder; first word changed to "Research" on 2026-11-04). The pills are **static**: no hover, no cursor change, not links or buttons. | [§4.8](#48-band-research--design----ship) |
 | D6 | Theme | There is no dark theme. The page background is always light; dark only appears as `--ink` blocks (hero, case cards, footer, menu, loader). The **light variant of the hero and header is removed** from the system. | [§2.1](#21-colors), [§4.7](#47-header-with-clock), [§4.13](#413-hero) |
-| D7 | Contact modal (2026-11-04) | "Let's talk" opens a contact modal: Telegram and LinkedIn link pills, an "or send an email" divider, and a Name / Email / Message form sent via Formspree (demo mode while the endpoint is empty). States are shown strictly one at a time. `--error:#b42318` is approved as the error color. | [§4.9](#49-contact-modal), [§2.1](#21-colors) |
+| D7 | Contact modal (2026-11-04) | "Let's talk" opens a contact modal: Telegram and LinkedIn link pills, an "or send an email" divider, and a Name / Email / Message form sent via Formspree (demo mode while the endpoint is empty). **2026-11-27:** sent for real via Web3Forms; demo mode removed (§4.9). States are shown strictly one at a time. `--error:#b42318` is approved as the error color. | [§4.9](#49-contact-modal), [§2.1](#21-colors) |
 
 The technical rules T1–T11 below implement the decisions and close the v0 inconsistencies. None of them overrides D1–D6.
 
@@ -217,7 +217,7 @@ Not computable from tokens: any text over the hero photo. This needs a visual ch
 | `body` | Onest | 16 | `1` | 400 | 1.5 | 0 | paragraphs, case text (service panels, case summary and context), menu index |
 | `body-sm` | Onest | 14 | `.875` | 400 | 1.5 | 0 | card descriptions, tags and fact chips, stat captions, About note and toolkit, footer text and lists, loader line, form fields |
 | `label` | Onest | 14 | `.875` | 500 | 1.25 | 0 | buttons, pills, nav, links, rating, row index, carousel title, skip links, socials |
-| `caption` | Onest | 12 | `.75` | 400 | 1.4 | 0 | legal, header chip, form note and errors, demo note |
+| `caption` | Onest | 12 | `.75` | 400 | 1.4 | 0 | legal, header chip, form note and field errors |
 | `mono` | Geist Mono, uppercase, tabular | 12 | `.75` | 500 | 1.25 | `.025em` | eyebrow, clock, case meta, form labels, fact-chip labels, hero status bar, footer column heads, menu meta and buttons, loader counter, carousel kicker, "Next case" |
 
 ### 2.3 Spacing, scale and grid
@@ -463,24 +463,26 @@ Tokens refer to §2. Where a component's v0 values are unchanged, the section do
 - **Motion:** Entrance stagger `--stagger-list` (80ms), `--ease-spring`.
 
 ### 4.9 Contact modal
-Opened by every `[data-contact]` trigger ("Let's talk", "Contact", "Start a conversation"). D7.
+Opened by every `[data-contact]` trigger ("Let's talk", "Contact", "Start a conversation"). D7. **The modal lives on the homepage only.** The About page, every case page (end block, header Contact, menu "Start a conversation" and Contact) link to the site root with `#contact` (`../#contact`, `../../#contact`); the homepage opens the modal once the loader is done when the hash is `#contact`. So the form behaves identically from every entry point.
 
 - **Layout (top to bottom):**
   - Eyebrow `.mh .k` "Let's talk" + title `h2#mtitle`
   - `.mlinks`: two `.pill.light.arrow` links, **Telegram** and **LinkedIn**. They open in a new tab (`target="_blank" rel="noopener noreferrer"`) and carry a visually hidden "(opens in a new tab)". Grid `repeat(auto-fit,minmax(9rem,1fr))`, gap `.75rem`
   - Divider `.or` "or send an email": `.t-mono`, `--text-2`, lines `--line`
-  - Form: Name, Email, Message, plus honeypot `_gotcha` (off-screen, `tabindex="-1"`, `aria-hidden`) and hidden `_subject`
-  - Footer `.fb`: mode note (`--text-2`) + Send `.pill.dark.arrow`
+  - Form: Name, Email, Message, plus the honeypot checkbox `botcheck` (inside the off-screen `.hp`, `tabindex="-1"`, `aria-hidden`)
+  - Inline send error `p#ferr` (hidden unless `error`), directly above the footer
+  - Footer `.fb`: note "Goes straight to my inbox." (`--text-2`) + Send `.pill.dark.arrow`
 - **Spec:**
   - Scrim `rgba(17,17,17,.3)` + `--blur-overlay`. The scrim color is not a text color, so T1 does not apply; it is kept (v0)
   - Panel `--background`, `--r-card`, shadow per §2.4, max `32rem`; `max-height:calc(100dvh - 2rem)` with internal scroll on small screens
   - Fields: `--surface-soft` bg, `1px` `--border-ctl` border (3.52:1 on SS), `--r-ctl`, text `--text`
   - Kicker `.mh .k` and labels `.t-mono` in `--text-2`; title `.t-h4`; fields `.t-body-sm`; errors and the form note `.t-caption`; result headings `.t-h5` with `.t-body-sm` text
-- **Transport:** `FORM_ENDPOINT` constant at the top of the script.
-  - **Empty → demo mode:** simulated send of ~1000ms. Success by default; `?formstate=error` simulates a network error.
-  - **Set → Formspree:** `POST` `FormData` with `Accept: application/json`; 15s timeout → error.
-  - The recipient is configured in Formspree.
-  - A filled honeypot skips sending and shows success.
+- **Transport (2026-11-27): Web3Forms.** `FORM_ENDPOINT` = `https://api.web3forms.com/submit` and `FORM_KEY` (the access key, public by design) at the top of the homepage script.
+  - `POST` JSON (`Content-Type` and `Accept: application/json`): `access_key`, `name`, `email`, `message` (trimmed), `subject` "Portfolio: message from {name}", `from_name` "konovalova.store", `botcheck`.
+  - **Success only when the JSON response has `success:true`.** Anything else (non-JSON, `success:false`, HTTP error, network failure, 15s timeout via `AbortController`) is the error state.
+  - The recipient is set in the Web3Forms dashboard (allowed domains too; `localhost` must be allowed there for local tests).
+  - A ticked honeypot skips sending and shows success.
+  - No demo mode and no demo wording: the `?formstate=error` switch and both "Demo mode" notes are removed.
 - **States** (strictly one at a time, `mstate` = `idle | invalid | sending | success | error`):
 
   | State | View | What the user sees | a11y |
@@ -488,8 +490,8 @@ Opened by every `[data-contact]` trigger ("Let's talk", "Contact", "Start a conv
   | idle | form | Empty or kept values, no errors; Send enabled | — |
   | invalid | form | Errors under the failing fields, borders `--error`; focus on the first failing field | `aria-invalid`, `aria-describedby`; live: "N fields need attention." |
   | sending | form | Send `disabled` + `aria-busy`, label "Sending…", spinner replaces the arrow; fields `disabled` at opacity `.6`; no error text | live: "Sending your message…" |
-  | success | `#mok` | Badge (`--ink`), "Message sent", confirmation that it reached the inbox, Close. Demo mode adds a `.t-caption` note that nothing was delivered. Form is cleared | Focus on the heading; live: "Message sent." |
-  | error | `#merr` | Badge (`--surface` + `--error` icon), "Couldn't send", explanation, **Retry** (`.pill.dark`) + Telegram and LinkedIn (`.pill.outline`). Values are kept | Focus on the heading; live: "Couldn't send…" |
+  | success | `#mok` | Badge (`--ink`), "Message sent", confirmation that it reached the inbox, Close. Form is cleared | Focus on the heading; live: "Message sent." |
+  | error | form | **Inline** `p#ferr.t-body-sm` in `--error` above Send: "Couldn't send. Please write me on Telegram or email." with both words as links (underlined, same colour; Telegram opens in a new tab, email is `mailto:`). Fields re-enabled, values kept; Send enabled again, so sending again is the retry. Replaces the old `#merr` view (removed 2026-11-27) | Focus on the message (`tabindex="-1"`, no ring on programmatic focus); live: "Couldn't send. Please write me on Telegram or email." |
 
 - **Validation:**
 
@@ -502,7 +504,7 @@ Opened by every `[data-contact]` trigger ("Let's talk", "Contact", "Start a conv
   - Checked on **blur** once the field has been edited, and on **submit** (all fields).
   - While a field is invalid, typing re-checks it and clears the error as soon as it passes.
 - **Transitions:**
-  - Retry → sending (form view, kept values) → success or error.
+  - Error → Send again → sending (kept values) → success or error.
   - Closing keeps values unless the last state was success.
   - Reopening after success or error starts in idle.
 - **Motion:**
@@ -785,7 +787,7 @@ Every page: homepage, About, all case pages and the template (2026-11-13). One c
 - **Arrow badges rotate everywhere** with the case-card motion, none under reduced motion (§4.1).
 - **Contact pill** is never full width; it wraps below, left-aligned, at content width (§4.1).
 - **Footer bottom row** is one `space-between` row, © left, city right (§4.11).
-- **No demo wording in site chrome** (footer, header, menu, end blocks): no "Demo build", "demo", "preview". Case content (live demos inside cases) is exempt. The contact modal's "Demo mode" notes belong to the form logic (§4.9) and stay while `FORM_ENDPOINT` is empty, because they tell the visitor truthfully that nothing is delivered.
+- **No demo wording in site chrome** (footer, header, menu, end blocks): no "Demo build", "demo", "preview". Case content (live demos inside cases) is exempt. The contact modal has no demo wording either since it sends for real (2026-11-27, §4.9).
 - **Bottom edge is ink** on every page: `html` carries `--ink`, the page body `--background` (§4.11, §4.17).
 - **No new tokens.** These rules reuse existing values: `2.75rem` (the `.totop` size), `1.5rem` (spacing scale), `--dur-micro`, `--ease-hover`; `100lvh` is a unit already used by the hero grid.
 

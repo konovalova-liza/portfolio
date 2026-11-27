@@ -382,6 +382,10 @@ form input:focus,form textarea:focus{border-color:var(--text);background:var(--b
 form [aria-invalid="true"],form [aria-invalid="true"]:focus{border-color:var(--error)}
 form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
 .err{color:var(--error)}
+/* send failure, inline above Send (DESIGN.md §4.9): --error text, links underlined in the same colour */
+.ferr{color:var(--error)}
+.ferr a{text-decoration:underline;text-underline-offset:3px}
+.ferr:focus{outline:none}
 .err:empty{display:none}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .fb{margin-top:.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
@@ -670,27 +674,16 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
         <label><span class="t-mono">Name</span><input class="t-body-sm" id="f-name" name="name" autocomplete="name" placeholder="Your name" aria-describedby="e-name"><small class="err t-caption" id="e-name"></small></label>
         <label><span class="t-mono">Email</span><input class="t-body-sm" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" aria-describedby="e-email"><small class="err t-caption" id="e-email"></small></label>
         <label><span class="t-mono">Message</span><textarea class="t-body-sm" id="f-msg" name="message" rows="4" placeholder="A few words about the product, team and timeline." aria-describedby="e-message"></textarea><small class="err t-caption" id="e-message"></small></label>
-        <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-        <input type="hidden" name="_subject" value="Portfolio: new message">
-        <div class="fb"><small class="t-caption" id="fnote"></small><button class="pill dark arrow" type="submit" id="send" aria-busy="false"><span class="lbl">Send</span><span class="bd"><span class="spin" hidden></span><svg class="ico ur" aria-hidden="true"><use href="#i-ur"/></svg></span></button></div>
+        <div class="hp" aria-hidden="true"><label>Leave this box unchecked<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <p class="ferr t-body-sm" id="ferr" tabindex="-1" hidden>Couldn't send. Please write me on <a href="https://t.me/nvrfrgtlz" target="_blank" rel="noopener noreferrer">Telegram<span class="sr"> (opens in a new tab)</span></a> or <a href="mailto:bet.konovalova@gmail.com">email</a>.</p>
+        <div class="fb"><small class="t-caption" id="fnote">Goes straight to my inbox.</small><button class="pill dark arrow" type="submit" id="send" aria-busy="false"><span class="lbl">Send</span><span class="bd"><span class="spin" hidden></span><svg class="ico ur" aria-hidden="true"><use href="#i-ur"/></svg></span></button></div>
       </form>
     </div>
     <div class="ok" id="mok" hidden>
       <div class="bdg"><svg class="ico" aria-hidden="true"><use href="#i-logo"/></svg></div>
       <h2 class="t-h5" tabindex="-1">Message sent</h2>
       <p class="t-body-sm">Thanks, your message has been sent to my inbox. I'll reply to the email you left.</p>
-      <p class="demo t-caption" id="mdemo" hidden>Demo mode: this preview simulates sending, nothing was delivered.</p>
       <button class="pill dark" id="okClose">Close</button>
-    </div>
-    <div class="ok" id="merr" hidden>
-      <div class="bdg bad"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></div>
-      <h2 class="t-h5" tabindex="-1">Couldn't send</h2>
-      <p class="t-body-sm">Your message didn't go through. It's still here, so you can try again or reach me directly.</p>
-      <div class="acts">
-        <button class="pill dark" id="retry">Retry</button>
-        <a class="pill outline" href="https://t.me/nvrfrgtlz" target="_blank" rel="noopener noreferrer">Telegram<span class="sr"> (opens in a new tab)</span></a>
-        <a class="pill outline" href="https://www.linkedin.com/in/liza-konovalova-35927a20b" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
-      </div>
     </div>
     <p class="sr" id="mlive" role="status" aria-live="polite"></p>
   </div>
@@ -702,8 +695,8 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (function(){
-// Formspree endpoint, e.g. 'https://formspree.io/f/xxxxxxx' (recipient bet.konovalova@gmail.com is set in Formspree). Empty = demo mode.
-const FORM_ENDPOINT='';
+// Web3Forms (DESIGN.md §4.9): the access key is public by design; the recipient is set in the Web3Forms dashboard.
+const FORM_ENDPOINT='https://api.web3forms.com/submit',FORM_KEY='d49ef96f-1c73-41a1-87cb-fdf2cfed326f';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse=matchMedia('(pointer: coarse)').matches;
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
@@ -825,14 +818,11 @@ accRows.forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('ar
 
 /* ---------- contact modal: states idle | invalid | sending | success | error ---------- */
 const form=$('#form'),send=$('#send'),live=$('#mlive'),panel=$('#panel');
-const views={form:$('#mform'),success:$('#mok'),error:$('#merr')};
+const views={form:$('#mform'),success:$('#mok')},ferr=$('#ferr');
 const fields={name:$('#f-name'),email:$('#f-email'),message:$('#f-msg')};
-const demo=!FORM_ENDPOINT,demoError=new URLSearchParams(location.search).get('formstate')==='error';
-$('#fnote').textContent=demo?'Demo mode: nothing is delivered yet.':'Goes straight to my inbox.';
-$('#mdemo').hidden=!demo;
 let mstate='idle',opener=null;
 function setState(s,msg){mstate=s;const busy=s==='sending';
-  Object.entries(views).forEach(([k,el])=>el.hidden=k!==(s==='success'||s==='error'?s:'form'));
+  Object.entries(views).forEach(([k,el])=>el.hidden=k!==(s==='success'?'success':'form'));ferr.hidden=s!=='error';
   send.disabled=busy;send.setAttribute('aria-busy',String(busy));send.querySelector('.lbl').textContent=busy?'Sending…':'Send';
   send.querySelector('.spin').hidden=!busy;send.querySelector('.bd .ico').toggleAttribute('hidden',busy);
   Object.values(fields).forEach(f=>f.disabled=busy);
@@ -850,21 +840,22 @@ Object.entries(fields).forEach(([k,f])=>{
 async function submit(){
   const bad=Object.keys(fields).filter(k=>!check(k));
   if(bad.length){setState('invalid',bad.length===1?'1 field needs attention.':bad.length+' fields need attention.');fields[bad[0]].focus();return;}
-  const data=new FormData(form);
+  const name=fields.name.value.trim(),bot=form.elements.botcheck.checked;
+  const body={access_key:FORM_KEY,name,email:fields.email.value.trim(),message:fields.message.value.trim(),
+    subject:'Portfolio: message from '+name,from_name:'konovalova.store',botcheck:bot};
   if(panel.contains(document.activeElement))$('#mtitle').focus();
   setState('sending','Sending your message…');
   let ok=false;
   try{
-    if(data.get('_gotcha'))ok=true;
-    else if(demo){await new Promise(r=>setTimeout(r,1000));ok=!demoError;}
+    if(bot)ok=true; // honeypot ticked: a bot, show success without sending
     else{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
-      const r=await fetch(FORM_ENDPOINT,{method:'POST',body:data,headers:{Accept:'application/json'},signal:ctl.signal});clearTimeout(to);ok=r.ok;}
+      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:ctl.signal});
+      clearTimeout(to);const j=await r.json().catch(()=>null);ok=!!(j&&j.success===true);}
   }catch(e){ok=false;}
   if(ok){form.reset();clearErrors();setState('success','Message sent.');}
-  else setState('error',"Couldn't send. Your message is kept, you can retry.");
-  if(modal.classList.contains('open'))views[mstate].querySelector('h2').focus();}
+  else setState('error',"Couldn't send. Please write me on Telegram or email.");
+  if(modal.classList.contains('open'))(mstate==='success'?views.success.querySelector('h2'):ferr).focus();}
 form.addEventListener('submit',e=>{e.preventDefault();if(mstate!=='sending')submit();});
-$('#retry').addEventListener('click',()=>{if(mstate!=='sending')submit();});
 function setInert(on){['#main','#hdr','footer'].forEach(s=>{const el=$(s);if(el)el.inert=on;});}
 function openModal(){opener=document.activeElement;modal.classList.add('open');stopScroll();setInert(true);
   if(mstate==='success'||mstate==='error')setState('idle','');
