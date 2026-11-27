@@ -2,7 +2,8 @@
    cases/trashout/ only. Linked before shared/type.css, like nxp.css. The shell (header, intro sheet, end block) is untouched.
    The body does not use the .cb-* components: it is the Figma composition (section labels with a vertical line, a cover,
    staggered screens), so every block has its own .to-* rule. Layout widths come from the Figma frame (1440, content 1340);
-   compositions with offsets apply only at >=1024, below that everything is a stack or a 2-up grid. */
+   compositions with offsets apply only at >=1024, below that everything is a stack or a 2-up grid.
+   Images: assets/*.webp; each <img> takes its ratio from its width/height attributes (height:auto). */
 
 /* tokens: --to-* (§5.10), used only on this page */
 .case-trashout{
@@ -10,10 +11,12 @@
   --to-text:#ffffff;
   --to-text-2:rgba(255,255,255,.6);
   --to-line:rgba(255,255,255,.3);
-  --to-ph:#262626;
   --to-phone-line:#bfbfbf;
   --to-band-peak:#2a2826;
   --to-band:linear-gradient(180deg, var(--to-bg) 0, var(--to-band-peak) 50%, var(--to-bg) 100%);
+  /* font band (font-block export): #554444 → #262525; the top stop is transparent, so the band fades in from black
+     and ends in a hard edge into black, as in ref 04 */
+  --to-font-band:linear-gradient(180deg, #55444400 0, #262525 100%);
   --to-scrim:linear-gradient(180deg, rgba(0,0,0,.7) 0, rgba(0,0,0,0) 100%);
   --to-sw-1:#3b3949; --to-sw-2:#747373; --to-sw-3:#ffffff; --to-sw-4:#c0c0c0; --to-sw-5:#101112;
   --to-font-spec:"Lato", "Helvetica Neue", Arial, sans-serif;
@@ -31,8 +34,9 @@
   --to-label-line:2.75rem;     /* 44: the vertical line of a section label */
   --to-screen-w:16.25rem;      /* 260 × 562 screens */
   --to-eco-w:15rem;            /* 240 × 520 and 240 × 809 eco-store screens */
-  --to-hifi-w:10.5rem;         /* 168 × 364 strip screens */
-  --to-hifi-gap:1.75rem;       /* 28 */
+  --to-hifi-w:12.5rem;         /* <1024: middle strip screens 200px wide (edge screens 119/168 of it, same height) */
+  --to-hifi-gap:1.75rem;       /* 28, <1024 */
+  --to-u:calc(100vw / 1440);   /* >=1024 hi-fi strip: one px of the 1440 Figma frame, so the row scales with the window */
   --to-phone-r:2.25rem;        /* 36: phone frame outline */
   --to-phone-pad:.75rem;
   --to-swatch:3.125rem;        /* 50 */
@@ -73,21 +77,14 @@ main.trashout{
   .to-head--center{align-items:center;margin-bottom:3.5rem}
 }
 
-/* placeholders: neutral gray boxes at the final image sizes, labelled with their future content */
-.to-ph{display:grid;place-items:center;width:100%;background:var(--to-ph);color:var(--to-text-2);text-align:center;padding:1rem}
-.to-ph--cover{aspect-ratio:830/744}
-.to-ph--cart{aspect-ratio:1340/909}
-.to-ph--ia-photo{aspect-ratio:692/499}
-.to-ph--ia-tree{aspect-ratio:1290/550}
-.to-ph--hifi{width:var(--to-hifi-w);aspect-ratio:168/364;padding:.5rem}
-.to-ph--screen{width:var(--to-screen-w);max-width:100%;aspect-ratio:260/562}
-.to-ph--eco{width:var(--to-eco-w);max-width:100%;aspect-ratio:240/520}
-.to-ph--store{width:var(--to-eco-w);max-width:100%;aspect-ratio:240/809}
-.to-ph--scan{aspect-ratio:999/707}
+/* images: block, ratio from the width/height attributes */
+.to-img{display:block;width:100%;height:auto}
+.to-img--screen{width:var(--to-screen-w);max-width:100%}
+.to-img--eco,.to-img--store{width:var(--to-eco-w);max-width:100%}
 
 /* phone frame: 1px light-gray outline, 36px radius, around the screen */
 .to-phone{display:block;width:calc(var(--to-screen-w) + 2 * var(--to-phone-pad) + 2px);max-width:100%;padding:var(--to-phone-pad);border:1px solid var(--to-phone-line);border-radius:var(--to-phone-r)}
-.to-phone .to-ph{width:100%;border-radius:var(--r-card-sm)}
+.to-phone .to-img{border-radius:var(--r-card-sm)}
 /* screen lists: each item fills its cell and centres its screen, so a screen shrinks with a narrow cell instead of overflowing */
 .to-stagger>li,.to-grid3>li,.to-grid4>li{display:flex;justify-content:center;width:100%;min-width:0}
 
@@ -157,20 +154,29 @@ main.trashout{
 .to-ia-art{display:grid;gap:1.5rem;margin-top:3rem}
 @media (min-width:1024px){
   .to-ia-art{display:block;margin-top:calc(-1 * var(--to-label-line));margin-right:calc(50% - 50vw)}
-  .to-ph--ia-photo{width:43.25rem;margin-left:auto}          /* 692 */
-  .to-ph--ia-tree{position:relative;z-index:var(--z-raised);width:auto;margin:-6rem 0 0 6.5rem;border:1px solid var(--to-line)}
+  .to-img--ia-photo{width:43.25rem;margin-left:auto}          /* 692 */
+  /* the tree export is transparent, so the photo shows through it as in Figma */
+  .to-img--ia-tree{position:relative;z-index:var(--z-raised);width:calc(100% - 6.5rem);margin:-6rem 0 0 6.5rem}
 }
 
-/* 6 · High-fidelity strip: full bleed, first screen on the content edge, scrolls sideways */
+/* 6 · High-fidelity strip. <1024: full-bleed horizontal scroll, middle screens --to-hifi-w, the cropped edge screens
+   (01, 08: 119 × 364 in Figma) at the same height; heights are set, widths follow each export's ratio. >=1024: no scroll; one row exactly 100vw wide, 01 flush to the left
+   window edge and 08 to the right, sized in --to-u (1px of the 1440 frame), gaps from space-between (~28u). */
 .to-strip{margin-inline:calc(50% - 50vw);overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:.75rem;scrollbar-color:var(--to-line) transparent}
 .to-strip:focus-visible{outline:2px solid var(--ring-light);outline-offset:-2px}
-.to-strip ul{display:flex;gap:var(--to-hifi-gap);width:max-content;padding-inline:1.25rem}
-/* the strip is 100vw wide, so the shell's content edge is (100vw - 88rem) / 2 + 2rem from it */
-@media (min-width:640px){.to-strip ul{padding-inline:max(2rem, calc((100vw - 88rem) / 2 + 2rem))}}
+.to-strip ul{display:flex;gap:var(--to-hifi-gap);width:max-content}
 .to-strip li{flex:none}
+/* every screen shares one height (364 in Figma) and takes its width from its own ratio: exports 02 and 07 are 334px,
+   not 336, wide, so a fixed width would make them taller than the rest */
+.to-proto{display:block;width:auto;height:calc(var(--to-hifi-w) * 364 / 168)}
+@media (min-width:1024px){
+  .to-strip{overflow:visible;padding-bottom:0}
+  .to-strip ul{width:100vw;justify-content:space-between;gap:0}
+  .to-proto{height:calc(364 * var(--to-u))}
+}
 
 /* 7 · Visual language: full-bleed gradient band, outline A, two offset rows of swatches */
-.to-font{margin-top:var(--to-sec);padding-block:5rem;background:var(--to-band)}
+.to-font{margin-top:var(--to-sec);padding-block:5rem;background:var(--to-font-band)}
 .to-spec{position:relative;font-family:var(--to-font-spec);font-weight:400}
 .to-spec-a{font-size:var(--to-t-spec);line-height:1;color:transparent;-webkit-text-stroke:1px var(--to-text)}
 @supports not (-webkit-text-stroke:1px #fff){.to-spec-a{color:var(--to-text)}}
@@ -212,14 +218,20 @@ main.trashout{
 /* 10 · Scan: photo flush to the left viewport edge; mirrored label, text and result screen on the right */
 .to-scan{display:flex;flex-direction:column;gap:3rem}
 .to-scan-side{display:flex;flex-direction:column;gap:1.5rem}
-@media (max-width:1023px){.to-scan-side{order:-1}.to-scan-side .to-ph{align-self:center}}
+@media (max-width:1023px){.to-scan-side{order:-1}.to-scan-side .to-img{align-self:center}}
 @media (min-width:1024px){
   .to-scan{flex-direction:row;align-items:stretch;gap:7rem}
   .to-scan-photo{flex:1;min-width:0;margin-left:calc(50% - 50vw);align-self:end}
   .to-scan-side{flex:none;width:var(--to-screen-w)}
-  .to-scan-side .to-ph{margin-top:auto}
+  .to-scan-side .to-img{margin-top:auto}
   .to-scan-text{text-align:right}
 }
+
+/* scan photo with the scanning screen on it: the phone sits where the Figma composite has it (bezel box at 31.1% / 4.65%,
+   31.2% wide, a 1% black bezel); radii are elliptical percentages of the 36px Figma corner, so the frame scales with the photo */
+.to-scan-art{position:relative}
+.to-phone--scan{position:absolute;left:31.1%;top:4.65%;width:31.2%;padding:1%;border:0;background:var(--to-bg);border-radius:11.5% / 5.6%}
+.to-phone--scan .to-img{border-radius:8.2% / 3.8%}
 
 /* 12 · Eco-store band */
 .to-eco{position:relative}

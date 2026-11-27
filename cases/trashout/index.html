@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- TrashOut case. Shell: DESIGN.md §4.17 (unchanged). Body theme: §5.10, scope .trashout, styles in trashout.css.
-     Images are gray placeholders (.to-ph) at their final sizes until the WebP exports arrive. -->
+     Images: assets/*.webp (cwebp), sizes and alts from ~/Documents/trashout_screens/IMAGES-trashout.md. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -44,7 +44,7 @@
 
   <section class="shell intro" id="intro" aria-labelledby="intro-title">
     <a class="back t-label" href="../../#works" data-holo="md"><svg class="ico" aria-hidden="true"><use href="#i-l"/></svg>All work</a>
-    <div><span class="eyebrow t-mono">Mobile app · Study project</span></div>
+    <div><span class="eyebrow t-mono">Mobile app</span></div>
     <h1 class="t-h1" id="intro-title" tabindex="-1">TrashOut</h1>
     <p class="sum t-body">A mobile app that helps people sort household waste, with an eco-store built in.</p>
     <ul class="tags t-body-sm" aria-label="Project facts">
@@ -52,7 +52,6 @@
       <li><b class="t-mono">Team</b>Solo</li>
       <li><b class="t-mono">Year</b>2021</li>
       <li><b class="t-mono">Platform</b>iOS &amp; Android</li>
-      <li><b class="t-mono">Status</b>Study project</li>
     </ul>
     <p class="ctx t-body">Waste sorting was catching on, but people kept getting stuck on the basics: what is recyclable, which category an item belongs to, where the nearest collection point is. The goal was an app that makes daily sorting easy and also lets people buy eco-friendly replacements.</p>
   </section>
@@ -69,7 +68,7 @@
     <div class="to-cover-grid">
       <p class="to-hero-t">TrashOut</p>
       <div class="to-cover-art">
-        <div class="to-ph to-ph--cover t-mono" role="img" aria-label="Hand holding a plastic bag, black and white photo"><span>photo: hand holding a plastic bag<br>830×744</span></div>
+        <img class="to-img to-img--cover" src="assets/to-cover.webp" alt="Hand holding a plastic bag of sorted waste" width="1660" height="1488" fetchpriority="high">
         <p class="to-hero-sub">Garbage sorting</p>
       </div>
       <div class="to-tools">
@@ -97,7 +96,7 @@
         <p class="t-body to-measure">First, I built a CJM from the pains and gains I found in the interviews. Then I analysed the market, built a prototype and tested it with users.</p>
         <p class="t-body to-measure-sm">What I learned let me trace user patterns and design the first UI version of the app.</p>
       </div>
-      <div class="to-ph to-ph--cart t-mono" role="img" aria-label="Shopping cart full of plastic waste, black and white photo"><span>photo: shopping cart with waste<br>1340×909</span></div>
+      <img class="to-img to-img--cart" src="assets/to-cart.webp" alt="Shopping cart full of packaging waste" width="2400" height="1629" loading="lazy" decoding="async">
     </div>
   </section>
 
@@ -141,8 +140,8 @@
   <section class="shell to-sec to-ia" aria-labelledby="ia-h">
     <h2 class="to-label" id="ia-h">Information architecture</h2>
     <div class="to-ia-art">
-      <div class="to-ph to-ph--ia-photo t-mono" role="img" aria-label="Plastic bag of waste on a windowsill, black and white photo"><span>photo: waste bag on windowsill<br>692×499</span></div>
-      <div class="to-ph to-ph--ia-tree t-mono" role="img" aria-label="Information architecture tree of the app"><span>image: IA tree<br>1290×550</span></div>
+      <img class="to-img to-img--ia-photo" src="assets/to-ia-photo.webp" alt="Bag of plastic waste on a windowsill" width="1384" height="998" loading="lazy" decoding="async">
+      <img class="to-img to-img--ia-tree" src="assets/to-ia.webp" alt="Information architecture: sorting, map, profile, shop and courier branches from the main page" width="2400" height="1004" loading="lazy" decoding="async">
     </div>
   </section>
 
@@ -152,16 +151,18 @@
       <h2 class="to-label" id="hifi-h">High-fidelity prototype</h2>
       <p class="t-body">40+ screens</p>
     </div>
-    <div class="to-strip" tabindex="0" role="region" aria-label="High-fidelity prototype, 8 screens, scrolls sideways">
+    <!-- >=1024: one row exactly 100vw wide, edge to edge; 01 and 08 are cropped screens, flush to the window edges.
+         <1024: a horizontal scroll strip. -->
+    <div class="to-strip" tabindex="0" role="region" aria-label="High-fidelity prototype, 8 screens">
       <ul>
-        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="Reception point screen"><span>screen: reception point<br>168×364</span></div></li>
-        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="Sign in screen"><span>screen: sign in<br>168×364</span></div></li>
-        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="Categories screen"><span>screen: categories<br>168×364</span></div></li>
-        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="Waste card screen"><span>screen: waste card<br>168×364</span></div></li>
-        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="How to sort article screen"><span>screen: how-to-sort article<br>168×364</span></div></li>
-        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="Map screen"><span>screen: map<br>168×364</span></div></li>
-        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="Bag screen"><span>screen: bag<br>168×364</span></div></li>
-        <li><div class="to-ph to-ph--hifi t-mono" role="img" aria-label="Payment screen"><span>screen: payment<br>168×364</span></div></li>
+        <li><img class="to-proto to-proto--edge" src="assets/to-proto-01.webp" alt="High-fidelity prototype screen 1 of 8" width="238" height="728" loading="lazy" decoding="async"></li>
+        <li><img class="to-proto" src="assets/to-proto-02.webp" alt="High-fidelity prototype screen 2 of 8" width="334" height="728" loading="lazy" decoding="async"></li>
+        <li><img class="to-proto" src="assets/to-proto-03.webp" alt="High-fidelity prototype screen 3 of 8" width="336" height="728" loading="lazy" decoding="async"></li>
+        <li><img class="to-proto" src="assets/to-proto-04.webp" alt="High-fidelity prototype screen 4 of 8" width="336" height="728" loading="lazy" decoding="async"></li>
+        <li><img class="to-proto" src="assets/to-proto-05.webp" alt="High-fidelity prototype screen 5 of 8" width="336" height="728" loading="lazy" decoding="async"></li>
+        <li><img class="to-proto" src="assets/to-proto-06.webp" alt="High-fidelity prototype screen 6 of 8" width="336" height="728" loading="lazy" decoding="async"></li>
+        <li><img class="to-proto" src="assets/to-proto-07.webp" alt="High-fidelity prototype screen 7 of 8" width="334" height="728" loading="lazy" decoding="async"></li>
+        <li><img class="to-proto to-proto--edge" src="assets/to-proto-08.webp" alt="High-fidelity prototype screen 8 of 8" width="238" height="728" loading="lazy" decoding="async"></li>
       </ul>
     </div>
   </section>
@@ -195,12 +196,12 @@
   <section class="shell to-sec" aria-labelledby="designed-h">
     <div class="to-row3">
       <h2 class="to-label" id="designed-h">Designed screens</h2>
-      <div class="to-phone"><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Splash screen"><span>screen: splash<br>260×562</span></div></div>
+      <div class="to-phone"><img class="to-img" src="assets/to-splash.webp" alt="Splash screen with sign in and sign up" width="520" height="1122" loading="lazy" decoding="async"></div>
     </div>
     <ul class="to-phones">
-      <li class="to-phone"><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Sign in screen"><span>screen: sign in<br>260×562</span></div></li>
-      <li class="to-phone"><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Categories screen"><span>screen: categories<br>260×562</span></div></li>
-      <li class="to-phone"><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Product card screen"><span>screen: product card<br>260×562</span></div></li>
+      <li class="to-phone"><img class="to-img" src="assets/to-signin.webp" alt="Sign in with phone, password and social login" width="520" height="1122" loading="lazy" decoding="async"></li>
+      <li class="to-phone"><img class="to-img" src="assets/to-categories.webp" alt="Waste categories: plastic, paper, metal" width="514" height="1122" loading="lazy" decoding="async"></li>
+      <li class="to-phone"><img class="to-img" src="assets/to-product.webp" alt="Eco-store product card: bamboo toothbrush" width="514" height="1122" loading="lazy" decoding="async"></li>
     </ul>
   </section>
 
@@ -208,21 +209,24 @@
   <section class="shell to-sec" aria-labelledby="cat-h">
     <h2 class="to-label" id="cat-h">Categories and waste card</h2>
     <ul class="to-stagger to-stagger--cat">
-      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Waste card: clear plastic bottle"><span>screen: waste card<br>260×562</span></div></li>
-      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="How to sort plastic, article"><span>screen: how-to-sort article<br>260×562</span></div></li>
-      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Plastic categories list"><span>screen: plastic categories list<br>260×562</span></div></li>
+      <li><img class="to-img to-img--screen" src="assets/to-waste-card.webp" alt="Waste card: clear plastic bottle, recyclable, where to throw it" width="494" height="1072" loading="lazy" decoding="async"></li>
+      <li><img class="to-img to-img--screen" src="assets/to-article.webp" alt="Guide: why and how to sort plastic" width="500" height="1084" loading="lazy" decoding="async"></li>
+      <li><img class="to-img to-img--screen" src="assets/to-plastic-list.webp" alt="Plastic subcategories list" width="530" height="1150" loading="lazy" decoding="async"></li>
     </ul>
   </section>
 
   <!-- Scan (ref 05): wide photo flush left with the scanning phone on it; label mirrored right, result screen under it. -->
   <section class="shell to-sec to-scan" aria-labelledby="scan-h">
     <div class="to-scan-photo">
-      <div class="to-ph to-ph--scan t-mono" role="img" aria-label="Phone scanning a metal bottle held against the sunset"><span>photo + mockup: scanning<br>999×707</span></div>
+      <div class="to-scan-art">
+        <img class="to-img" src="assets/to-scan-bg.webp" alt="Hand holding a metal bottle against the sunset" width="1998" height="1414" loading="lazy" decoding="async">
+        <div class="to-phone to-phone--scan"><img class="to-img" src="assets/to-scan.webp" alt="Scanning screen: point the camera at packaging" width="584" height="1264" loading="lazy" decoding="async"></div>
+      </div>
     </div>
     <div class="to-scan-side">
       <h2 class="to-label to-label--end" id="scan-h">Scan</h2>
       <p class="t-body to-scan-text">Point the camera at packaging or a label, and the app suggests the waste type.</p>
-      <div class="to-ph to-ph--screen t-mono" role="img" aria-label="Scan result: metal bottle"><span>screen: scan result<br>260×562</span></div>
+      <img class="to-img to-img--screen" src="assets/to-scan-result.webp" alt="Scan result: metal bottle, confirm or try again" width="520" height="1124" loading="lazy" decoding="async">
     </div>
   </section>
 
@@ -230,7 +234,7 @@
   <section class="shell to-sec" aria-labelledby="map-h">
     <div class="to-row3">
       <h2 class="to-label" id="map-h">Map</h2>
-      <div class="to-phone"><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Map with a reception point"><span>screen: map with reception point<br>260×562</span></div></div>
+      <div class="to-phone"><img class="to-img" src="assets/to-map.webp" alt="Map of reception points with a point card" width="520" height="1124" loading="lazy" decoding="async"></div>
     </div>
   </section>
 
@@ -238,10 +242,10 @@
   <section class="shell to-sec to-eco" aria-labelledby="eco-h">
     <h2 class="to-label" id="eco-h">Eco-store</h2>
     <ul class="to-stagger to-stagger--eco">
-      <li><div class="to-ph to-ph--store t-mono" role="img" aria-label="Eco-store catalogue"><span>screen: store<br>240×809</span></div></li>
-      <li><div class="to-ph to-ph--eco t-mono" role="img" aria-label="Bag"><span>screen: bag<br>240×520</span></div></li>
-      <li><div class="to-ph to-ph--eco t-mono" role="img" aria-label="Delivery details form"><span>screen: delivery details<br>240×520</span></div></li>
-      <li><div class="to-ph to-ph--eco t-mono" role="img" aria-label="Bank card"><span>screen: bank card<br>240×520</span></div></li>
+      <li><img class="to-img to-img--store" src="assets/to-store.webp" alt="Eco-store catalog with bonus balance" width="480" height="1618" loading="lazy" decoding="async"></li>
+      <li><img class="to-img to-img--eco" src="assets/to-bag.webp" alt="Shopping bag with quantities and bonuses" width="480" height="1038" loading="lazy" decoding="async"></li>
+      <li><img class="to-img to-img--eco" src="assets/to-delivery.webp" alt="Delivery details form" width="474" height="1038" loading="lazy" decoding="async"></li>
+      <li><img class="to-img to-img--eco" src="assets/to-bank-card.webp" alt="Saved bank card" width="484" height="1046" loading="lazy" decoding="async"></li>
     </ul>
   </section>
 
@@ -249,15 +253,15 @@
   <section class="shell to-sec to-more" aria-labelledby="more-h">
     <h2 class="to-label" id="more-h">More screens</h2>
     <ul class="to-grid3">
-      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Waste card FAQ"><span>screen: waste card FAQ<br>260×562</span></div></li>
-      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Filter"><span>screen: filter<br>260×562</span></div></li>
-      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Reception point"><span>screen: reception point<br>260×562</span></div></li>
+      <li><img class="to-img to-img--screen" src="assets/to-more-01.webp" alt="Waste card with FAQ" width="520" height="1124" loading="lazy" decoding="async"></li>
+      <li><img class="to-img to-img--screen" src="assets/to-more-02.webp" alt="Map filter by waste and point type" width="520" height="1124" loading="lazy" decoding="async"></li>
+      <li><img class="to-img to-img--screen" src="assets/to-more-03.webp" alt="Reception point details and working hours" width="520" height="1124" loading="lazy" decoding="async"></li>
     </ul>
     <ul class="to-grid4">
-      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Order success"><span>screen: order success<br>260×562</span></div></li>
-      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Add card"><span>screen: add card<br>260×562</span></div></li>
-      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Profile"><span>screen: profile<br>260×562</span></div></li>
-      <li><div class="to-ph to-ph--screen t-mono" role="img" aria-label="Edit profile"><span>screen: edit profile<br>260×562</span></div></li>
+      <li><img class="to-img to-img--screen" src="assets/to-more-04.webp" alt="Order placed confirmation" width="520" height="1124" loading="lazy" decoding="async"></li>
+      <li><img class="to-img to-img--screen" src="assets/to-more-05.webp" alt="Add a bank card" width="520" height="1124" loading="lazy" decoding="async"></li>
+      <li><img class="to-img to-img--screen" src="assets/to-more-06.webp" alt="Profile menu" width="520" height="1124" loading="lazy" decoding="async"></li>
+      <li><img class="to-img to-img--screen" src="assets/to-more-07.webp" alt="Edit profile" width="520" height="1124" loading="lazy" decoding="async"></li>
     </ul>
   </section>
 </main>

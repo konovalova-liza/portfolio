@@ -1140,22 +1140,22 @@ The TrashOut case (`cases/trashout/`, added 2026-11-27) is a port of the finishe
 
 **How it differs from GAAPT / NXP (§5.8, §5.9).** The body does **not** use the `.cb-*` components: the Figma case has its own language (section labels with a vertical line, a cover with a huge title over a photo, staggered screens, a CJM table, a type specimen), so every block has its own `.to-*` rule. The case is not rewritten: copy comes verbatim from `~/Documents/trashout_screens/trashout-copy.md`, layout from `LAYOUT-trashout.md` and `ref/*.png`.
 
-**Images:** gray placeholder boxes for now (`.to-ph`, `role="img"` + `aria-label`, a visible mono label with the future content and its Figma size, e.g. "screen: waste card · 260×562"). They take their size from `width` + `aspect-ratio`, so each WebP replaces its box 1:1.
+**Images** (2026-11-27, v2): 34 WebP files in `cases/trashout/assets/`, made with cwebp 1.5.0 (`-q 94 -m 6 -sharp_yuv -af`, max 2400px wide, each ≤ 300 KB; `to-cover` and `to-cart` needed `-q 92` / `-q 90` to fit). Sources, names and alts: `~/Documents/trashout_screens/IMAGES-trashout.md`. Every `<img>` has `width`/`height` attributes (the file's pixel size) and takes its ratio from them (`.to-img`: `width:100%; height:auto`, or a token width); `loading="lazy" decoding="async"` on all but the cover (`fetchpriority="high"`). Total 1,924 KB; first load at 1440 ≈ 620 KB (cover, cart, fonts, CSS/JS). The scanning screen `to-scan.webp` is the screen area cut from `scanning-screen@2x` (584 × 1264 at 2x; that file is the whole Figma composite), laid over `to-scan-bg.webp` in a coded frame.
 
-**Tokens** (on `.case-trashout`, used only on this page). Contrast ratios are on `#000` / `--to-ph` / `--to-band-peak`.
+**Tokens** (on `.case-trashout`, used only on this page). Contrast ratios are on `#000` / `--to-font-band` bottom (`#262525`) / `--to-band-peak`.
 
 | Token | Value | Where / why |
 |---|---|---|
 | `--to-bg` | `#000000` | Body background, as in Figma |
-| `--to-text` | `#ffffff` | Primary text, label lines, process rules. 21 / 15.1 / 14.7 |
-| `--to-text-2` | `rgba(255,255,255,.6)` | Secondary text: CJM cells, placeholder labels. 7.4 / 6.4 / 6.3. The minimum for any text in `main` |
-| `--to-line` | `rgba(255,255,255,.3)` | CJM row rules, IA tree placeholder outline, scrollbars. Decorative |
-| `--to-ph` | `#262626` | Placeholder boxes: neutral gray, visible on black |
+| `--to-text` | `#ffffff` | Primary text, label lines, process rules. 21 / 15.2 / 14.7 |
+| `--to-text-2` | `rgba(255,255,255,.6)` | Secondary text: CJM cells. 7.4 / 6.4 / 6.3. The minimum for any text in `main` |
+| `--to-line` | `rgba(255,255,255,.3)` | CJM row rules, scrollbars. Decorative |
 | `--to-phone-line` | `#bfbfbf` | Phone frame outline (Figma's light-gray 1px frame). Decorative |
 | `--to-band-peak` | `#2a2826` | The warm dark gray at the middle of the Figma bands (LAYOUT spec; the ref raster reads ~`#211f1f`) |
-| `--to-band` | `linear-gradient(180deg, --to-bg, --to-band-peak 50%, --to-bg)` | Full-bleed band behind "Visual language" and behind the eco-store screens (`::before`, 43.75rem tall) |
-| `--to-scrim` | `linear-gradient(180deg, rgba(0,0,0,.7), transparent)` | Behind the Approach text laid over the top of the cart photo (≥1024), so the text never depends on the photo |
-| `--to-sw-1` … `--to-sw-5` | `#3b3949` `#747373` `#ffffff` `#c0c0c0` `#101112` | App palette swatches. **Sampled from `ref/04` (a downscaled PNG), because `export/` was empty; re-sample from the export before freezing** |
+| `--to-band` | `linear-gradient(180deg, --to-bg, --to-band-peak 50%, --to-bg)` | Full-bleed band behind the eco-store screens (`::before`, 43.75rem tall) |
+| `--to-font-band` | `linear-gradient(180deg, #55444400 0, #262525 100%)` | Full-bleed "Visual language" band, colours confirmed from `font-block.png`: `#554444` at the top, `#262525` at the bottom. The export fades in from black (its alpha ramps from 0), so the top stop is `#554444` at alpha 0; the bottom is a hard edge into black, as in ref 04 |
+| `--to-scrim` | `linear-gradient(180deg, rgba(0,0,0,.7), transparent)` | Behind the Approach text laid over the top of the cart photo (≥1024). Measured on `to-cart.webp` (brightest photo pixel behind every glyph box, scrim composited): worst 5.59:1 at 1024, 5.76:1 at 1440 and 1920. Passes AA, so unchanged |
+| `--to-sw-1` … `--to-sw-5` | `#3b3949` `#747373` `#ffffff` `#c0c0c0` `#101112` | App palette swatches, confirmed from `font-block.png` (2026-11-27) |
 | `--to-font-spec` | `"Lato", "Helvetica Neue", Arial, sans-serif` | The app font, only in the "Visual language" specimen |
 | `--to-t-hero` | `3.5rem` → `6rem` (640) → `9.375rem` (1024) | Cover title "TRASHOUT": 56 / 96 / 150px. Not below 56px (LAYOUT) |
 | `--to-t-sub` | `2rem` → `3rem` (1024) | Cover subtitle "GARBAGE SORTING": 32 / 48px |
@@ -1166,9 +1166,11 @@ The TrashOut case (`cases/trashout/`, added 2026-11-27) is a port of the finishe
 | `--to-label-line` | `2.75rem` | 44px vertical line of a section label (same value as `.totop`) |
 | `--to-screen-w` | `16.25rem` | 260 × 562 screens (designed, categories, scan result, map, more screens) |
 | `--to-eco-w` | `15rem` | 240 × 520 and 240 × 809 eco-store screens |
-| `--to-hifi-w` / `--to-hifi-gap` | `10.5rem` / `1.75rem` | 168 × 364 screens with 28px gaps in the hi-fi strip |
+| `--to-hifi-w` / `--to-hifi-gap` | `12.5rem` / `1.75rem` | Hi-fi strip below 1024: middle screens 200px wide (height `12.5rem × 364/168` ≈ 433px), 28px gaps |
+| `--to-u` | `calc(100vw / 1440)` | Hi-fi strip at ≥1024: one px of the 1440 Figma frame. Screens are `364 × --to-u` tall (01/08 119u wide, middle 168u), so the row is exactly the window width at any size |
 | `--to-phone-r` / `--to-phone-pad` | `2.25rem` / `.75rem` | Phone frame: 36px outline radius, 12px from the screen. The screen inside uses `--r-card-sm` |
 | `--to-swatch` | `3.125rem` | 50px swatches |
+| Scan phone | `left:31.1%; top:4.65%; width:31.2%; padding:1%`, radii `11.5% / 5.6%` (frame) and `8.2% / 3.8%` (screen) | Position, black bezel and corners of the phone in the Figma scan composite, measured on `scanning-screen@2x` (bezel box 622,66 → 1245,1361 of 2000 × 1418; 36px outer corner). Percentages, so the phone scales with the photo |
 
 **Mapping** inside `main.trashout` (for the few shared variables it touches): `--background` → `--to-bg`; `--text` → `--to-text`; `--text-2` → `--to-text-2`; `--line` → `--to-line`; `--ring-light` → `--to-text` (the global `--accent` ring is 3.8:1 on black). `body.case-trashout .skip:focus-visible` uses `--to-text` too. `main.trashout` sets `color-scheme:dark`.
 
@@ -1176,6 +1178,7 @@ The TrashOut case (`cases/trashout/`, added 2026-11-27) is a port of the finishe
 
 **Scoped exceptions** (this page only):
 - **Uppercase Onest.** The cover title and subtitle are uppercase Onest 300 (`text-transform`, the source text stays "TrashOut" / "Garbage sorting"), because the Figma cover is set that way. §2.2's "no Onest text is uppercase" still holds everywhere else.
+- **`vw` sizes (hi-fi strip only).** §2.3 T7 keeps `vw` out of component sizes; the strip at ≥1024 is sized in `--to-u` on purpose, so it spans the window edge to edge like the Figma frame (Liza, 2026-11-27). Where a browser shows classic scrollbars, `100vw` includes the scrollbar, so screen 08 slides under it by the scrollbar width (`body` clips the overflow).
 - **Spacing beyond the scale:** `--to-sec` `12.5rem`, and composition offsets taken from the Figma frame at ≥1024 only: cover photo `-4.5rem` under the title, subtitle at `left:64%; top:32%` of the photo; IA tree `-6rem` over the photo and `6.5rem` in; categories offsets `21rem` / `35rem`; eco-store offsets `1rem` / `13rem` / `47.75rem` and `6rem` left shift; swatch rows `17%` / `--to-col-3`.
 
 **Blocks** (top to bottom; ≥1024 composition, then the stacked fallback):
@@ -1183,15 +1186,15 @@ The TrashOut case (`cases/trashout/`, added 2026-11-27) is a port of the finishe
 2. **About + Approach** `.to-about`: label | text (`27.125rem` measure) | "Approach"; then the cart photo with the approach text over its top on `--to-scrim`, in the same three columns. Below 1024 the text sits above the photo.
 3. **Design process**: label + note at column 3 of a 4-column grid; four columns (title, `1px --to-text` rule, list). 2 columns from 640, 4 from 1024.
 4. **CJM** `.to-cjm`: a real `<table>` (`caption` for screen readers, `th scope`), no cell borders, `1px --to-line` rules between rows, `.t-body-sm`. Below 1024 it scrolls sideways (min `60rem`) inside a focusable region.
-5. **Information architecture** `.to-ia-art`: bin photo `692 × 499` top right, bleeding off the right edge, IA tree box over its lower part (`--z-raised`, outlined), also bleeding right. Below 1024: two stacked boxes.
-6. **Hi-fi strip** `.to-strip`: full bleed, first screen on the content edge, scrolls sideways (focusable region). No snapping.
-7. **Visual language** `.to-font`: full-bleed `--to-band`, outline "A" (`-webkit-text-stroke:1px`, solid fill where unsupported) with "Lato" caption, two offset swatch rows (hex in visually hidden text).
+5. **Information architecture** `.to-ia-art`: bin photo `692 × 499` top right, bleeding off the right edge, the transparent IA tree over its lower part (`--z-raised`), also bleeding right. Below 1024: stacked.
+6. **Hi-fi strip** `.to-strip`: ≥1024 no scroll, one row `100vw` wide, `justify-content:space-between`, 01 flush to the left window edge and 08 to the right (both are cropped exports). Every screen has the same height and its width from its own ratio (02 and 07 are 334px, not 336px, exports). Below 1024: a full-bleed scroll strip starting at the window edge, middle screens 200px wide, edge screens the same height.
+7. **Visual language** `.to-font`: full-bleed `--to-font-band`, outline "A" (`-webkit-text-stroke:1px`, solid fill where unsupported) with "Lato" caption, two offset swatch rows (hex in visually hidden text).
 8. **Designed screens / Map**: label left, phone frame centred in the same row (`1fr auto 1fr`); three phones below for Designed.
 9. **Categories / Eco-store** `.to-stagger`: flex row with per-item top offsets; items shrink (`flex:0 1 <width>`) so nothing overflows at 1024. Below 1024: a 2-up grid.
-10. **Scan** `.to-scan`: photo flush to the left viewport edge, mirrored label (line on the right), text and result screen on the right. Below 1024: label (line on the left), text, screen, photo.
+10. **Scan** `.to-scan`: photo flush to the left viewport edge with the scanning screen in a black-bezel phone on it (`.to-phone--scan`), mirrored label (line on the right), text and result screen on the right. Below 1024: label (line on the left), text, screen, photo.
 11. **More screens**: 3 + 4 screens, centred (`4rem` / `6rem` gaps). Below 1024: 2-up grid.
 
-**Rules.** No colours beyond this table. Text in `main` never below `--to-text-2`; minimum 12px (placeholder labels), reading text 14px+. No `.cb-*` component is restyled here. No `--to-*` outside `cases/trashout/`. Text over real photos (Approach) needs a visual contrast check once the WebP files land.
+**Rules.** No colours beyond this table. Text in `main` never below `--to-text-2`; minimum 12px, reading text 14px+. No `.cb-*` component is restyled here. No `--to-*` outside `cases/trashout/`. Re-measure the Approach contrast whenever `to-cart.webp` or `--to-scrim` changes.
 
 ---
 
