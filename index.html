@@ -50,6 +50,7 @@ html{font-size:clamp(16px, calc(5.3333px + .5555vw), 21.3333px);-webkit-font-smo
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
+html{background:var(--ink)} /* overscroll / toolbar area below the footer stays ink (DESIGN.md §4.11) */
 body{background:var(--background);color:var(--foreground);font-family:var(--font);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
@@ -77,8 +78,9 @@ img{display:block}
 .eyebrow.light{color:rgba(255,255,255,.7)}.eyebrow.light::before{background:rgba(255,255,255,.6)}
 
 /* loader */
-#loader{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;background:var(--ink);color:#fff;border-radius:0 0 2rem 2rem;transition:transform .8s var(--ease-spring)}
+#loader{position:fixed;inset:0;min-height:100lvh;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;background:var(--ink);color:#fff;border-radius:0 0 2rem 2rem;transition:transform .8s var(--ease-spring)}
 #loader.out{transform:translateY(-100%)}
+@media (max-width:639px){#loader{border-radius:0}} /* mobile: full-screen sheet, no corners (DESIGN.md §4.12) */
 #loader .c{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;transition:opacity .6s var(--ease-spring),transform .6s var(--ease-spring)}
 #loader.out .c{opacity:0;transform:translateY(-12px)}
 #loader .brand{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:1.875rem;letter-spacing:-.01em}
@@ -109,7 +111,10 @@ header.top .shell{display:flex;align-items:center;justify-content:space-between;
 .menu-btn{border:1px solid rgba(230,229,226,.8);background:rgba(255,255,255,.4);border-radius:var(--r-ctl);display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;transition:background .3s}
 .menu-btn .ico{font-size:.875rem}
 @media (hover:hover){.menu-btn:hover{background:rgba(255,255,255,.7)}}
-@media (max-width:639px){.menu-btn .word{display:none}}
+/* icon-only burger, shown exactly where the inline .pnav is hidden (<1024, DESIGN.md §4.7) */
+.menu-btn{width:2.75rem;height:2.75rem;justify-content:center;padding:0}
+.menu-btn .ico{font-size:1rem}
+@media (min-width:1024px){.menu-btn{display:none}}
 
 /* hero */
 #home{position:relative;isolation:isolate;overflow:hidden;border-radius:0 0 2rem 2rem;background:var(--hero-to)}
@@ -180,7 +185,7 @@ header.top.dark .menu-btn{color:#fff}
 /* left column in normal flow: eyebrow, globe, caption never overlap */
 .globe{display:flex;flex-direction:column;align-items:flex-start;gap:1.5rem}
 .globe .big{margin-left:-1rem;font-size:12rem;color:rgba(17,17,17,.1)}
-@media (min-width:640px){.globe .big{font-size:16rem}}
+@media (max-width:1023px){.about{gap:1.5rem}.globe .big{display:none}} /* stacked layout: no decorative globe, the small inline globe stays next to its text (DESIGN.md §4.14) */
 @media (min-width:1024px){.globe .big{margin-left:-1.5rem;font-size:20rem}}
 /* eyebrow cap line = cap line of the statement's first line. Cap top in a line box of height L = ((L + asc - desc)/2 - cap) em.
    Onest asc .97, desc .3, cap .707 → statement .t-h4 (L 1.3) .278em; Geist Mono asc 1.01, desc .29, cap .71 → eyebrow .t-mono (L 1.25) .275em */
@@ -228,7 +233,7 @@ header.top.dark .menu-btn{color:#fff}
 .wc{position:relative;display:block;min-height:22rem;overflow:hidden;border-radius:var(--r-card);background:var(--ink);padding:1.5rem;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.05);transition:transform .45s var(--ease-hover)}
 @media (min-width:640px){.wc{min-height:26rem;padding:2rem}}
 .wc .meta{display:flex;justify-content:space-between;align-items:flex-start;color:rgba(255,255,255,.45)}
-.wc .badge{width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:9999px;background:rgba(255,255,255,.1);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.15);font-size:1rem;transition:transform .4s var(--ease-hover)}
+.wc .badge{width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:9999px;background:rgba(255,255,255,.1);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.15);font-size:1rem;transition:transform var(--dur-micro) var(--ease-hover)}
 .wc .mark{position:absolute;inset:0 0 42% 0;display:grid;place-items:center;pointer-events:none}
 .wc .mark span{background:linear-gradient(135deg,var(--holo-1),var(--holo-2),var(--holo-3));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;
   padding-bottom:.15em;margin-bottom:-.15em} /* line-height 1 cuts descenders (g, p) out of the clipped background; the padding extends it, the margin keeps the position */
@@ -237,7 +242,8 @@ header.top.dark .menu-btn{color:#fff}
 .wc p{margin-top:.5rem;max-width:28rem;color:rgba(255,255,255,.55)}
 .tags{margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.5rem}
 .tags span{display:inline-flex;border:1px solid rgba(255,255,255,.25);border-radius:9999px;padding:.5rem 1rem}
-@media (hover:hover){.wc:hover{transform:translateY(-8px) scale(1.012)}.wc:hover .badge{transform:rotate(45deg) scale(1.08)}}
+@media (hover:hover){.wc:hover{transform:translateY(-8px) scale(1.012)}}
+@media (prefers-reduced-motion:no-preference){@media (hover:hover){.wc:hover .badge{transform:rotate(45deg) scale(1.08)}}.wc:focus-visible .badge{transform:rotate(45deg) scale(1.08)}}
 
 /* other projects: small project card (DESIGN.md §4.15) */
 .op{margin-top:5rem}
@@ -307,9 +313,9 @@ header.top.dark .menu-btn{color:#fff}
 
 /* footer */
 footer{position:relative;overflow:hidden;border-radius:2rem 2rem 0 0;background:var(--ink);color:#fff}
-footer .shell{position:relative;z-index:10;padding-top:5rem;padding-bottom:2.5rem}
+footer .shell{position:relative;z-index:10;padding-top:5rem;padding-bottom:calc(2.5rem + env(safe-area-inset-bottom, 0px))}
 @media (min-width:1024px){footer .shell{padding-top:6rem}}
-.fcta{display:flex;flex-direction:column;gap:2rem;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:4rem}
+.fcta{display:flex;flex-direction:column;align-items:flex-start;gap:2rem;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:4rem}
 @media (min-width:1024px){.fcta{flex-direction:row;align-items:center;justify-content:space-between}}
 .fcta h2{max-width:16ch}
 .fcols{display:grid;grid-template-columns:1fr;gap:3rem;padding-block:4rem}
@@ -322,8 +328,7 @@ footer .shell{position:relative;z-index:10;padding-top:5rem;padding-bottom:2.5re
 .fcols ul{display:flex;flex-direction:column;gap:.75rem}
 .al{display:inline-flex}.al span{opacity:.65;transition:transform .3s var(--ease-hover),opacity .3s}
 @media (hover:hover){.al:hover span{transform:translateX(4px);opacity:1}}
-.legal{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid rgba(255,255,255,.1);padding-top:2rem;color:rgba(255,255,255,.45)}
-@media (min-width:640px){.legal{flex-direction:row}}
+.legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;border-top:1px solid rgba(255,255,255,.1);padding-top:2rem;color:rgba(255,255,255,.45)}
 .fwm{position:absolute;inset-inline:0;bottom:-1.5rem;z-index:0;text-align:center;pointer-events:none;user-select:none;font-weight:700;line-height:1;font-size:min(13rem,16vw);letter-spacing:-.03em;color:rgba(255,255,255,.05)}
 
 /* nav overlay */
@@ -343,9 +348,8 @@ footer .shell{position:relative;z-index:10;padding-top:5rem;padding-bottom:2.5re
 #nav .nl small{color:rgba(255,255,255,.3);transition:color .3s}
 #nav .nl span{color:rgba(255,255,255,.7);transition:color .3s}
 #nav .nl button:hover small,#nav .nl a:hover small{color:var(--holo-1)}#nav .nl button:hover span,#nav .nl a:hover span{color:#fff}
-/* bottom row: Kyiv time left, the homepage's white contact pill right; wraps only when both can't fit */
+/* bottom row: Kyiv time left, the contact pill right; when both can't fit the pill wraps below, left-aligned, content width (DESIGN.md §4.1) */
 #nav .bb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1rem;border-top:1px solid rgba(255,255,255,.1);padding-block:1.5rem;color:rgba(255,255,255,.45)}
-#nav .bb .pill{margin-left:auto} /* stays on the right when it wraps below the clock */
 
 /* contact modal (DESIGN.md §4.9) */
 #modal{position:fixed;inset:0;z-index:110;display:flex;align-items:flex-end;justify-content:center;padding:1rem;background:rgba(17,17,17,.3);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity var(--dur-overlay) var(--ease-spring),visibility 0s var(--dur-overlay)}
@@ -437,12 +441,12 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
     <nav aria-label="Primary"><ul class="pnav t-label">
       <li><button data-go="home" aria-current="page">Home</button></li>
       <li><button data-go="works">Work</button></li>
-      <li><a href="about/index.html">About</a></li>
+      <li><a href="about/">About</a></li>
       <li><button data-contact>Contact</button></li>
     </ul></nav>
     <div class="hr">
       <div class="chip t-caption"><span class="lbl">Kyiv time</span><span class="t t-mono" data-time>9:41am</span><span class="sep">•</span><span class="dt t-mono" data-date>2 November, 2026</span></div>
-      <button class="menu-btn t-mono" id="openNav" data-holo="md"><svg class="ico"><use href="#i-menu"/></svg><span class="word">Menu</span></button>
+      <button class="menu-btn" id="openNav" aria-label="Open menu" aria-haspopup="dialog" data-holo="md"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
@@ -523,7 +527,7 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
               <a class="soc t-label" href="https://t.me/nvrfrgtlz" aria-label="Telegram" data-holo="md"><span>tg</span></a>
             </div>
           </div>
-          <a class="pill outline arrow" href="about/index.html" data-holo="md">About me<span class="bd"><svg class="ico r"><use href="#i-r"/></svg></span></a>
+          <a class="pill outline arrow" href="about/" data-holo="md">About me<span class="bd"><svg class="ico r"><use href="#i-r"/></svg></span></a>
         </div>
       </div>
     </div>
@@ -545,22 +549,22 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
         <h2 class="t-h2 lines"><span class="ln"><span style="--d:120ms">Selected work</span></span></h2>
       </div>
       <ul class="cards">
-        <li class="rv" style="--d:0ms"><a class="wc" href="cases/romper/index.html" data-holo="lg">
+        <li class="rv" style="--d:0ms"><a class="wc" href="cases/romper/" data-holo="lg">
           <div class="meta t-mono"><span>Idea management — Research</span><span class="badge"><svg class="ico"><use href="#i-ur"/></svg></span></div>
           <div class="mark"><span class="t-display">Romper</span></div>
           <div class="bot"><h3 class="t-h4">Romper</h3><p class="t-body-sm">A team tool for choosing the strongest ideas through step-by-step selection, with admin and teammate roles.</p><div class="tags t-body-sm"><span>User interviews</span><span>Idea testing</span><span>Product design</span></div></div>
         </a></li>
-        <li class="rv" style="--d:90ms"><a class="wc" href="cases/gaapt/index.html" data-holo="lg">
+        <li class="rv" style="--d:90ms"><a class="wc" href="cases/gaapt/" data-holo="lg">
           <div class="meta t-mono"><span>ERP — Financial reporting</span><span class="badge"><svg class="ico"><use href="#i-ur"/></svg></span></div>
           <div class="mark"><span class="t-display">GAAPT</span></div>
           <div class="bot"><h3 class="t-h4">GAAPT</h3><p class="t-body-sm">Chart and table views for P&amp;L, headcount and levels inside a large reporting suite.</p><div class="tags t-body-sm"><span>Data visualisation</span><span>Tables</span><span>Design system</span></div></div>
         </a></li>
-        <li class="rv" style="--d:180ms"><a class="wc" href="cases/nxp/index.html" data-holo="lg">
+        <li class="rv" style="--d:180ms"><a class="wc" href="cases/nxp/" data-holo="lg">
           <div class="meta t-mono"><span>Developer platform — Use-case catalog</span><span class="badge"><svg class="ico"><use href="#i-ur"/></svg></span></div>
           <div class="mark"><span class="t-display">NXP</span></div>
           <div class="bot"><h3 class="t-h4">Next Experience Platform</h3><p class="t-body-sm">An AI-assisted catalog of ready-made industry use cases for developers.</p><div class="tags t-body-sm"><span>Product design</span><span>Lean UX</span></div></div>
         </a></li>
-        <li class="rv" style="--d:270ms"><a class="wc" href="cases/design-digest/index.html" data-holo="lg">
+        <li class="rv" style="--d:270ms"><a class="wc" href="cases/design-digest/" data-holo="lg">
           <div class="meta t-mono"><span>Interactive — Design engineering</span><span class="badge"><svg class="ico"><use href="#i-ur"/></svg></span></div>
           <div class="mark"><span class="t-display">Digest</span></div>
           <div class="bot"><h3 class="t-h4">Design Digest</h3><p class="t-body-sm">An illustrated, freely scrollable team canvas, rebuilt as a live page in code.</p><div class="tags t-body-sm"><span>Illustration</span><span>Motion</span><span>Front-end</span></div></div>
@@ -591,19 +595,19 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
       <ul class="acc">
         <li class="rv" style="--d:0ms">
           <h3><button class="srow" id="sv1" aria-expanded="false" aria-controls="sv1-p" data-holo="md"><span class="ix t-label">01</span><span class="st t-h3">Product &amp; UX design</span><span class="ar" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></button></h3>
-          <div class="sp" id="sv1-p" role="region" aria-labelledby="sv1"><div><div class="spi"><p class="t-body">Research, flows and interfaces for complex products, from first interview to tested UI.</p><a class="cl t-label" href="cases/romper/index.html">Romper case study<svg class="ico" aria-hidden="true"><use href="#i-r"/></svg></a></div></div></div>
+          <div class="sp" id="sv1-p" role="region" aria-labelledby="sv1"><div><div class="spi"><p class="t-body">Research, flows and interfaces for complex products, from first interview to tested UI.</p><a class="cl t-label" href="cases/romper/">Romper case study<svg class="ico" aria-hidden="true"><use href="#i-r"/></svg></a></div></div></div>
         </li>
         <li class="rv" style="--d:80ms">
           <h3><button class="srow" id="sv2" aria-expanded="false" aria-controls="sv2-p" data-holo="md"><span class="ix t-label">02</span><span class="st t-h3">Data-heavy interfaces</span><span class="ar" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></button></h3>
-          <div class="sp" id="sv2-p" role="region" aria-labelledby="sv2"><div><div class="spi"><p class="t-body">Tables, dashboards and reporting that stay readable when the data gets big.</p><a class="cl t-label" href="cases/gaapt/index.html">GAAPT case study<svg class="ico" aria-hidden="true"><use href="#i-r"/></svg></a></div></div></div>
+          <div class="sp" id="sv2-p" role="region" aria-labelledby="sv2"><div><div class="spi"><p class="t-body">Tables, dashboards and reporting that stay readable when the data gets big.</p><a class="cl t-label" href="cases/gaapt/">GAAPT case study<svg class="ico" aria-hidden="true"><use href="#i-r"/></svg></a></div></div></div>
         </li>
         <li class="rv" style="--d:160ms">
           <h3><button class="srow" id="sv3" aria-expanded="false" aria-controls="sv3-p" data-holo="md"><span class="ix t-label">03</span><span class="st t-h3">Design systems</span><span class="ar" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></button></h3>
-          <div class="sp" id="sv3-p" role="region" aria-labelledby="sv3"><div><div class="spi"><p class="t-body">Components, tokens and rules that keep large products consistent.</p><a class="cl t-label" href="cases/nxp/index.html">Next Experience Platform case study<svg class="ico" aria-hidden="true"><use href="#i-r"/></svg></a></div></div></div>
+          <div class="sp" id="sv3-p" role="region" aria-labelledby="sv3"><div><div class="spi"><p class="t-body">Components, tokens and rules that keep large products consistent.</p><a class="cl t-label" href="cases/nxp/">Next Experience Platform case study<svg class="ico" aria-hidden="true"><use href="#i-r"/></svg></a></div></div></div>
         </li>
         <li class="rv" style="--d:240ms">
           <h3><button class="srow" id="sv4" aria-expanded="false" aria-controls="sv4-p" data-holo="md"><span class="ix t-label">04</span><span class="st t-h3">Design engineering</span><span class="ar" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></button></h3>
-          <div class="sp" id="sv4-p" role="region" aria-labelledby="sv4"><div><div class="spi"><p class="t-body">Prototypes and interfaces built in code, so ideas get tested in the real medium.</p><a class="cl t-label" href="cases/design-digest/index.html">Design Digest case study<svg class="ico" aria-hidden="true"><use href="#i-r"/></svg></a></div></div></div>
+          <div class="sp" id="sv4-p" role="region" aria-labelledby="sv4"><div><div class="spi"><p class="t-body">Prototypes and interfaces built in code, so ideas get tested in the real medium.</p><a class="cl t-label" href="https://github.com/konovalova-liza/portfolio" target="_blank" rel="noopener">This portfolio, built in code<span class="sr"> (opens in a new tab)</span><svg class="ico" aria-hidden="true"><use href="#i-r"/></svg></a></div></div></div>
         </li>
       </ul>
     </div>
@@ -633,10 +637,10 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
     </div>
     <div class="fcols">
       <div><div class="b"><svg class="ico"><use href="#i-logo"/></svg>Konovalova</div><p class="tg t-body-sm">Middle+ UX/UI designer and UI design engineer for enterprise B2B products.</p></div>
-      <div><h4 class="t-mono">Work</h4><ul class="t-body-sm"><li><a class="al" href="cases/romper/index.html"><span>Romper</span></a></li><li><a class="al" href="cases/gaapt/index.html"><span>GAAPT</span></a></li><li><a class="al" href="cases/nxp/index.html"><span>Next Experience</span></a></li><li><a class="al" href="cases/design-digest/index.html"><span>Design Digest</span></a></li></ul></div>
+      <div><h4 class="t-mono">Work</h4><ul class="t-body-sm"><li><a class="al" href="cases/romper/"><span>Romper</span></a></li><li><a class="al" href="cases/gaapt/"><span>GAAPT</span></a></li><li><a class="al" href="cases/nxp/"><span>Next Experience</span></a></li><li><a class="al" href="cases/design-digest/"><span>Design Digest</span></a></li></ul></div>
       <div><h4 class="t-mono">Contact</h4><ul class="t-body-sm"><li><a class="al" href="https://www.linkedin.com/in/liza-konovalova-35927a20b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Liza Konovalova (opens in a new tab)"><span>LinkedIn</span></a></li><li><a class="al" href="https://t.me/nvrfrgtlz" target="_blank" rel="noopener noreferrer" aria-label="Telegram @nvrfrgtlz (opens in a new tab)"><span>Telegram</span></a></li><li><a class="al" href="mailto:bet.konovalova@gmail.com" aria-label="Email bet.konovalova@gmail.com"><span>Email</span></a></li></ul></div>
     </div>
-    <div class="legal t-caption"><span>© 2026 Liza Konovalova. Demo build.</span><span>Kyiv, Ukraine</span></div>
+    <div class="legal t-caption"><span>© 2026 Liza Konovalova</span><span>Kyiv, Ukraine</span></div>
   </div>
   <div class="fwm" aria-hidden="true">KONOVALOVA</div>
 </footer>
@@ -646,7 +650,7 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
   <nav class="shell nl"><ul>
     <li><button data-go="home" class="t-h1" style="transition-delay:80ms"><small class="t-body">01</small><span>Home</span></button></li>
     <li><button data-go="works" class="t-h1" style="transition-delay:125ms"><small class="t-body">02</small><span>Work</span></button></li>
-    <li><a href="about/index.html" class="t-h1" style="transition-delay:170ms"><small class="t-body">03</small><span>About</span></a></li>
+    <li><a href="about/" class="t-h1" style="transition-delay:170ms"><small class="t-body">03</small><span>About</span></a></li>
     <li><button data-contact class="t-h1" style="transition-delay:215ms"><small class="t-body">04</small><span>Contact</span></button></li>
   </ul></nav>
   <div class="shell bb"><span class="t-mono">Kyiv time — <span data-time>9:41am</span></span><button class="pill light arrow" data-contact data-holo="md">Start a conversation<span class="bd"><svg class="ico ur"><use href="#i-ur"/></svg></span></button></div>
@@ -808,7 +812,7 @@ function closeNav(){nav.classList.remove('open');if(!modal.classList.contains('o
 $('#openNav').addEventListener('click',openNav);$('#closeNav').addEventListener('click',closeNav);
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>{const wasOpen=nav.classList.contains('open');if(wasOpen)closeNav();setTimeout(()=>go(b.dataset.go),wasOpen?120:0);}));
 $$('[data-contact]').forEach(b=>b.addEventListener('click',()=>{if(nav.classList.contains('open'))nav.classList.remove('open');openModal();}));
-// case pages link their contact button to index.html#contact (DESIGN.md §4.17)
+// case pages link their contact button to the site root + #contact (DESIGN.md §4.17)
 if(location.hash==='#contact')onReady(openModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
 $('#closeModal').addEventListener('click',closeModal);$('#okClose').addEventListener('click',closeModal);

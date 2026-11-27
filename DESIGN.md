@@ -380,6 +380,9 @@ Tokens refer to §2. Where a component's v0 values are unchanged, the section do
 
   Durations: `--dur-micro`.
 
+- **Arrow badge (2026-11-27).** Every arrow in a round `.bd` badge (hero "Let's talk", "About me", footer and menu "Start a conversation", case/About end-block contact button, About contact links, modal Telegram / LinkedIn / Send) uses the case-card badge motion (§4.4): on hover and focus-visible the **badge** turns `rotate(45deg) scale(1.08)`, `--dur-micro`, `--ease-hover`. It replaces the old icon nudge (`translateX(3px)` / `translate(2px,-2px)` on the icon). Not on a disabled pill (Send while sending). **Reduced motion:** no rotation (the rule sits inside `prefers-reduced-motion:no-preference`). One rule in `shared/components.css`; the case card keeps its own `.wc .badge` rule with the same values. Note: on → badges (`.r`) the rotation ends pointing down-right; ↗ badges (`.ur`) end pointing right, like the case card.
+- **Contact pill width (2026-11-27).** "Start a conversation" is **never full width**. Where it shares a row (desktop footer CTA, end block from 1024, menu bottom row when it fits) it sits at the row's end. Where it can't (footer CTA and end block below 1024, menu bottom row at ≈ 390px and narrower) it wraps **below, left-aligned, at content width**: the column containers use `align-items:flex-start`, and the menu row drops `margin-left:auto`. Applies on every page.
+
 ### 4.2 Eyebrow `.eyebrow`
 - **Spec:** `.t-mono` (Geist Mono 12px/500, uppercase, `.025em`), `--text-2` with a `.375rem` dot in `--text-3`. On ink: `--on-ink-2` with an `--on-ink-3` dot.
 - **Variants:** `.eb-pill` (outline `--line`). Modal `.mh .k` (dot color: [§7 Q2](#71-open-questions)).
@@ -400,7 +403,7 @@ Tokens refer to §2. Where a component's v0 values are unchanged, the section do
 
   | State | Behaviour |
   |---|---|
-  | Hover / focus | `translateY(-8px) scale(1.012)` (`--dur-surface`); badge `rotate(45deg) scale(1.08)` (`--dur-micro`) |
+  | Hover / focus | `translateY(-8px) scale(1.012)` (`--dur-surface`); badge `rotate(45deg) scale(1.08)` (`--dur-micro`, was `.4s` until 2026-11-27; no rotation under reduced motion). The reference motion for every arrow badge (§4.1) |
   | Focus ring | `--ring-ink` |
   | Active | Hover visual |
   | Disabled | n/a (always a link) |
@@ -442,7 +445,8 @@ Tokens refer to §2. Where a component's v0 values are unchanged, the section do
   | Active | `scale(.98)` on `.menu-btn` |
 
 - **`aria-current`:** updates to the section in view and on nav click (T10).
-- **Items (2026-11-13):** Home · Work · About · Contact, on the homepage, every case page and the About page. Approach and Numbers are no longer nav items (their homepage sections stay). Home and Work scroll the homepage (`data-go` there, `#home` / `#works` links elsewhere); **About is a link to `about/index.html`**; Contact opens the contact modal (§4.9), via `index.html#contact` (site root) from other pages. On the homepage the About `a` takes the `.pnav` button styles.
+- **Burger (2026-11-27, homepage):** `.menu-btn` is **icon-only** (`#i-menu`, `1rem`; `aria-label="Open menu"`, `aria-haspopup="dialog"`), a `2.75rem` square (44px tap target, the `.totop` size, §4.20) with the existing glass styles. It shows **exactly where `.pnav` is hidden: below 1024px**, and is `display:none` from 1024, where the inline nav takes over. It opens the existing menu overlay (§4.10). The Kyiv time chip is unchanged (from 768). Case pages and About still have no menu button (§4.17).
+- **Items (2026-11-13):** Home · Work · About · Contact, on the homepage, every case page and the About page. Approach and Numbers are no longer nav items (their homepage sections stay). Home and Work scroll the homepage (`data-go` there, `#home` / `#works` links elsewhere); **About is a link to `about/`**; Contact opens the contact modal (§4.9), via `#contact` on the site root (`../#contact`, `../../#contact`) from other pages. All links are clean directory URLs (§4.21). On the homepage the About `a` takes the `.pnav` button styles.
 
 ### 4.8 Band "Research / Design / → / Ship"
 - **Status:** Placeholder words (D5). The first word changed from "I" to "Research" on 2026-11-04.
@@ -522,8 +526,8 @@ Opened by every `[data-contact]` trigger ("Let's talk", "Contact", "Start a conv
   - `.xbtn`: `--border-on-ink`
   - Bottom bar `--on-ink-2`, divider `--line-on-ink`
   - Type: links `.t-h1` with the index `small` in `.t-body`; `.xbtn`, the bottom bar and its button `.t-mono`
-  - Items (2026-11-13): 01 Home · 02 Work · 03 About (a link to `about/index.html`) · 04 Contact, as in §4.7
-  - Rows (2026-11-13): every row is a `.shell` at `width:100%` (in the overlay's flex column, `.shell`'s auto margins otherwise shrink a row to its content and centre it). **Top row:** logo "Konovalova" left, `.xbtn` Close right, `space-between`, the page's side gutter. **Bottom row:** "Kyiv time — <clock>" (`.t-mono`, `--on-ink-2`) left and the homepage's white contact pill (`.pill.light.arrow` "Start a conversation" with the `↗` badge, §4.1; opens the contact modal) right, `space-between`, `flex-wrap` with gap `.75rem 1rem`, so the pill drops below the clock only when both don't fit (≈ 390px and narrower; they need ≈ 363px), and `margin-left:auto` keeps it on the right when it does
+  - Items (2026-11-13): 01 Home · 02 Work · 03 About (a link to `about/`) · 04 Contact, as in §4.7
+  - Rows (2026-11-13): every row is a `.shell` at `width:100%` (in the overlay's flex column, `.shell`'s auto margins otherwise shrink a row to its content and centre it). **Top row:** logo "Konovalova" left, `.xbtn` Close right, `space-between`, the page's side gutter. **Bottom row:** "Kyiv time — <clock>" (`.t-mono`, `--on-ink-2`) left and the homepage's white contact pill (`.pill.light.arrow` "Start a conversation" with the `↗` badge, §4.1; opens the contact modal) right, `space-between`, `flex-wrap` with gap `.75rem 1rem`, so the pill drops below the clock only when both don't fit (≈ 390px and narrower; they need ≈ 363px). When it wraps it sits **left-aligned at content width** (2026-11-27, the §4.1 contact-pill rule; the old `margin-left:auto` is removed)
 - **Motion:** Fade `--dur-overlay`. Links enter over `--dur-overlay` with `--ease-spring`, staggered `--stagger-list`.
 - **Focus:** Per §6.
 
@@ -535,11 +539,13 @@ Opened by every `[data-contact]` trigger ("Let's talk", "Contact", "Start a conv
   - Column `h4` and legal in `--on-ink-2`
   - Dividers `--line-on-ink`
   - **Contact column (2026-11-13):** LinkedIn · Telegram · Email, the same labels, targets and `aria-label`s as the About page contact buttons (§4.18): LinkedIn and Telegram open in a new tab, Email is `mailto:`. The `konovalova.store` link is removed
+  - **Bottom row `.legal` (2026-11-27):** one row, "© 2026 Liza Konovalova" left and "Kyiv, Ukraine" right, full width, `justify-content:space-between`, `flex-wrap` with gap `.5rem 1rem`: it wraps only if both can't fit (they fit at 360). No "Demo build" or any demo wording in site chrome (§4.21)
+  - **Bottom edge (2026-11-27):** `html{background:var(--ink)}` (the body stays `--background`), so iOS Safari overscroll and the area under the browser toolbar continue the footer's ink instead of showing white. Footer content keeps `padding-bottom:calc(2.5rem + env(safe-area-inset-bottom))`, so the CTA and back-to-top stay tappable above the toolbar
   - **Watermark `KONOVALOVA`** (`.fwm`). Color `rgba(255,255,255,.05)` is decorative and kept (v0); size in rem only (T7). The hero has its own watermark (§4.13)
 
 ### 4.12 Loader
 - **Spec:**
-  - `--ink`, `--z-loader`, sheet corners `--r-card`
+  - `--ink`, `--z-loader`, sheet corners `--r-card` from 640px. **Mobile (below 640, 2026-11-27): no rounded corners**, and the sheet covers the full screen including the safe areas: `inset:0` + `min-height:100lvh` (the large viewport, so it also fills the area behind iOS toolbars; the page uses `viewport-fit=cover`)
   - Brand gap `.5rem` (T7); the brand is the logo component at `1.875rem`/600/`-.01em` (§2.2); line `.t-body-sm`; counter row `.t-mono`
   - Progress width rem-only (T7)
   - Fill uses `--holo-gradient`
@@ -567,6 +573,7 @@ Opened by every `[data-contact]` trigger ("Let's talk", "Contact", "Start a conv
 - Label `.t-mono` and items `.t-body-sm` in `--text-2`; dot icons in `--text-3` (decorative).
 - Grid 2 columns, 3 at ≥640, column-gap `1rem`, row-gap `.75rem`.
 - Hover `translateY(-2px)` only if the items become links; otherwise the list is static.
+- **About block on mobile (2026-11-27):** below 1024 (where `.about` stacks into one column) the decorative big globe `.globe .big` is hidden and the column gap drops from `3rem` to `1.5rem`; the small inline globe stays next to "Based in Kyiv…" (`.note`). Desktop (≥1024) is unchanged. At 390: the section goes from 1032 to 792px (−240px).
 
 ### 4.15 Project card (small) `.pc`
 "Other projects" block in `#works`, below the Selected work `.cards`. Smaller sibling of the case card (§4.4). (v1, 2026-11-04)
@@ -596,7 +603,7 @@ Opened by every `[data-contact]` trigger ("Let's talk", "Contact", "Start a conv
 "What I do best" list. Replaces the link rows of §4.5: each row is a disclosure button. (v1, 2026-11-04)
 
 - **Markup:** `ul.acc > li > h3 > button.srow[aria-expanded][aria-controls]` + `div.sp[role=region][aria-labelledby]`. The button holds the index `.ix`, the title `.st` and the `+` badge `.ar` (`aria-hidden`). Index, title sizes, dividers and hover follow the shared spec in §4.5.
-- **Panel content:** two lines of text (`.t-body`, `--text-2`, `max-width:30rem`) and one case link `.cl` ("<Case> case study →", `.t-label`, `--accent`, D1). Indented to the title column: `padding-left:4.25rem` → `5.5rem` (640) = row padding + index width + gap; bottom `2rem`.
+- **Panel content:** two lines of text (`.t-body`, `--text-2`, `max-width:30rem`) and one case link `.cl` ("<Case> case study →", `.t-label`, `--accent`, D1). Exception (2026-11-27): row 04 "Design engineering" links to the site's own source, "This portfolio, built in code →" → `https://github.com/konovalova-liza/portfolio`, `target="_blank" rel="noopener"` plus the visually hidden "(opens in a new tab)"; same `.cl` style and arrow. Indented to the title column: `padding-left:4.25rem` → `5.5rem` (640) = row padding + index width + gap; bottom `2rem`.
 - **Behaviour:**
   - Click, `Enter` or `Space` toggles the row (native button)
   - **One open at a time:** opening a row closes the others; activating the open row closes it. All rows start closed
@@ -631,20 +638,20 @@ Every case page shares one shell. (v1, 2026-11-05)
   - Load order: case stylesheet(s), then `shared/type.css`, then `shared/components.css`, then `case.css`, then the page's own `<style>`.
   - **Case fonts (2026-11-05).** A case body may use its project's own font plus at most one more font proposed in that case's chat: **two own fonts per case at most**. They are used only inside `<main>` under the case scope class (like `.digest`), never in the shell. The case's own sizes go into a short case token scale under its prefix (like `--dg-*`), documented in its §5.x section. **Minimum 12px for any text, 14px for reading text** (paragraphs, list items, answers).
 - **Header** (`header.top` inside `.ink.case-hero`, §4.7 single on-ink variant):
-  - Logo → `../../index.html`; `.pnav` Home / Work (`aria-current="page"`) → homepage anchors, About → `../../about/index.html`, Contact → `../../index.html#contact` (2026-11-13, §4.7 items); `.chip` Kyiv clock (`data-time`, `data-date`, filled by `case.js`). No menu button on case pages.
+  - Logo → `../../`; `.pnav` Home / Work (`aria-current="page"`) → homepage anchors (`../../#home`, `../../#works`), About → `../../about/`, Contact → `../../#contact` (2026-11-13, §4.7 items); `.chip` Kyiv clock (`data-time`, `data-date`, filled by `case.js`). No menu button on case pages.
   - `.shell` row, `justify-content:space-between`, gap `1.5rem`, padding-block `1.25rem` → `1.5rem` (640). `.pnav` from 1024, `.chip` from 768.
   - States per §4.7: logo `scale(1.04)`; pnav `translateY(-2px)` + `--on-ink`; ring `--ring-ink`.
 - **Dark intro block** (`section.shell.intro`, same `.ink` sheet as the header; sheet corners `0 0 var(--r-card) var(--r-card)`):
   - Padding `2.5rem 0 5rem`, `3rem 0 7rem` at ≥1024.
-  - In order: `.back` "← All work" (→ `../../index.html#works`; `.t-label`, `--on-ink-2` → `--on-ink`, hover/focus `translateX(-4px)`, `--dur-micro` `--ease-hover`); `.eyebrow.t-mono` "Case study" (on ink, `margin-top:3rem`); `h1#intro-title` (`tabindex="-1"` so scripts can focus it; `.t-h1`, `max-width:18ch`; **text fill `--holo-gradient`** via `background-clip:text` (2026-11-13, D1 amendment; solid `--on-ink` fallback, `CanvasText` in forced colors, `padding-bottom:.12em; margin-bottom:-.12em` for descenders, `width:fit-content` so the gradient spans the words rather than the 18ch box; set once in `cases/shared/case.css`, so it applies to every page on the shell, the About page included); no ring on programmatic focus, `--ring-ink` on keyboard focus); `.sum` (`.t-body`, `--on-ink-2`, `max-width:40rem`, `margin-top:1.5rem`); `ul.tags` fact chips (`li` = `<b>` label + value: `1px --line-on-ink`, `--r-pill`, `.5rem 1rem`, `.t-body-sm` on the `ul`, `--on-ink-2`; label `<b class="t-mono">` `--on-ink-3`; gap `.5rem`, `margin-top:2rem`); `.ctx` context paragraph (`.t-body`, case text, `--on-ink-2`, `max-width:40rem`, `margin-top:3rem`).
+  - In order: `.back` "← All work" (→ `../../#works`; `.t-label`, `--on-ink-2` → `--on-ink`, hover/focus `translateX(-4px)`, `--dur-micro` `--ease-hover`); `.eyebrow.t-mono` "Case study" (on ink, `margin-top:3rem`); `h1#intro-title` (`tabindex="-1"` so scripts can focus it; `.t-h1`, `max-width:18ch`; **text fill `--holo-gradient`** via `background-clip:text` (2026-11-13, D1 amendment; solid `--on-ink` fallback, `CanvasText` in forced colors, `padding-bottom:.12em; margin-bottom:-.12em` for descenders, `width:fit-content` so the gradient spans the words rather than the 18ch box; set once in `cases/shared/case.css`, so it applies to every page on the shell, the About page included); no ring on programmatic focus, `--ring-ink` on keyboard focus); `.sum` (`.t-body`, `--on-ink-2`, `max-width:40rem`, `margin-top:1.5rem`); `ul.tags` fact chips (`li` = `<b>` label + value: `1px --line-on-ink`, `--r-pill`, `.5rem 1rem`, `.t-body-sm` on the `ul`, `--on-ink-2`; label `<b class="t-mono">` `--on-ink-3`; gap `.5rem`, `margin-top:2rem`); `.ctx` context paragraph (`.t-body`, case text, `--on-ink-2`, `max-width:40rem`, `margin-top:3rem`).
 - **End block** (`section.ink.case-end#case-end`, `aria-label="Next"`; the board's "Skip the board" link targets `#case-end`):
   - Full-bleed `--ink` sheet across the whole viewport, top corners `var(--r-card) var(--r-card) 0 0` (mirrors the intro sheet). Content sits in `.shell`, so it uses the standard side gutter (§2.3).
-  - **Compact (2026-11-05):** padding-block `2.5rem`, `3rem` at ≥1024 (half the earlier `5rem` / `6rem`). At 1440: 242 → 144px.
-  - **Left: next case.** `a.cend-next` → `../<next-slug>/index.html`: `.k` "Next case →" (`.t-mono`, `--on-ink-2` → `--on-ink`) above `.t` the next case's title, gap `1rem`.
+  - **Compact (2026-11-05):** padding-block `2.5rem`, `3rem` at ≥1024 (half the earlier `5rem` / `6rem`). At 1440: 242 → 144px. The bottom padding adds `env(safe-area-inset-bottom)` (2026-11-27), and `case.css` sets `html{background:var(--ink)}` so overscroll below the end block stays ink (same rule as §4.11).
+  - **Left: next case.** `a.cend-next` → `../<next-slug>/`: `.k` "Next case →" (`.t-mono`, `--on-ink-2` → `--on-ink`) above `.t` the next case's title, gap `1rem`.
   - `.t` type: `.t-h4` (30px at ≥640, 24px below), `--on-ink`. The arrow icon is `1em`, so it scales with the text.
-  - **No next case yet (fallback, Digest today):** the same link with only `.t` "← All work" → `../../index.html#works`.
-  - **Right: contact button.** The shared `.pill.light.arrow` "Start a conversation" with the `↗` badge, the same component, text and size as the homepage footer CTA. It links to `../../index.html#contact`; the homepage opens the contact modal (§4.9) once the loader is done when the URL hash is `#contact`.
-  - **Layout:** below 1024 stacked (column, gap `2rem`), both items full width; at ≥1024 one row, `align-items:center`, `justify-content:space-between` (the homepage `.fcta` breakpoint).
+  - **No next case yet (fallback, Digest today):** the same link with only `.t` "← All work" → `../../#works`.
+  - **Right: contact button.** The shared `.pill.light.arrow` "Start a conversation" with the `↗` badge, the same component, text and size as the homepage footer CTA. It links to `../../#contact`; the homepage opens the contact modal (§4.9) once the loader is done when the URL hash is `#contact`.
+  - **Layout:** below 1024 stacked (column, gap `2rem`, `align-items:flex-start`: both items at content width, left-aligned; the contact pill is never full width, §4.1); at ≥1024 one row, `align-items:center`, `justify-content:space-between` (the homepage `.fcta` breakpoint).
   - **States:** `.cend-next` hover/focus-visible: `.k` → `--on-ink`, the arrow nudges `translateX(4px)` (→) or `translateX(-4px)` (←), `--dur-micro` `--ease-hover`. The pill follows §4.1. Focus ring `--ring-ink` (2px, offset 2px) on both. Both are `data-holo="md"`.
   - The end block replaces any per-case "Back to all work" button: the left slot already covers it.
 - **Droplet:** the glass droplet (§5.2) is on Digest only for now (`digest.js`, CSS in its page `<style>`). It is added to `cases/_template/` after backlog #25.
@@ -724,7 +731,7 @@ Every case page shares one shell. (v1, 2026-11-05)
       - **A frozen case contains zero Todo blocks.** Check with `grep -c cb-todo cases/<slug>/index.html` before freezing.
 
 ### 4.18 About page
-`about/index.html` (2026-11-13) is built from the case shell (`cases/_template/`, §4.17) with paths for its folder: header (nav `aria-current` on About), dark intro sheet (eyebrow, title, lead, fact chips, context), light body, end block. The body uses only `.cb-*` components, no case theme: **01 Experience** one Feature row per role (sticky text: company in `.t-body-sm`, role `h3.t-h4`, dates; media column: a Prose bullet list); **02 Skills** `ul.cb-outcomes`, one row per group, label `.t-mono` + value; **03 Education** one Prose line, then the contact links as shared `.pill.light.arrow` buttons (§4.1) in `.ab-links` (page style: `flex-wrap`, gap `.75rem`). End block: left `.cend-next` "Selected work →" to `index.html#works`, right the standard contact button. Copy: `~/Documents/nxp_screens/about-copy.md`, from the CV. No phone number on the site.
+`about/index.html` (2026-11-13) is built from the case shell (`cases/_template/`, §4.17) with paths for its folder: header (nav `aria-current` on About), dark intro sheet (eyebrow, title, lead, fact chips, context), light body, end block. The body uses only `.cb-*` components, no case theme: **01 Experience** one Feature row per role (sticky text: company in `.t-body-sm`, role `h3.t-h4`, dates; media column: a Prose bullet list); **02 Skills** `ul.cb-outcomes`, one row per group, label `.t-mono` + value; **03 Education** one Prose line, then the contact links as shared `.pill.light.arrow` buttons (§4.1) in `.ab-links` (page style: `flex-wrap`, gap `.75rem`). End block: left `.cend-next` "Selected work →" to `../#works`, right the standard contact button. Copy: `~/Documents/nxp_screens/about-copy.md`, from the CV. No phone number on the site.
 
 ### 4.19 In-progress notice `.wip`
 Homepage, `#works`, directly under the "Other projects" heading and above the cards (2026-11-13; v2 same day: moved under the heading, holo gradient, new copy). Tells visitors that the small project cards are being rebuilt as full case studies.
@@ -770,6 +777,16 @@ Every page: homepage, About, all case pages and the template (2026-11-13). One c
 - **Focus ring:** `--ring-light` on the dark variant, `--ring-ink` on the light one, `2px`, offset `2px`.
 - **Tokens:** only existing ones. The homepage now also defines the §2.0 tokens `--border-on-ink`, `--ring-ink` and `--z-header` (same values as `cases/shared/case.css`), which the shared button needs.
 - **Don't:** add it per page, show it over the footer contacts or the end block, or keep it focusable while hidden.
+
+### 4.21 Site-wide chrome rules (2026-11-27)
+- **Clean URLs.** No internal link, canonical, `og:url`, redirect target or JS-built link contains `index.html`. Use directory URLs, relative so `localhost` keeps working: home = the site root (`./`, `../`, `../../`), `about/`, `cases/<slug>/`, anchors as `../#works`, `../../#contact`. The redirect stubs (`resume.html`, `cases/*.html`, `prototype/index.html`) target directory URLs too. Comments may still name the file `index.html`. Check: `git grep -n 'index\.html' -- '*.html' '*.js'` returns only comments.
+- **Burger breakpoint.** The homepage shows the icon-only burger exactly where the inline nav is hidden (below 1024) and never both (§4.7).
+- **Arrow badges rotate everywhere** with the case-card motion, none under reduced motion (§4.1).
+- **Contact pill** is never full width; it wraps below, left-aligned, at content width (§4.1).
+- **Footer bottom row** is one `space-between` row, © left, city right (§4.11).
+- **No demo wording in site chrome** (footer, header, menu, end blocks): no "Demo build", "demo", "preview". Case content (live demos inside cases) is exempt. The contact modal's "Demo mode" notes belong to the form logic (§4.9) and stay while `FORM_ENDPOINT` is empty, because they tell the visitor truthfully that nothing is delivered.
+- **Bottom edge is ink** on every page: `html` carries `--ink`, the page body `--background` (§4.11, §4.17).
+- **No new tokens.** These rules reuse existing values: `2.75rem` (the `.totop` size), `1.5rem` (spacing scale), `--dur-micro`, `--ease-hover`; `100lvh` is a unit already used by the hero grid.
 
 ---
 
