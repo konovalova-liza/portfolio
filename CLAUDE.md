@@ -30,6 +30,6 @@ The design system lives in [DESIGN.md](DESIGN.md) (currently v1, extracted from 
 ## Releases
 
 - `main` is the live site (GitHub Pages, konovalova.store). Release by fast-forwarding `main` to `portfolio-2` (`git merge --ff-only`); never force-push.
-- **Bump `?v=` on every release to main:** every local CSS and JS reference (`<link rel="stylesheet">`, `<script src>`) in `index.html`, `about/`, `cases/*/` and `cases/_template/` carries `?v=YYYYMMDD` (current: `20261127`). Not images, fonts or external URLs.
+- **Bump `?v=` on every release to main:** every local CSS and JS reference (`<link rel="stylesheet">`, `<script src>`) in `index.html`, `about/`, `cases/*/` and `cases/_template/` carries `?v=YYYYMMDD` (current: `20261127b`). Not images, fonts or external URLs.
 - Backup of the pre-2.0 live site: tag `site-v1` (= `5c01b3a`). Rollback only if Liza asks: `git push origin site-v1:main --force`.
 - **Old-site review worktree:** `~/Documents/portfolio-site-v1`, created with `git worktree add --detach ../portfolio-site-v1 site-v1`, served with `python3 -m http.server 8081` from that folder (the one allowed second local server). Read-only: never commit, check out a branch or edit there. Retire it with `git worktree remove ../portfolio-site-v1` (no `--force`) and `git worktree prune`.
