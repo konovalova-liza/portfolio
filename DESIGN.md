@@ -675,7 +675,7 @@ Every case page shares one shell. (v1, 2026-11-05)
   - **Compact (2026-11-05):** padding-block `2.5rem`, `3rem` at ≥1024 (half the earlier `5rem` / `6rem`). At 1440: 242 → 144px. The bottom padding adds `env(safe-area-inset-bottom)` (2026-11-27), and `case.css` sets `html{background:var(--ink)}` so overscroll below the end block stays ink (same rule as §4.11).
   - **Left: next case.** `a.cend-next` → `../<next-slug>/`: `.k` "Next case →" (`.t-mono`, `--on-ink-2` → `--on-ink`) above `.t` the next case's title, gap `1rem`.
   - `.t` type: `.t-h4` (30px at ≥640, 24px below), `--on-ink`. The arrow icon is `1em`, so it scales with the text.
-  - **No next case yet (fallback, Digest today):** the same link with only `.t` "← All work" → `../../#works`.
+  - **No next case yet (fallback; TrashOut today, the last case after Digest → TrashOut, 2026-11-27):** the same link with only `.t` "← All work" → `../../#works`.
   - **Right: contact button.** The shared `.pill.light.arrow` "Start a conversation" with the `↗` badge, the same component, text and size as the homepage footer CTA. It links to `../../#contact`; the homepage opens the contact modal (§4.9) once the loader is done when the URL hash is `#contact`.
   - **Layout:** below 1024 stacked (column, gap `2rem`, `align-items:flex-start`: both items at content width, left-aligned; the contact pill is never full width, §4.1); at ≥1024 one row, `align-items:center`, `justify-content:space-between` (the homepage `.fcta` breakpoint).
   - **States:** `.cend-next` hover/focus-visible: `.k` → `--on-ink`, the arrow nudges `translateX(4px)` (→) or `translateX(-4px)` (←), `--dur-micro` `--ease-hover`. The pill follows §4.1. Focus ring `--ring-ink` (2px, offset 2px) on both. Both are `data-holo="md"`.
