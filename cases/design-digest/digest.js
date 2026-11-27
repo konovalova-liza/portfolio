@@ -107,7 +107,7 @@ function initQuiz(form){
       if(ok||r===pick)l.insertAdjacentHTML('beforeend',`<span class="sr">${ok?' (correct answer)':''}${r===pick?' (your answer)':''}</span>`);});
     const right=pick.value===ans,done=sets.filter(f=>'locked' in f.dataset),n=done.filter(f=>f.querySelector('.is-chosen.is-right')).length;
     let msg=right?`Correct: ${labelOf(pick)}.`:`Not quite. The answer is ${labelOf(fs.querySelector(`input[value="${ans}"]`))}.`;
-    if(done.length===sets.length){score.textContent=`${n} of ${sets.length} right`;msg+=` You got ${n} of ${sets.length}.`;}
+    if(done.length===sets.length){score.textContent=`${n} of ${sets.length} right`;msg+=` You got ${n} of ${sets.length}`;}
     status.textContent=msg;reset.hidden=false;}
   form.addEventListener('click',e=>{const fs=e.target.closest('fieldset');if(fs&&'locked' in fs.dataset&&e.target.matches('input'))e.preventDefault();});
   form.addEventListener('change',e=>{const r=e.target,fs=r.closest('fieldset');if(!fs||'locked' in fs.dataset)return;lock(fs,r);});
@@ -117,7 +117,7 @@ function initQuiz(form){
   reset.addEventListener('click',()=>{sets.forEach(fs=>{delete fs.dataset.locked;
       fs.querySelectorAll('label').forEach(l=>{l.classList.remove('is-chosen','is-right','is-wrong');l.querySelectorAll('.sr').forEach(n=>n.remove());});
       fs.querySelectorAll('input').forEach(r=>{r.checked=false;box(r).setAttribute('href',CB+'empty');});});
-    score.textContent='';reset.hidden=true;status.textContent='Quiz reset.';sets[0].querySelector('input').focus({preventScroll:true});});
+    score.textContent='';reset.hidden=true;status.textContent='Quiz reset';sets[0].querySelector('input').focus({preventScroll:true});});
 }
 
 /* hero: the intro plays once, the first time the hero is at least a third in view (never on camera returns).
@@ -221,7 +221,7 @@ $('#dgClose').addEventListener('click',()=>{const h=$('#intro-title');
   $('#intro').scrollIntoView({behavior:reduceMQ.matches?'auto':'smooth',block:'start'});h.focus({preventScroll:true});});
 
 fetch('board.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(build).catch(err=>{
-  $('#dgStatus').textContent='Board data could not load. Serve the folder over http (file:// blocks fetch).';console.warn('board.json',err);});
+  $('#dgStatus').textContent='Board data could not load. Serve the folder over http (file:// blocks fetch)';console.warn('board.json',err);});
 
 window.camera={goTo,panBy,get x(){return cam.x},get y(){return cam.y},get bounds(){return{W:cam.W,H:cam.H,vw:cam.vw,vh:cam.vh}},get active(){return cam.active}};
 

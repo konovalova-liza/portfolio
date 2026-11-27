@@ -576,13 +576,13 @@ var NTYPES = {
 };
 function tIcon(t, size) { return '<svg width="' + (size || 14) + '" height="' + (size || 14) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' + NTYPES[t].icon + '</svg>'; }
 var NLIST = [
-  { t: 'Scheduled system maintenance', d: 'The platform will be unavailable for about two hours during maintenance.', type: 'info', s: '12 May, 09:00', e: '15 May, 23:59', st: 'Active', by: 'A. Rivera' },
-  { t: 'Forecast submission window closes Friday', d: 'Submit FY27 inputs for your geographies before the window closes.', type: 'warn', s: '20 May, 18:00', e: '24 May, 18:00', st: 'Scheduled', by: 'M. Chen' },
-  { t: 'Platform update in progress', d: 'Some features may be unavailable while the update runs.', type: 'warn', s: '20 Feb, 18:00', e: '01 Mar, 18:00', st: 'Expired', by: 'M. Chen' },
-  { t: 'Emergency maintenance: service disruption', d: 'Unexpected issue detected. We are working to restore service.', type: 'crit', s: '20 Feb, 18:00', e: '20 Feb, 23:00', st: 'Expired', by: 'M. Chen' },
-  { t: 'Platform improvements now live', d: 'Updates to performance and usability are now available.', type: 'info', s: '01 Feb, 09:00', e: '22 Feb, 23:59', st: 'Expired', by: 'L. Novak' },
-  { t: 'New dashboard tabs released', d: 'Profit & Loss, Gross Margin, Headcount and Levers now have their own tabs.', type: 'info', s: '22 Jan, 09:00', e: '05 Feb, 20:00', st: 'Expired', by: 'L. Novak' },
-  { t: 'Access review for site admins', d: 'Confirm the users in your geography before the end of the month.', type: 'crit', s: '10 Jan, 09:00', e: '31 Jan, 23:59', st: 'Expired', by: 'A. Rivera' }
+  { t: 'Scheduled system maintenance', d: 'The platform will be unavailable for about two hours during maintenance', type: 'info', s: '12 May, 09:00', e: '15 May, 23:59', st: 'Active', by: 'A. Rivera' },
+  { t: 'Forecast submission window closes Friday', d: 'Submit FY27 inputs for your geographies before the window closes', type: 'warn', s: '20 May, 18:00', e: '24 May, 18:00', st: 'Scheduled', by: 'M. Chen' },
+  { t: 'Platform update in progress', d: 'Some features may be unavailable while the update runs', type: 'warn', s: '20 Feb, 18:00', e: '01 Mar, 18:00', st: 'Expired', by: 'M. Chen' },
+  { t: 'Emergency maintenance: service disruption', d: 'Unexpected issue detected. We are working to restore service', type: 'crit', s: '20 Feb, 18:00', e: '20 Feb, 23:00', st: 'Expired', by: 'M. Chen' },
+  { t: 'Platform improvements now live', d: 'Updates to performance and usability are now available', type: 'info', s: '01 Feb, 09:00', e: '22 Feb, 23:59', st: 'Expired', by: 'L. Novak' },
+  { t: 'New dashboard tabs released', d: 'Profit & Loss, Gross Margin, Headcount and Levers now have their own tabs', type: 'info', s: '22 Jan, 09:00', e: '05 Feb, 20:00', st: 'Expired', by: 'L. Novak' },
+  { t: 'Access review for site admins', d: 'Confirm the users in your geography before the end of the month', type: 'crit', s: '10 Jan, 09:00', e: '31 Jan, 23:59', st: 'Expired', by: 'A. Rivera' }
 ];
 var STATUSES = ['All', 'Active', 'Scheduled', 'Expired'];
 function blankForm() { return { type: 'info', title: '', desc: '', sd: '', ed: '', st: '09:00', et: '10:00', dismiss: true, geo: 'All geographies' }; }
@@ -729,7 +729,7 @@ if (SHOT) {
   if (SHOT === 'table') { S.view = 1; S.level = 2; S.exp = { 'nr|au|0': true }; }
   if (SHOT.indexOf('notif') === 0) S.page = 'notif';
   if (SHOT === 'notif-errors') { S.drawer = true; S.f = blankForm(); S.f.title = 'Forecast window closes Friday'; S.f.sd = '2020-05-10'; S.f.ed = '2020-05-08'; S.errs = validate(S.f); S.tried = true; }
-  if (SHOT === 'notif-banner') { S.page = 'dash'; S.banner = { type: 'warn', title: 'Forecast submission window closes Friday', desc: 'Submit FY27 inputs for your geographies before the window closes.', dismiss: true }; }
+  if (SHOT === 'notif-banner') { S.page = 'dash'; S.banner = { type: 'warn', title: 'Forecast submission window closes Friday', desc: 'Submit FY27 inputs for your geographies before the window closes', dismiss: true }; }
 }
 function shotBody() {
   if (SHOT === 'geo') return '<div style="max-width:1360px">' + hero() + '</div>';
@@ -796,7 +796,7 @@ document.addEventListener('click', function (e) {
       NLIST.unshift({ t: f.title.trim(), d: f.desc.trim(), type: f.type, s: fmtD(f.sd, f.st), e: fmtD(f.ed, f.et), st: started ? 'Active' : 'Scheduled', by: 'You' });
       S.banner = { type: f.type, title: f.title.trim(), desc: f.desc.trim(), dismiss: f.dismiss };
       S.drawer = false; S.nst = 'All';
-      S.toast = started ? 'Published. The banner is live on the dashboard.' : 'Scheduled. Preview it on the dashboard.';
+      S.toast = started ? 'Published. The banner is live on the dashboard' : 'Scheduled. Preview it on the dashboard';
       setTimeout(function () { S.toast = ''; render(); }, 3500);
     }
     render();

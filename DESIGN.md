@@ -22,7 +22,7 @@ How to use: read this table, run `grep -n '^##' DESIGN.md`, then read only the s
 | 3 | Interaction states | Hover, focus, active, disabled, error, loading | Any interactive element |
 | 4.1–4.16 | Shared components | Pill, eyebrow, tag, case card, rows, stats, header, band, contact modal, menu, footer, loader, hero, toolkit, project card, accordion | Touching that component |
 | 4.17 | Case page | Case page layout and template | Any case page or `cases/_template/` |
-| 4.18–4.21 | About, WIP notice, back to top, site chrome | Page-level pieces and site-wide chrome | About page, notices, `.totop`, header/footer across pages |
+| 4.18–4.22 | About, WIP notice, back to top, site chrome, content and voice | Page-level pieces, site-wide chrome and copy rules | About page, notices, `.totop`, header/footer across pages, any visible text |
 | 5.1–5.6 | Effects rules | LiquidReveal, droplet cursor, FX config, reduced motion, touch, performance | Hero brush, cursor, effect constants, motion fallbacks |
 | 5.7 | Digest scope | Design Digest case theme | Design Digest case only |
 | 5.8 | GAAPT case theme | GAAPT case theme | GAAPT case only |
@@ -468,7 +468,7 @@ Tokens refer to §2. Where a component's v0 values are unchanged, the section do
 
 - **`aria-current`:** updates to the section in view and on nav click (T10).
 - **Burger (2026-11-27, homepage):** `.menu-btn` is **icon-only** (`#i-menu`, `1rem`; `aria-label="Open menu"`, `aria-haspopup="dialog"`), a `2.75rem` square (44px tap target, the `.totop` size, §4.20) with the existing glass styles. It shows **exactly where `.pnav` is hidden: below 1024px**, and is `display:none` from 1024, where the inline nav takes over. It opens the existing menu overlay (§4.10). The Kyiv time chip is unchanged (from 768). Case pages and About get the same burger and menu from the case shell (§4.17).
-- **Items (2026-11-13):** Home · Work · About · Contact, on the homepage, every case page and the About page. Approach and Numbers are no longer nav items (their homepage sections stay). Home and Work scroll the homepage (`data-go` there, `#home` / `#works` links elsewhere); **About is a link to `about/`**; Contact opens the contact modal (§4.9), via `#contact` on the site root (`../#contact`, `../../#contact`) from other pages. All links are clean directory URLs (§4.21). On the homepage the About `a` takes the `.pnav` button styles.
+- **Items (2026-11-13):** Home · Work · About · Contact, on the homepage, every case page and the About page. Approach and Numbers are no longer nav items (their homepage sections stay). Home and Work scroll the homepage (`data-go` there; elsewhere Home links to the site root with no hash and Work to `#works`; a visit to `/#home` drops the hash on load, 2026-11-27); **About is a link to `about/`**; Contact opens the contact modal (§4.9), via `#contact` on the site root (`../#contact`, `../../#contact`) from other pages. All links are clean directory URLs (§4.21). On the homepage the About `a` takes the `.pnav` button styles.
 
 ### 4.8 Band "Research / Design / → / Ship"
 - **Status:** Placeholder words (D5). The first word changed from "I" to "Research" on 2026-11-04.
@@ -664,7 +664,7 @@ Every case page shares one shell. (v1, 2026-11-05)
   - Load order: case stylesheet(s), then `shared/type.css`, then `shared/components.css`, then `case.css`, then the page's own `<style>`.
   - **Case fonts (2026-11-05).** A case body may use its project's own font plus at most one more font proposed in that case's chat: **two own fonts per case at most**. They are used only inside `<main>` under the case scope class (like `.digest`), never in the shell. The case's own sizes go into a short case token scale under its prefix (like `--dg-*`), documented in its §5.x section. **Minimum 12px for any text, 14px for reading text** (paragraphs, list items, answers).
 - **Header** (`header.top` inside `.ink.case-hero`, §4.7 single on-ink variant):
-  - Logo → `../../`; `.pnav` Home / Work (`aria-current="page"`) → homepage anchors (`../../#home`, `../../#works`), About → `../../about/`, Contact → `../../#contact` (2026-11-13, §4.7 items); `.chip` Kyiv clock (`data-time`, `data-date`, filled by `case.js`). Below 1024 an icon-only burger (§4.7) sits right of the chip in a `.hr` group (`case.js` moves the chip into it) and opens the menu overlay (§4.10).
+  - Logo → `../../`; `.pnav` Home / Work (`aria-current="page"`) → the site root `../../` (Home, no hash; 2026-11-27) and the anchor `../../#works`, About → `../../about/`, Contact → `../../#contact` (2026-11-13, §4.7 items); `.chip` Kyiv clock (`data-time`, `data-date`, filled by `case.js`). Below 1024 an icon-only burger (§4.7) sits right of the chip in a `.hr` group (`case.js` moves the chip into it) and opens the menu overlay (§4.10).
   - `.shell` row, `justify-content:space-between`, gap `1.5rem`, padding-block `1.25rem` → `1.5rem` (640). `.pnav` from 1024, `.chip` from 768.
   - States per §4.7: logo `scale(1.04)`; pnav `translateY(-2px)` + `--on-ink`; ring `--ring-ink`.
 - **Dark intro block** (`section.shell.intro`, same `.ink` sheet as the header; sheet corners `0 0 var(--r-card) var(--r-card)`):
@@ -814,6 +814,9 @@ Every page: homepage, About, all case pages and the template (2026-11-13). One c
 - **No demo wording in site chrome** (footer, header, menu, end blocks): no "Demo build", "demo", "preview". Case content (live demos inside cases) is exempt. The contact modal has no demo wording either since it sends for real (2026-11-27, §4.9).
 - **Bottom edge is ink** on every page: `html` carries `--ink`, the page body `--background` (§4.11, §4.17).
 - **No new tokens.** These rules reuse existing values: `2.75rem` (the `.totop` size), `1.5rem` (spacing scale), `--dur-micro`, `--ease-hover`; `100lvh` is a unit already used by the hero grid.
+
+### 4.22 Content and voice
+- **No trailing period (Liza, 2026-11-27):** a period stays only between sentences; every text block (heading, eyebrow, paragraph, list item, card text, caption, label, button, table cell, chip, form message, demo copy, template placeholder) ends without one. Exceptions: `...`, decimals, abbreviations (e.g., etc.), URLs, e-mails, code, alt text, meta/OG descriptions and text inside images.
 
 ---
 
