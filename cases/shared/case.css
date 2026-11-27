@@ -73,6 +73,38 @@ header.top .shell{display:flex;align-items:center;justify-content:space-between;
 .chip .t{min-width:3.5rem;color:var(--on-ink)}.chip .sep{color:var(--on-ink-3)}
 @media (min-width:768px){.chip{display:flex}}
 
+/* burger + fullscreen menu (§4.7, §4.10), built by case.js. The burger shows only below 1024, where .pnav is hidden */
+.hr{display:flex;align-items:center;gap:.75rem}
+.menu-btn{width:2.75rem;height:2.75rem;display:grid;place-items:center;border:1px solid var(--border-on-ink);background:var(--glass-rest);border-radius:var(--r-ctl);color:var(--on-ink);font-size:1rem;transition:background var(--dur-micro) var(--ease-hover),transform var(--dur-micro) var(--ease-hover)}
+@media (hover:hover){.menu-btn:hover{background:var(--glass-hover)}}
+.menu-btn:focus-visible{background:var(--glass-hover)}
+.menu-btn:active{transform:scale(.98)}
+@media (min-width:1024px){.menu-btn{display:none}}
+html.nav-open,html.nav-open body{overflow:hidden}
+#nav{position:fixed;inset:0;z-index:var(--z-nav);display:flex;flex-direction:column;overflow-y:auto;background:var(--ink);color:var(--on-ink);opacity:0;visibility:hidden;transition:opacity var(--dur-overlay) var(--ease-spring),visibility 0s var(--dur-overlay)}
+#nav.open{opacity:1;visibility:visible;transition:opacity var(--dur-overlay) var(--ease-spring)}
+#nav :focus-visible{outline-color:var(--ring-ink)}
+#nav>.shell{width:100%} /* .shell's auto margins would otherwise shrink each flex-column row to its content */
+#nav .tb{display:flex;align-items:center;justify-content:space-between;padding-block:1.25rem}
+@media (min-width:640px){#nav .tb{padding-block:1.5rem}}
+#nav .tb .b{display:flex;align-items:center;gap:.5rem;font-size:1.125rem;font-weight:600;letter-spacing:-.01em}
+#nav .tb .b .ico{font-size:1.25rem;color:var(--holo-2)}
+.xbtn{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--border-on-ink);border-radius:var(--r-ctl);padding:.5rem 1rem;color:var(--on-ink-2);transition:color var(--dur-micro) var(--ease-hover)}
+@media (hover:hover){.xbtn:hover{color:var(--on-ink)}}
+.xbtn:focus-visible{color:var(--on-ink)}
+.xbtn:active{transform:scale(.98)}
+#nav .nl{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:1.5rem}
+#nav .nl ul{display:flex;flex-direction:column;gap:.25rem}
+#nav .nl a{display:flex;align-items:baseline;gap:1rem;width:fit-content;padding-block:.5rem;transform:translateY(1rem);opacity:0;transition:transform var(--dur-overlay) var(--ease-spring),opacity var(--dur-overlay) var(--ease-spring)}
+#nav.open .nl a{transform:none;opacity:1}
+#nav .nl small{color:var(--on-ink-3);transition:color var(--dur-micro) var(--ease-hover)}
+#nav .nl span{color:var(--on-ink-2);transition:color var(--dur-micro) var(--ease-hover)}
+#nav .nl a[aria-current] span{color:var(--on-ink)}
+@media (hover:hover){#nav .nl a:hover small,#nav .nl a:hover span{color:var(--on-ink)}}
+#nav .nl a:focus-visible small,#nav .nl a:focus-visible span{color:var(--on-ink)}
+/* bottom row: Kyiv time left, contact pill right; when both can't fit the pill wraps below, left-aligned, content width (§4.1) */
+#nav .bb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1rem;border-top:1px solid var(--line-on-ink);padding-top:1.5rem;padding-bottom:calc(1.5rem + env(safe-area-inset-bottom, 0px));color:var(--on-ink-2)}
+
 /* dark intro block: ← All work, eyebrow, title, summary, fact chips, context */
 .intro{padding-top:2.5rem;padding-bottom:5rem}
 @media (min-width:1024px){.intro{padding-top:3rem;padding-bottom:7rem}}

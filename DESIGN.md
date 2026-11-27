@@ -445,7 +445,7 @@ Tokens refer to §2. Where a component's v0 values are unchanged, the section do
   | Active | `scale(.98)` on `.menu-btn` |
 
 - **`aria-current`:** updates to the section in view and on nav click (T10).
-- **Burger (2026-11-27, homepage):** `.menu-btn` is **icon-only** (`#i-menu`, `1rem`; `aria-label="Open menu"`, `aria-haspopup="dialog"`), a `2.75rem` square (44px tap target, the `.totop` size, §4.20) with the existing glass styles. It shows **exactly where `.pnav` is hidden: below 1024px**, and is `display:none` from 1024, where the inline nav takes over. It opens the existing menu overlay (§4.10). The Kyiv time chip is unchanged (from 768). Case pages and About still have no menu button (§4.17).
+- **Burger (2026-11-27, homepage):** `.menu-btn` is **icon-only** (`#i-menu`, `1rem`; `aria-label="Open menu"`, `aria-haspopup="dialog"`), a `2.75rem` square (44px tap target, the `.totop` size, §4.20) with the existing glass styles. It shows **exactly where `.pnav` is hidden: below 1024px**, and is `display:none` from 1024, where the inline nav takes over. It opens the existing menu overlay (§4.10). The Kyiv time chip is unchanged (from 768). Case pages and About get the same burger and menu from the case shell (§4.17).
 - **Items (2026-11-13):** Home · Work · About · Contact, on the homepage, every case page and the About page. Approach and Numbers are no longer nav items (their homepage sections stay). Home and Work scroll the homepage (`data-go` there, `#home` / `#works` links elsewhere); **About is a link to `about/`**; Contact opens the contact modal (§4.9), via `#contact` on the site root (`../#contact`, `../../#contact`) from other pages. All links are clean directory URLs (§4.21). On the homepage the About `a` takes the `.pnav` button styles.
 
 ### 4.8 Band "Research / Design / → / Ship"
@@ -530,6 +530,7 @@ Opened by every `[data-contact]` trigger ("Let's talk", "Contact", "Start a conv
   - Rows (2026-11-13): every row is a `.shell` at `width:100%` (in the overlay's flex column, `.shell`'s auto margins otherwise shrink a row to its content and centre it). **Top row:** logo "Konovalova" left, `.xbtn` Close right, `space-between`, the page's side gutter. **Bottom row:** "Kyiv time — <clock>" (`.t-mono`, `--on-ink-2`) left and the homepage's white contact pill (`.pill.light.arrow` "Start a conversation" with the `↗` badge, §4.1; opens the contact modal) right, `space-between`, `flex-wrap` with gap `.75rem 1rem`, so the pill drops below the clock only when both don't fit (≈ 390px and narrower; they need ≈ 363px). When it wraps it sits **left-aligned at content width** (2026-11-27, the §4.1 contact-pill rule; the old `margin-left:auto` is removed)
 - **Motion:** Fade `--dur-overlay`. Links enter over `--dur-overlay` with `--ease-spring`, staggered `--stagger-list`.
 - **Focus:** Per §6.
+- **On the case shell (2026-11-27):** every case page and the About page have the same overlay, built by `cases/shared/case.js` and styled in `cases/shared/case.css` with v1 tokens (`--z-nav`, `--dur-overlay`, `--ease-spring`, `--on-ink-2/-3`, `--border-on-ink`, `--line-on-ink`), so no page carries its markup. Items are the header's own `.pnav` links (same hrefs, `aria-current`: Work on cases, About on About; activating the current item just closes the menu); the top row logo links home; the bottom-row pill reuses the end block's contact link (`../../#contact`). Behaviour per §6: focus moves to the first link, Tab is trapped, `Esc` and Close return focus to the burger, the rest of the page is `inert` and does not scroll (`html.nav-open`). It closes itself when the viewport reaches 1024. The bottom row adds `env(safe-area-inset-bottom)` to its padding.
 
 ### 4.11 Footer
 - **Where:** the homepage only. Case pages have no footer; they end with the end block (§4.17).
@@ -638,7 +639,7 @@ Every case page shares one shell. (v1, 2026-11-05)
   - Load order: case stylesheet(s), then `shared/type.css`, then `shared/components.css`, then `case.css`, then the page's own `<style>`.
   - **Case fonts (2026-11-05).** A case body may use its project's own font plus at most one more font proposed in that case's chat: **two own fonts per case at most**. They are used only inside `<main>` under the case scope class (like `.digest`), never in the shell. The case's own sizes go into a short case token scale under its prefix (like `--dg-*`), documented in its §5.x section. **Minimum 12px for any text, 14px for reading text** (paragraphs, list items, answers).
 - **Header** (`header.top` inside `.ink.case-hero`, §4.7 single on-ink variant):
-  - Logo → `../../`; `.pnav` Home / Work (`aria-current="page"`) → homepage anchors (`../../#home`, `../../#works`), About → `../../about/`, Contact → `../../#contact` (2026-11-13, §4.7 items); `.chip` Kyiv clock (`data-time`, `data-date`, filled by `case.js`). No menu button on case pages.
+  - Logo → `../../`; `.pnav` Home / Work (`aria-current="page"`) → homepage anchors (`../../#home`, `../../#works`), About → `../../about/`, Contact → `../../#contact` (2026-11-13, §4.7 items); `.chip` Kyiv clock (`data-time`, `data-date`, filled by `case.js`). Below 1024 an icon-only burger (§4.7) sits right of the chip in a `.hr` group (`case.js` moves the chip into it) and opens the menu overlay (§4.10).
   - `.shell` row, `justify-content:space-between`, gap `1.5rem`, padding-block `1.25rem` → `1.5rem` (640). `.pnav` from 1024, `.chip` from 768.
   - States per §4.7: logo `scale(1.04)`; pnav `translateY(-2px)` + `--on-ink`; ring `--ring-ink`.
 - **Dark intro block** (`section.shell.intro`, same `.ink` sheet as the header; sheet corners `0 0 var(--r-card) var(--r-card)`):
@@ -780,7 +781,7 @@ Every page: homepage, About, all case pages and the template (2026-11-13). One c
 
 ### 4.21 Site-wide chrome rules (2026-11-27)
 - **Clean URLs.** No internal link, canonical, `og:url`, redirect target or JS-built link contains `index.html`. Use directory URLs, relative so `localhost` keeps working: home = the site root (`./`, `../`, `../../`), `about/`, `cases/<slug>/`, anchors as `../#works`, `../../#contact`. The redirect stubs (`resume.html`, `cases/*.html`, `prototype/index.html`) target directory URLs too. Comments may still name the file `index.html`. Check: `git grep -n 'index\.html' -- '*.html' '*.js'` returns only comments.
-- **Burger breakpoint.** The homepage shows the icon-only burger exactly where the inline nav is hidden (below 1024) and never both (§4.7).
+- **Burger breakpoint.** Every page (homepage, cases, About) shows the icon-only burger exactly where the inline nav is hidden (below 1024) and never both (§4.7, §4.10).
 - **Arrow badges rotate everywhere** with the case-card motion, none under reduced motion (§4.1).
 - **Contact pill** is never full width; it wraps below, left-aligned, at content width (§4.1).
 - **Footer bottom row** is one `space-between` row, © left, city right (§4.11).
