@@ -1,0 +1,264 @@
+<!doctype html>
+<!-- Recruiting platform case. Shell: DESIGN.md §4.17 (unchanged). Body theme: §5.11, scope .rp, styles in rp.css.
+     Images: assets/*.webp (cwebp), sizes and alts from ~/Documents/recruiting-platform_screens/IMAGES-recruiting-platform.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recruiting platform — Konovalova</title>
+<meta name="description" content="A job posting platform for recruiters, from in-depth interviews to a detailed adaptive UI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%230a0a0a' d='M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Geist+Mono:wght@500&family=Playfair+Display:ital@1&family=Poppins:wght@200&display=swap">
+<link rel="stylesheet" href="rp.css?v=20261127d">
+<link rel="stylesheet" href="../../shared/type.css?v=20261127d">
+<link rel="stylesheet" href="../../shared/components.css?v=20261127d">
+<link rel="stylesheet" href="../shared/case.css?v=20261127d">
+</head>
+<body class="case-rp">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 48 48"><path fill="currentColor" d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-ur" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="rp-star" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="1" d="M50 0V100M0 50H100M14.6 14.6 85.4 85.4M85.4 14.6 14.6 85.4M96.2 69.1 3.8 30.9M69.1 96.2 30.9 3.8M30.9 96.2 69.1 3.8M3.8 69.1 96.2 30.9"/></symbol>
+</svg>
+
+<a class="skip t-label" href="#main">Skip to content</a>
+
+<div class="ink case-hero">
+  <header class="top" id="hdr">
+    <div class="shell">
+      <a class="logo" href="../../" aria-label="Liza Konovalova, home" data-holo="md"><svg class="ico" aria-hidden="true"><use href="#i-logo"/></svg>Konovalova</a>
+      <nav aria-label="Primary"><ul class="pnav t-label">
+        <li><a href="../../">Home</a></li>
+        <li><a href="../../#works" aria-current="page">Work</a></li>
+        <li><a href="../../about/">About</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul></nav>
+      <div class="chip t-caption"><span class="lbl">Kyiv time</span><span class="t t-mono" data-time>9:41am</span><span class="sep">•</span><span class="dt t-mono" data-date>5 November, 2026</span></div>
+    </div>
+  </header>
+
+  <section class="shell intro" id="intro" aria-labelledby="intro-title">
+    <a class="back t-label" href="../../#works" data-holo="md"><svg class="ico" aria-hidden="true"><use href="#i-l"/></svg>All work</a>
+    <div><span class="eyebrow t-mono">Web platform</span></div>
+    <h1 class="t-h1" id="intro-title" tabindex="-1">Recruiting platform</h1>
+    <p class="sum t-body">A job posting platform for recruiters, from in-depth interviews to a detailed adaptive UI</p>
+    <ul class="tags t-body-sm" aria-label="Project facts">
+      <li><b class="t-mono">Role</b>UX/UI designer</li>
+      <li><b class="t-mono">Team</b>Design team, client</li>
+      <li><b class="t-mono">Year</b>2021</li>
+      <li><b class="t-mono">Platform</b>Web, adaptive</li>
+    </ul>
+    <p class="ctx t-body">Recruiters search for candidates every day and need to close urgent vacancies fast. Posting a vacancy took too long, candidate profiles were often unreliable, and conversations with candidates got lost</p>
+  </section>
+</div>
+
+<main id="main" class="rp">
+  <!-- Warm band (ref 01): cover photo, About; the star straddles the boundary into the process band. -->
+  <div class="rp-band rp-band--warm">
+    <div class="shell rp-shell">
+      <img class="rp-img rp-cover" src="assets/rp-cover.webp" alt="Hands typing on a laptop keyboard" width="2400" height="1499" fetchpriority="high">
+      <section class="rp-about" aria-labelledby="about-h">
+        <h2 class="rp-label" id="about-h">About</h2>
+        <p class="rp-lead rp-about-text">The objective of the project was to create a platform for job posting for recruiters. In the process of work, I studied the competitors' market, conducted in-depth interviews with the target audience, created personas, CJM, and user flow. Based on the knowledge gained, I created a detailed UI</p>
+      </section>
+      <svg class="rp-star rp-star--about" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#rp-star"/></svg>
+    </div>
+  </div>
+
+  <!-- Design process (ref 02): huge clipped background word, stage list on top of it, three staggered columns. -->
+  <section class="rp-band rp-band--gray rp-process" aria-labelledby="process-h">
+    <h2 class="rp-sr" id="process-h">Design process</h2>
+    <p class="rp-bigword" aria-hidden="true">DesignProcess-</p>
+    <div class="shell rp-shell">
+      <ul class="rp-stages" aria-label="Stages">
+        <li>Study</li>
+        <li class="rp-stages-img"><img class="rp-img" src="assets/rp-process.webp" alt="" width="398" height="266" loading="lazy" decoding="async"></li>
+        <li>Analysis</li>
+        <li>Searching</li>
+        <li>Design</li>
+      </ul>
+      <div class="rp-pcols">
+        <svg class="rp-star rp-star--process" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#rp-star"/></svg>
+        <div class="rp-pcol rp-pcol--1">
+          <h3 class="rp-label">Study</h3>
+          <ul class="rp-lead rp-plist"><li>Teamwork</li><li>Market research</li><li>Competitor analysis</li><li>Client brief</li><li>In-depth interviews</li></ul>
+          <p class="rp-num t-body">03</p>
+        </div>
+        <div class="rp-pcol rp-pcol--2">
+          <h3 class="rp-label">Analysis / Searching</h3>
+          <ul class="rp-lead rp-plist"><li>Product hypotheses</li><li>CJM</li><li>User stories</li></ul>
+        </div>
+        <div class="rp-pcol rp-pcol--3">
+          <h3 class="rp-label">Design</h3>
+          <ul class="rp-lead rp-plist"><li>User flow</li><li>Prototype</li><li>Creating UI</li><li>Adaptive design</li><li>Presentation of work</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark band (refs 02–04): persona, CJM, hypotheses, font, palette, Designed screens. -->
+  <div class="rp-band rp-band--dark">
+    <div class="shell rp-shell">
+      <section class="rp-persona" aria-labelledby="persona-h">
+        <h2 class="rp-label rp-label--md" id="persona-h">Persona</h2>
+        <p class="rp-lead rp-persona-text">Ruslan works for an outsourcing company. He is engaged in the daily search for candidates in various IT areas. Ruslan wants to close "burning vacancies" quickly</p>
+        <div class="rp-persona-art">
+          <p class="rp-persona-role t-body">PM</p>
+          <blockquote class="rp-lead rp-persona-quote"><p>“Many candidates have irrelevant information on their resume”</p></blockquote>
+          <img class="rp-img rp-persona-photo" src="assets/rp-persona.webp" alt="Portrait of the persona, a recruiter" width="840" height="826" loading="lazy" decoding="async">
+        </div>
+      </section>
+
+      <section class="rp-sec rp-cjm-sec" aria-labelledby="cjm-h">
+        <div class="rp-cjm-head">
+          <h2 class="rp-label rp-label--lg" id="cjm-h">CJM</h2>
+          <svg class="rp-star rp-star--cjm" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#rp-star"/></svg>
+        </div>
+        <div class="rp-cjm" tabindex="0" role="region" aria-labelledby="cjm-h">
+          <table>
+            <caption class="rp-sr">Customer journey map: actions, goals and pains for four stages</caption>
+            <thead>
+              <tr><td class="rp-cjm-rh"></td><th scope="col"><span class="rp-sr">Registration on the site</span></th><th scope="col"><span class="rp-sr">Posting a vacancy</span></th><th scope="col"><span class="rp-sr">Active search</span></th><th scope="col"><span class="rp-sr">Communication with the candidate</span></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="rp-cjm-rh"><span class="rp-sr">Actions</span></th>
+                <td><div class="rp-cell"><span class="rp-cell-st" aria-hidden="true">Registration on the site</span><p>Submit your profile for moderation and confirm your agreement with the terms</p><span class="rp-cell-row" aria-hidden="true">Actions</span></div></td>
+                <td><div class="rp-cell"><span class="rp-cell-st" aria-hidden="true">Posting a vacancy</span><p>Fill in all the data and post a vacancy</p><span class="rp-cell-row" aria-hidden="true">Actions</span></div></td>
+                <td><div class="rp-cell"><span class="rp-cell-st" aria-hidden="true">Active search</span><p>Set up search filters and send queries to candidates</p><span class="rp-cell-row" aria-hidden="true">Actions</span></div></td>
+                <td><div class="rp-cell"><span class="rp-cell-st" aria-hidden="true">Communication with the candidate</span><p>After receiving a response, enter the chat with the candidate</p><span class="rp-cell-row" aria-hidden="true">Actions</span></div></td>
+              </tr>
+              <tr>
+                <th scope="row" class="rp-cjm-rh"><span class="rp-sr">Goals</span></th>
+                <td><div class="rp-cell"><span class="rp-cell-st" aria-hidden="true">Registration on the site</span><p>I want to spend a minimum of time on registration</p><span class="rp-cell-row" aria-hidden="true">Goals</span></div></td>
+                <td><div class="rp-cell"><span class="rp-cell-st" aria-hidden="true">Posting a vacancy</span><p>I want to quickly receive new information about candidates that is relevant to me</p><span class="rp-cell-row" aria-hidden="true">Goals</span></div></td>
+                <td><div class="rp-cell"><span class="rp-cell-st" aria-hidden="true">Active search</span><p>I want the information in the candidate's resume to be reliable</p><span class="rp-cell-row" aria-hidden="true">Goals</span></div></td>
+                <td><div class="rp-cell"><span class="rp-cell-st" aria-hidden="true">Communication with the candidate</span><p>I would like to receive the candidate's contact details for further communication</p><span class="rp-cell-row" aria-hidden="true">Goals</span></div></td>
+              </tr>
+              <tr>
+                <th scope="row" class="rp-cjm-rh"><span class="rp-sr">Pains</span></th>
+                <td><div class="rp-cell"><span class="rp-cell-st" aria-hidden="true">Registration on the site</span><p>Too long moderation on the site and many fields to fill</p><span class="rp-cell-row" aria-hidden="true">Pains</span></div></td>
+                <td><div class="rp-cell"><span class="rp-cell-st" aria-hidden="true">Posting a vacancy</span><p>Candidates for the middle and senior level are not accepted, well, maybe 5% of the candidates</p><span class="rp-cell-row" aria-hidden="true">Pains</span></div></td>
+                <td><div class="rp-cell"><span class="rp-cell-st" aria-hidden="true">Active search</span><p>It is not clear if the candidate is active on the platform or not</p><span class="rp-cell-row" aria-hidden="true">Pains</span></div></td>
+                <td><div class="rp-cell"><span class="rp-cell-st" aria-hidden="true">Communication with the candidate</span><p>It can be difficult to find out the direct contact information of a candidate if he did not indicate them in the resume on the platform</p><span class="rp-cell-row" aria-hidden="true">Pains</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="rp-sec rp-hyp-sec" aria-labelledby="hyp-h">
+        <div class="rp-hyp-head">
+          <p class="rp-num t-body">05</p>
+          <h2 class="rp-label rp-label--md" id="hyp-h">Product hypotheses</h2>
+        </div>
+        <div class="rp-hyp">
+          <img class="rp-img rp-hyp-photo" src="assets/rp-hypotheses.webp" alt="Person working at a laptop, seen from above" width="1288" height="1092" loading="lazy" decoding="async">
+          <ul class="rp-hyp-cards t-body-sm">
+            <li>
+              <p>There is a problem: insufficient number of views of vacancies by candidates</p>
+              <p>If we add a tooltip about the market level of salaries for this specialty + level + experience when filling a vacancy for a recruiter</p>
+              <p>Then the vacancy will be viewed by more candidates</p>
+            </li>
+            <li>
+              <p>Communication with the candidate is abruptly interrupted due to the fact that the correspondence is lost in the general flow of incoming messages</p>
+              <p>If we add the function of pinning important dialogs at the beginning of the messenger</p>
+              <p>Then candidates will not lose chats and, as a result, they will less often interrupt communication with recruiters</p>
+            </li>
+            <li>
+              <p>The recruiter is forced to recheck the site in search of new candidates for the vacancy posted by him or specially set up and save filters</p>
+              <p>If we add the ability to receive notifications about the appearance of new candidates automatically after the publication of a vacancy (registration or change of status to "in active search")</p>
+              <p>Then the recruiter will be able to quickly and easily find out about the appearance of new suitable candidates</p>
+            </li>
+            <li>
+              <p>It is difficult to quickly determine the status of the correspondence (in the process of negotiations, pending acceptance of the proposal, etc.)</p>
+              <p>If we add the ability for the user to mark the status of the correspondence (add standard tags)</p>
+              <p>Then the user will be able to quickly identify the current correspondence</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="rp-sec rp-font" aria-labelledby="font-h">
+        <h2 class="rp-label" id="font-h">Font</h2>
+        <p class="rp-spec">Poppins</p>
+      </section>
+
+      <section class="rp-palette" aria-labelledby="palette-h">
+        <h2 class="rp-label" id="palette-h">Color palette</h2>
+        <ul class="rp-swatches">
+          <li class="rp-sw rp-sw--1"><span class="rp-sr">#1C2321</span></li>
+          <li class="rp-sw rp-sw--2"><span class="rp-sr">#949796</span></li>
+          <li class="rp-sw rp-sw--3"><span class="rp-sr">#E3DFF2</span></li>
+          <li class="rp-sw rp-sw--4"><span class="rp-sr">#158D45</span></li>
+        </ul>
+      </section>
+
+      <section class="rp-designed" aria-labelledby="designed-h">
+        <h2 class="rp-display" id="designed-h">Designed screens</h2>
+        <!-- the white band starts 141/794 down the image (Figma), drawn by .rp-designed-fig::before -->
+        <div class="rp-designed-fig">
+          <img class="rp-img" src="assets/rp-my-vacancies.webp" alt="My vacancies: published and saved vacancy cards with views and responses" width="2030" height="1608" loading="lazy" decoding="async">
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- White band (refs 05–06): steps, vacancy check, mobile adaptive, pop-up. -->
+  <div class="rp-band rp-band--white">
+    <div class="shell rp-shell">
+      <section class="rp-steps-sec" aria-labelledby="steps-h">
+        <div class="rp-steps-head">
+          <p class="rp-num t-body">06</p>
+          <h2 class="rp-label rp-label--steps" id="steps-h">Steps for <span class="rp-br">vacancy posting</span></h2>
+          <p class="rp-lead">After conducting more than 10 interviews with candidates and recruiters, a flow was developed for posting the vacancy. A recruiter can publish a vacancy in three steps by filling in all the required input fields</p>
+        </div>
+        <ol class="rp-steps">
+          <li class="rp-step rp-step--1"><img class="rp-img" src="assets/rp-step-1.webp" alt="Post a job, step 1 of 3: company description" width="942" height="1416" loading="lazy" decoding="async"></li>
+          <li class="rp-step rp-step--2"><img class="rp-img" src="assets/rp-step-2.webp" alt="Post a job, step 2 of 3: vacancy description" width="954" height="1604" loading="lazy" decoding="async"></li>
+          <li class="rp-step rp-step--3"><img class="rp-img" src="assets/rp-step-3.webp" alt="Post a job, step 3 of 3: requirements for the candidate" width="926" height="1826" loading="lazy" decoding="async"></li>
+        </ol>
+      </section>
+
+      <section class="rp-check" aria-labelledby="check-h">
+        <div class="rp-check-desk">
+          <h2 class="rp-label" id="check-h">Vacancy check screen</h2>
+          <img class="rp-img" src="assets/rp-check.webp" alt="Vacancy check before publishing: summary, requirements and company details" width="1386" height="1734" loading="lazy" decoding="async">
+        </div>
+        <div class="rp-check-mob">
+          <h3 class="rp-plain">Mobile Adaptive</h3>
+          <img class="rp-img" src="assets/rp-check-mobile.webp" alt="Vacancy check on mobile" width="466" height="1730" loading="lazy" decoding="async">
+        </div>
+      </section>
+
+      <section class="rp-sec rp-mobile" aria-labelledby="mobile-h">
+        <h2 class="rp-label" id="mobile-h">Mobile Adaptive</h2>
+        <img class="rp-img rp-phone rp-phone--1" src="assets/rp-mobile-saved.webp" alt="My vacancies on mobile, saved tab" width="652" height="1938" loading="lazy" decoding="async">
+        <img class="rp-img rp-phone rp-phone--2" src="assets/rp-mobile-published.webp" alt="My vacancies on mobile, published tab" width="652" height="1636" loading="lazy" decoding="async">
+      </section>
+
+      <section class="rp-sec rp-popup" aria-labelledby="popup-h">
+        <h2 class="rp-label" id="popup-h">Pop-Up Window</h2>
+        <img class="rp-img" src="assets/rp-popup.webp" alt="Confirmation pop-up: the post is under review by the moderator" width="1296" height="698" loading="lazy" decoding="async">
+      </section>
+    </div>
+  </div>
+</main>
+
+<section class="ink case-end" id="case-end" aria-label="Next">
+  <div class="shell">
+    <a class="cend-next" href="../../#works" data-holo="md"><span class="t t-h4"><svg class="ico l" aria-hidden="true"><use href="#i-l"/></svg>All work</span></a>
+    <a class="pill light arrow" href="../../#contact" data-holo="md">Start a conversation<span class="bd"><svg class="ico ur" aria-hidden="true"><use href="#i-ur"/></svg></span></a>
+  </div>
+</section>
+
+<script src="../shared/case.js?v=20261127d"></script>
+<script src="../../shared/totop.js?v=20261127d" defer></script>
+</body>
+</html>

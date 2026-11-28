@@ -1,0 +1,235 @@
+/* Recruiting platform case theme (DESIGN.md §5.11): a port of the finished Figma case ("Behance", 1440 wide), scoped to
+   cases/recruiting-platform/ only. Linked before shared/type.css, like trashout.css. The shell (header, intro sheet,
+   end block) is untouched. Full-bleed bands (warm, gray, near-black, white) follow the Figma frame; the body does not use
+   the .cb-* components. Layout: the Figma content is 1296 wide at 1440 (72px sides), so .rp-shell caps .shell at that
+   content width and every composition offset is a percentage of 1296. Offsets apply at >=1024 only; below that
+   everything is a stack in source order. Images: assets/*.webp; ratio from the width/height attributes (height:auto). */
+
+/* tokens: --rp-* (§5.11), used only on this page */
+.case-rp{
+  --rp-warm:#f0ebe9;          /* cover + About band */
+  --rp-gray:#f6f6f6;          /* design process band */
+  --rp-word:#e9e9e9;          /* "DesignProcess-" background word, decorative */
+  --rp-dark:#080a10;          /* persona → designed screens band */
+  --rp-white:#ffffff;         /* steps → pop-up band */
+  --rp-sw-1:#1c2321; --rp-sw-2:#949796; --rp-sw-3:#e3dff2; --rp-sw-4:#158d45;   /* product palette */
+  --rp-font-label:"Playfair Display", Georgia, serif;
+  --rp-font-spec:"Poppins", "Helvetica Neue", Arial, sans-serif;
+
+  /* type (case scale) */
+  --rp-t-label:1.25rem;       /* 20: small italic labels */
+  --rp-t-label-md:1.5rem;     /* 24 → 32 (1024): Persona, Product hypotheses */
+  --rp-t-label-lg:2rem;       /* 32 → 48 (1024): CJM */
+  --rp-t-steps:2rem;          /* 32 → 40 (1024): Steps for vacancy posting */
+  --rp-t-lead:1.125rem;       /* 18 → 24 (1024): large body text */
+  --rp-t-stage:2rem;          /* 32 → 48 (1024): process stage list */
+  --rp-t-word:6rem;           /* 96 → 160 (768) → 216 (1024): background word */
+  --rp-t-display:2.5rem;      /* 40 → 64 (1024): "Designed screens" */
+  --rp-t-spec:4.5rem;         /* 72 → 100 (1024): Poppins specimen */
+
+  /* layout */
+  --rp-content:81rem;         /* 1296: Figma content width */
+  --rp-sec:5rem;              /* 80 → 112 (768) → 160 (1024): gap between blocks */
+  --rp-col-2:38.12%;          /* x 566 */
+  --rp-col-3:76.16%;          /* x 1059 */
+  --rp-col-about:36.5%;       /* x 545 */
+  --rp-col-mid:50.77%;        /* x 730 */
+  --rp-star:6.25rem;          /* 100 */
+  --rp-phone-w:20rem;         /* 320: mobile screens */
+}
+@media (min-width:768px){.case-rp{--rp-sec:7rem;--rp-t-word:10rem}}
+@media (min-width:1024px){.case-rp{
+  --rp-t-label-md:2rem;--rp-t-label-lg:3rem;--rp-t-steps:2.5rem;--rp-t-lead:1.5rem;--rp-t-stage:3rem;
+  --rp-t-word:13.5rem;--rp-t-display:4rem;--rp-t-spec:6.25rem;--rp-sec:10rem;
+}}
+
+/* the area behind the intro's and end block's rounded corners: warm above, white below (the page is far taller than
+   one screen, so the 50% split never shows) */
+body.case-rp{background:linear-gradient(180deg, var(--rp-warm) 50%, var(--rp-white) 50%)}
+
+main.rp{color:var(--text)}
+:where(.rp) :where(ul,ol){list-style:none;margin:0;padding:0}
+:where(.rp) :where(h2,h3,p,blockquote,figure){margin:0}
+.rp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* bands and container */
+.rp-band{position:relative}
+.rp-band--warm{background:var(--rp-warm)}
+.rp-band--gray{background:var(--rp-gray);overflow:hidden}
+.rp-band--dark{
+  background:var(--rp-dark);color:var(--on-ink);color-scheme:dark;
+  --text:var(--on-ink);--text-2:var(--on-ink-2);--ring-light:var(--ring-ink);
+}
+.rp-band--white{background:var(--rp-white)}
+.shell.rp-shell{max-width:calc(var(--rp-content) + 4rem)}
+.rp-sec{padding-top:var(--rp-sec)}
+
+/* shared pieces */
+.rp-img{display:block;width:100%;height:auto}
+.rp-label{font-family:var(--rp-font-label);font-style:italic;font-weight:400;font-size:var(--rp-t-label);line-height:1.3;letter-spacing:-.01em}
+.rp-label--md{font-size:var(--rp-t-label-md)}
+.rp-label--lg{font-size:var(--rp-t-label-lg);line-height:1.2}
+.rp-label--steps{font-size:var(--rp-t-steps);line-height:1.1;letter-spacing:-.03em}
+.rp-plain{font-size:var(--rp-t-label);font-weight:400;line-height:1.3}
+.rp-lead{font-size:var(--rp-t-lead);font-weight:400;line-height:1.35}
+.rp-num{font-variant-numeric:tabular-nums}
+.rp-display{font-size:var(--rp-t-display);font-weight:400;line-height:1.2;letter-spacing:-.01em;text-align:center}
+
+/* decorative stars: hidden below 768 */
+.rp-star{display:none;width:var(--rp-star);height:var(--rp-star);color:var(--text);pointer-events:none}
+@media (min-width:768px){.rp-star{display:block}}
+
+/* 1–2 · Cover + About */
+.rp-band--warm>.shell{padding-top:3rem;padding-bottom:var(--rp-sec)}
+.rp-cover{max-width:none}
+.rp-about{display:grid;gap:1.5rem;margin-top:3rem}
+@media (min-width:1024px){
+  .rp-band--warm>.shell{padding-top:9rem;padding-bottom:10rem}
+  .rp-about{grid-template-columns:var(--rp-col-about) 1fr;gap:0;margin-top:8.75rem}
+  .rp-about-text{max-width:50.125rem;text-indent:19.375rem}       /* 802 wide; line one starts at x 855 */
+}
+.rp-band--warm>.shell{position:relative}
+.rp-star--about{position:absolute;left:2rem;bottom:calc(var(--rp-star) / -2);z-index:var(--z-raised)}   /* (72, 1366): straddles into the gray band */
+
+/* 3 · Design process: background word, stage list over it, three staggered columns */
+.rp-process>.shell{position:relative;z-index:var(--z-decor);padding-top:var(--rp-sec);padding-bottom:var(--rp-sec)}
+.rp-bigword{position:absolute;left:-1.5rem;top:7rem;font-size:var(--rp-t-word);font-weight:300;line-height:1;letter-spacing:-.03em;white-space:nowrap;color:var(--rp-word);pointer-events:none;user-select:none}
+.rp-stages{display:grid;gap:1rem;font-size:var(--rp-t-stage);line-height:1.2;letter-spacing:-.03em}
+.rp-stages-img .rp-img{width:12.5rem}
+.rp-pcols{position:relative;display:grid;gap:3rem;margin-top:5rem}
+.rp-star--process{position:absolute;right:0;top:-2.1875rem}
+.rp-plist{margin-top:1.5rem;line-height:1.75}
+.rp-pcol--1 .rp-num{margin-top:3rem}
+@media (min-width:1024px){
+  .rp-process>.shell{padding-top:10.375rem;padding-bottom:7.5rem}
+  .rp-bigword{left:-5.9375rem;top:18.8125rem}                    /* x -95, y 1717 of the frame */
+  .rp-stages{margin-left:63.5%;gap:2.5rem}                        /* x 895 */
+  .rp-pcols{grid-template-columns:var(--rp-col-2) calc(var(--rp-col-3) - var(--rp-col-2)) 1fr;gap:0;margin-top:6.5rem}
+  .rp-pcol--1{display:flex;flex-direction:column}
+  .rp-pcol--1 .rp-num{margin-top:auto}
+  .rp-pcol--2{margin-top:15.375rem}                               /* y 2461 vs 2215 */
+  .rp-pcol--3{margin-top:21rem}                                   /* y 2551 */
+  .rp-star--process{right:auto;left:90.6%;top:-2.1875rem}         /* (1246, 2180) */
+}
+
+/* 4 · Persona: text, then role, quote over the photo */
+.rp-band--dark>.shell{padding-top:var(--rp-sec)}
+.rp-persona{display:grid;gap:1.5rem}
+.rp-persona-art{display:grid;gap:1.5rem;margin-top:1.5rem}
+.rp-persona-photo{max-width:26.25rem}
+@media (min-width:1024px){
+  .rp-band--dark>.shell{padding-top:5.5rem}
+  .rp-persona{grid-template-columns:var(--rp-col-2) 1fr;gap:0}
+  .rp-persona-text{max-width:39.875rem}                            /* 638 */
+  .rp-persona-art{grid-column:1/-1;position:relative;display:block;height:25.8125rem;margin-top:5.5rem}   /* 413 */
+  .rp-persona-photo{position:absolute;left:67.6%;top:0;width:32.4%;max-width:none}   /* (948, 3200), 420 wide */
+  .rp-persona-role{position:absolute;left:var(--rp-col-2);top:6.6875rem}             /* (566, 3307) */
+  .rp-persona-art{isolation:isolate}
+  /* Figma sets the quote with a difference blend: white over the dark band, near-black where it crosses the light photo */
+  .rp-persona-quote{position:absolute;left:49%;top:1.625rem;width:25.0625rem;z-index:var(--z-raised);color:var(--on-ink);mix-blend-mode:difference}   /* (707, 3226), 401 */
+}
+
+/* 5 · CJM: a real table; scrolls sideways below 1024 */
+.rp-cjm-head{position:relative;margin-bottom:2rem}
+.rp-star--cjm{position:absolute;right:0;top:-2.1875rem}                /* (1268, 3909) */
+.rp-cjm{position:relative;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:.75rem;scrollbar-color:var(--on-ink-3) transparent}
+.rp-cjm:focus-visible{outline:2px solid var(--ring-ink);outline-offset:2px}
+.rp-cjm table{width:100%;min-width:64rem;border-collapse:collapse;table-layout:fixed}
+.rp-cjm th,.rp-cjm td{padding:0;text-align:left;vertical-align:top;font-weight:400}
+.rp-cjm .rp-cjm-rh{width:0;border:0}
+.rp-cjm thead th{width:25.38%}                                    /* 329 */
+.rp-cjm thead th:first-of-type{width:23.84%}                       /* 309 */
+.rp-cjm tbody tr{border-top:1px solid var(--on-ink)}
+.rp-cjm tbody tr:last-child{border-bottom:1px solid var(--on-ink)}
+.rp-cjm tbody td+td{border-left:1px solid var(--on-ink)}
+.rp-cell{display:grid;grid-template:"st st" 1fr "tx rw" auto / minmax(0,1fr) auto;gap:.75rem;min-height:16.25rem;padding:.75rem 1rem}   /* rows 260 tall */
+.rp-cjm td:nth-child(2) .rp-cell{padding-left:0}
+.rp-cell-st{grid-area:st;font-size:.75rem;line-height:1.4;max-width:10rem}
+.rp-cell p{grid-area:tx;align-self:end;font-size:.875rem;line-height:1.3;max-width:11rem}
+.rp-cell-row{grid-area:rw;align-self:end;font-size:.75rem;line-height:1.4}
+@media (min-width:1024px){.rp-cjm{overflow:visible;padding-bottom:0}.rp-cjm table{min-width:0}.rp-cjm-sec{padding-top:20.5rem}}
+
+/* 6 · Product hypotheses: photo left, 2 × 2 cards right */
+.rp-hyp-head{display:grid;gap:1rem;margin-bottom:2.5rem}
+.rp-hyp{display:grid;gap:2.5rem}
+.rp-hyp-cards{display:grid;gap:2.5rem}
+.rp-hyp-cards li{padding-top:.75rem;border-top:1px solid var(--on-ink)}
+.rp-hyp-cards p+p{margin-top:1.3em}
+@media (min-width:640px){.rp-hyp-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem 1rem}}
+@media (min-width:1024px){
+  .rp-hyp-head{grid-template-columns:var(--rp-col-mid) 1fr;align-items:end;gap:0;margin-bottom:4.5rem}
+  .rp-hyp-head .rp-num{order:-1}
+  .rp-hyp{grid-template-columns:49.69% minmax(0,1fr);gap:.875rem}   /* photo 644, cards from x 730 */
+  .rp-hyp-cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(18.4375rem,auto);gap:0 1.25rem;align-content:start}   /* rows 295 apart */
+  .rp-hyp-cards li{padding-right:.5rem}
+}
+
+/* 7–8 · Font specimen, palette */
+.rp-spec{margin-top:2.5rem;font-family:var(--rp-font-spec);font-weight:200;font-size:var(--rp-t-spec);line-height:1.2;color:transparent;-webkit-text-stroke:1px var(--on-ink)}
+@supports not (-webkit-text-stroke:1px #fff){.rp-spec{color:var(--on-ink)}}
+.rp-palette{padding-top:3rem}
+.rp-swatches{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.25rem;max-width:26.8125rem;margin-top:1.5rem}   /* 429 */
+.rp-sw{width:8rem;height:8rem}
+.rp-sw--1{background:var(--rp-sw-1)}.rp-sw--2{background:var(--rp-sw-2)}.rp-sw--3{background:var(--rp-sw-3)}
+.rp-sw--4{flex-basis:100%;height:2.875rem;background:var(--rp-sw-4)}   /* 429 × 46 bar */
+@media (max-width:639px){.rp-sw:not(.rp-sw--4){width:5.5rem;height:5.5rem}.rp-swatches{max-width:19rem}}
+@media (min-width:1024px){
+  .rp-font{padding-top:7rem}
+  .rp-palette{padding-top:6.5rem;margin-left:66.9%}               /* x 939 */
+  .rp-swatches{margin-top:2.5rem;gap:1.625rem 1.25rem}
+}
+
+/* 9 · Designed screens: the image crosses the dark → white boundary 141/794 down */
+.rp-designed{padding-top:var(--rp-sec)}
+.rp-designed-fig{position:relative;z-index:0;max-width:62.8125rem;margin:2rem auto 0}   /* 1005 */
+.rp-designed-fig::before{content:"";position:absolute;z-index:-1;top:17.76%;bottom:-1px;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--rp-white)}
+@media (min-width:1024px){.rp-designed{padding-top:9.375rem}.rp-designed-fig{margin-top:3.125rem}}
+
+/* 10 · Steps for vacancy posting: three overlapping screens (z: step 3, step 1, step 2 on top) */
+.rp-steps-sec{padding-top:var(--rp-sec)}
+.rp-steps-head{display:grid;gap:1.5rem}
+.rp-steps{display:grid;gap:2rem;justify-items:center;margin-top:3rem}
+.rp-step{width:100%;max-width:30rem}
+@media (min-width:1024px){
+  .rp-steps-sec{padding-top:9rem}
+  .rp-steps-head{grid-template-columns:12.73% 38.04% 1fr;gap:0}  /* 06 | heading at x 237 | text at x 730 */
+  .rp-br{display:block;white-space:nowrap}                         /* "Steps for / vacancy posting": the Figma line break */
+  .rp-steps-head .rp-lead{max-width:39.875rem}
+  .rp-steps{position:relative;display:block;aspect-ratio:1296 / 1025;margin-top:2rem}
+  .rp-step{position:absolute;max-width:none}
+  .rp-step--1{left:0;top:5.95%;width:36.34%;z-index:2}
+  .rp-step--2{left:28.24%;top:21.76%;width:36.81%;z-index:3}
+  .rp-step--3{left:64.27%;top:0;width:35.73%;z-index:1}
+}
+
+/* 11 · Vacancy check: desktop left, mobile at column 3 */
+.rp-check{display:grid;gap:3rem;padding-top:var(--rp-sec)}
+.rp-check .rp-img{margin-top:1.5rem}
+.rp-check-mob .rp-img{max-width:14.1875rem;margin-inline:auto}  /* 227 */
+@media (min-width:1024px){
+  .rp-check{grid-template-columns:52.86% 23.3% 17.52%;gap:0;padding-top:.75rem}
+  .rp-check-mob{grid-column:3}
+  .rp-check .rp-img{margin-top:2.5rem}
+  .rp-check-mob .rp-plain{padding-top:.5625rem}
+  .rp-check-mob .rp-img{margin-top:1.9375rem;margin-inline:0;max-width:none}
+}
+
+/* 12 · Mobile Adaptive: two phones, top-aligned */
+.rp-mobile{display:grid;gap:2rem;justify-items:center}
+.rp-mobile .rp-label{justify-self:start}
+.rp-phone{max-width:var(--rp-phone-w)}
+@media (min-width:1024px){
+  .rp-mobile{grid-template-columns:23.3% 24.69% 9.65% 24.69% 1fr;align-items:start;justify-items:stretch;gap:0}
+  .rp-mobile .rp-label{grid-column:1;padding-top:1.375rem}
+  .rp-phone--1{grid-column:2}
+  .rp-phone--2{grid-column:4}
+}
+
+/* 13 · Pop-up */
+.rp-popup{display:grid;gap:2rem;padding-bottom:var(--rp-sec)}
+.rp-popup .rp-img{max-width:37.5rem;justify-self:center}       /* 600 */
+@media (min-width:1024px){
+  .rp-popup{grid-template-columns:26.85% 46.3% 1fr;gap:0;padding-top:8rem;padding-bottom:7rem}
+  .rp-popup .rp-label{padding-top:1.5rem}
+  .rp-popup .rp-img{justify-self:stretch;max-width:none}
+}

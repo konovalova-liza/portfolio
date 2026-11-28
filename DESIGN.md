@@ -28,6 +28,7 @@ How to use: read this table, run `grep -n '^##' DESIGN.md`, then read only the s
 | 5.8 | GAAPT case theme | GAAPT case theme | GAAPT case only |
 | 5.9 | NXP case theme | NXP case theme | NXP case only |
 | 5.10 | TrashOut case theme | TrashOut case theme (Figma port) | TrashOut case only |
+| 5.11 | Recruiting platform case theme | Recruiting platform case theme (Figma port) | Recruiting platform case only |
 | 6 | Accessibility | A11y rules | Focus, dialogs, ARIA, keyboard |
 | 7.1 | Open questions | Undecided values to flag, not pick | **Always read** |
 | 8 | Stage 3 backlog — open debt | Known homepage gaps vs. v1 | Cleaning up the homepage, or before claiming it matches v1 |
@@ -1199,6 +1200,64 @@ The TrashOut case (`cases/trashout/`, added 2026-11-27) is a port of the finishe
 11. **More screens**: 3 + 4 screens, centred (`4rem` / `6rem` gaps). Below 1024: 2-up grid.
 
 **Rules.** No colours beyond this table. Text in `main` never below `--to-text-2`; minimum 12px, reading text 14px+. No `.cb-*` component is restyled here. No `--to-*` outside `cases/trashout/`. Re-measure the Approach contrast whenever `to-cart.webp` or `--to-scrim` changes.
+
+### 5.11 Recruiting platform case theme
+The Recruiting platform case (`cases/recruiting-platform/`, added 2026-11-28) is a port of the finished Figma case (file "Portfolio", frame "Behance", 1440 × 11885): full-bleed bands (warm, light gray, near-black, white) that follow the Figma composition section by section. Scope: `body.case-rp` and `main.rp`, styles in `cases/recruiting-platform/rp.css`, linked only from `cases/recruiting-platform/index.html` (before `shared/type.css`, as `trashout.css`). `cases/shared/` and the template are unchanged; header, intro sheet, chips and end block are the usual §4.17 shell. The old `cases/recruiting-platform.html` redirect stays as is.
+
+**How it differs from TrashOut (§5.10).** Same process (Figma port, no `.cb-*` components, every block its own `.rp-*` rule), but the body is not one colour: four bands, top to bottom, with the "Designed screens" image straddling the dark → white boundary. Copy comes verbatim from `~/Documents/recruiting-platform_screens/recruiting-platform-copy.md`, layout from `LAYOUT-recruiting-platform.md` and `ref/01…06-*.png`. The client and the sample company are never named in text, alt or file names; their logos stay inside the screens as in Figma.
+
+**Images** (2026-11-28): 13 WebP files in `cases/recruiting-platform/assets/`, made with cwebp 1.5.0 (`-q 94 -m 6 -sharp_yuv -af`, max 2400px wide; only the cover was resized, 2592 → 2400). Each ≤ 300 KB (largest `rp-hypotheses` 273 KB), total 1,187 KB. First load at 1440 ≈ 340 KB (cover, process thumbnail, fonts, CSS/JS). Sources, names and alts: `~/Documents/recruiting-platform_screens/IMAGES-recruiting-platform.md`. Every `<img>` has `width`/`height` attributes (the file's pixel size) and `.rp-img` (`width:100%; height:auto`); `loading="lazy" decoding="async"` on all but the cover (`fetchpriority="high"`). The process thumbnail is decorative (`alt=""`). Screens already include their device frame; no coded frames.
+
+**Tokens** (on `.case-rp`, used only on this page).
+
+| Token | Value | Where / why |
+|---|---|---|
+| `--rp-warm` | `#f0ebe9` | Cover + About band (Figma). Also the top half of `body.case-rp`'s background, so the area behind the intro sheet's rounded corners matches the band below it |
+| `--rp-gray` | `#f6f6f6` | Design process band (Figma) |
+| `--rp-word` | `#e9e9e9` | "DesignProcess-" background word, a touch darker than `--rp-gray`. Decorative, `aria-hidden` |
+| `--rp-dark` | `#080a10` | Persona → Designed screens band (Figma near-black). Text in it uses `--on-ink` (19.8:1) / `--on-ink-2` (9.6:1) |
+| `--rp-white` | `#ffffff` | Steps → Pop-up band; bottom half of `body.case-rp`'s background (behind the end block's top corners); the white area under the Designed screens image |
+| `--rp-sw-1` … `--rp-sw-4` | `#1c2321` `#949796` `#e3dff2` `#158d45` | Product palette swatches (brief); the last one is the 429 × 46 green bar. Hex values are visually hidden text |
+| `--rp-font-label` | `"Playfair Display", Georgia, serif` | Italic 400: section labels and the serif headings (Persona, CJM, Product hypotheses, Steps) |
+| `--rp-font-spec` | `"Poppins", "Helvetica Neue", Arial, sans-serif` | The product font, weight 200 as an outline, only in the font specimen |
+| `--rp-t-label` | `1.25rem` | 20px small labels (About, Study, Font, Color palette, Vacancy check screen, Mobile Adaptive, Pop-Up Window) and the plain "Mobile Adaptive" |
+| `--rp-t-label-md` | `1.5rem` → `2rem` (1024) | 24 / 32px: Persona, Product hypotheses |
+| `--rp-t-label-lg` | `2rem` → `3rem` (1024) | 32 / 48px: CJM |
+| `--rp-t-steps` | `2rem` → `2.5rem` (1024) | 32 / 40px: Steps for vacancy posting (two lines at ≥1024, break after "for" via `.rp-br`) |
+| `--rp-t-lead` | `1.125rem` → `1.5rem` (1024) | 18 / 24px large body text (About, process items, persona, steps paragraph), line-height 1.35 (process lists 1.75 = Figma's 42px step) |
+| `--rp-t-stage` | `2rem` → `3rem` (1024) | 32 / 48px process stage list (Study … Design) |
+| `--rp-t-word` | `6rem` → `10rem` (768) → `13.5rem` (1024) | 96 / 160 / 216px background word, Onest 300, clipped by the band |
+| `--rp-t-display` | `2.5rem` → `4rem` (1024) | 40 / 64px "Designed screens" |
+| `--rp-t-spec` | `4.5rem` → `6.25rem` (1024) | 72 / 100px Poppins specimen |
+| `--rp-content` | `81rem` | 1296px Figma content width. `.shell.rp-shell` caps `.shell` at `--rp-content + 4rem`, so at 1440 the content starts at x 72 like the frame |
+| `--rp-sec` | `5rem` → `7rem` (768) → `10rem` (1024) | Gap between blocks; at ≥1024 most gaps are the Figma distances instead (see exceptions) |
+| `--rp-col-2` / `--rp-col-3` | `38.12%` / `76.16%` | Figma columns at x 566 / 1059 of the 1296 content |
+| `--rp-col-about` / `--rp-col-mid` | `36.5%` / `50.77%` | x 545 (About text) and x 730 (hypotheses label and cards) |
+| `--rp-star` | `6.25rem` | 100px decorative stars |
+| `--rp-phone-w` | `20rem` | 320px mobile screens (max width, centred below 1024) |
+
+**Mapping.** Inside `.rp-band--dark`: `--text` → `--on-ink`, `--text-2` → `--on-ink-2`, `--ring-light` → `--ring-ink`, `color-scheme:dark`. Light bands use the site `--text`. The CJM scroll region's focus ring is `--ring-ink`.
+
+**Type.** Onest (site) for all body text, replacing Figma's Roboto / Poppins body text. Own fonts (two, §4.17): Playfair Display Italic 400 for labels and serif headings, Poppins 200 only in the specimen. The page requests Onest **300** in addition to 400–600, for the background word only. CJM cell text `.875rem` (14px), stage names and row labels `.75rem` (12px, the minimum); hypotheses `.t-body-sm`.
+
+**Scoped exceptions** (this page only):
+- **Difference blend on the persona quote** (≥1024): the quote is set with `mix-blend-mode:difference` in `--on-ink`, so it reads white over the dark band and near-black where it crosses the light photo, exactly as the Figma frame does. `.rp-persona-art` is `isolation:isolate`. Below 1024 there is no overlap and no blend.
+- **Spacing beyond the scale** (≥1024 only), taken from the Figma frame: band paddings `9rem` / `10rem` (warm), `10.375rem` / `7.5rem` (gray), `5.5rem` (dark top); process column offsets `15.375rem` / `21rem`; CJM top `20.5rem`; persona art height `25.8125rem` with role `6.6875rem` and quote `1.625rem` from its top; About first-line indent `19.375rem`; hypotheses card rows `18.4375rem`; Designed screens `9.375rem` / `3.125rem`; background word at `left:-5.9375rem; top:18.8125rem`; percentage positions of the three overlapping step screens (`aspect-ratio:1296/1025` box, z-order step 3, step 1, step 2) and of the vacancy check, mobile and pop-up columns.
+- **Body background split** `linear-gradient(--rp-warm 50%, --rp-white 50%)`: only visible behind the shell's rounded corners (the page is ~12,000px tall).
+- **Designed screens boundary**: `.rp-designed-fig::before` paints `--rp-white` full-bleed from 17.76% (141/794) of the image height down, behind the image.
+
+**Blocks** (top to bottom; ≥1024 composition, then the stacked fallback):
+1. **Cover** `.rp-cover` (1296 × 809, square corners; logo and rules baked in) and **About** (label | text at `--rp-col-about`, first line indented). Star at (72, 1366) straddles into the gray band.
+2. **Design process** `.rp-process`: visually hidden `h2`; background word; stage list at x 895 with the thumbnail; three staggered columns (`.rp-pcol--1/2/3`), "03" at the bottom of column 1; star at (1246, 2180).
+3. **Persona**: label | text; role "PM", quote and photo positioned in `.rp-persona-art`. Below 1024: text, role, quote, photo.
+4. **CJM** `.rp-cjm`: a real `<table>` with `caption`, `th scope="col"` stage headers and `th scope="row"` row headers (both visually hidden, the row-header column is `width:0`); the visible stage name and row label repeated in each cell are `aria-hidden`. 1px `--on-ink` rules: top of each row, after the last row, between columns. `.rp-cjm` is `position:relative` so the hidden headers stay inside the scroller. Below 1024 it scrolls sideways (`min-width:64rem`) inside a focusable region.
+5. **Product hypotheses**: "05" + label; photo (644) and a 2 × 2 grid of cards (1px top rule, three paragraphs). Below 1024: photo, then cards (2 columns from 640).
+6. **Font** (outline Poppins, `-webkit-text-stroke:1px`, solid fill where unsupported) and **Color palette** (three 128px swatches + the green bar, at x 939). Below 640 the swatches are 88px.
+7. **Designed screens**: centred heading, 1005px image across the dark → white boundary.
+8. **Steps for vacancy posting**: "06" | heading | paragraph, then three overlapping screens. Below 1024: stacked in step order, max 30rem wide.
+9. **Vacancy check**: desktop (685) left, plain "Mobile Adaptive" + mobile (227) at `--rp-col-3`. **Mobile Adaptive**: two 320px phones, top-aligned. **Pop-Up Window**: 600px image with its shadow. Not ported: "Thanks for watching", the non-commercial note, the Figma footer.
+
+**Rules.** No colours beyond this table and the §2.0 `--on-ink*` tokens. Minimum 12px for any text, 14px for reading text. Stars are inline SVG (`<symbol id="rp-star">`, stroke only, `aria-hidden`), hidden below 768. No `--rp-*` outside `cases/recruiting-platform/`.
 
 ---
 
