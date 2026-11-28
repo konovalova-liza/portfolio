@@ -52,7 +52,8 @@
   --dg-fs-xl:64px;               /* "That's all, folks" */
   --dg-fs-lg:22px;               /* card labels, group headings, recipe list, card text */
   --dg-fs-md:18px;               /* roles, notes, pill, footnote */
-  position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;background:var(--background);color:var(--text)
+  /* ≥768: the board fills the viewport below the sticky header (§4.7), so it and its tab bar are fully visible once docked */
+  position:relative;display:flex;flex-direction:column;height:calc(100vh - var(--hdr-h));height:calc(100dvh - var(--hdr-h));background:var(--background);color:var(--text)
 }
 
 /* top nav: a Figma-style floating toolbar over the board, the hand-drawn close ✕ on the canvas to its right */

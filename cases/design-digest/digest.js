@@ -165,11 +165,16 @@ function targetFor(r){
   const y=r.h+padTop+pad>cam.vh?r.y-padTop:r.y+r.h/2-(padTop+(cam.vh-padTop-pad)/2);
   return{x:clamp(x,cam.W,cam.vw),y:clamp(y,cam.H,cam.vh)};}
 
-function goTo(id,{instant=false,focus=true}={}){
+// keep: an element inside the section that must end up fully in view (the focused control), so keyboard focus is never off-screen
+function goTo(id,{instant=false,focus=true,keep=null}={}){
   const el=world.querySelector(`[data-section="${id}"]`);if(!el)return Promise.resolve(false);
   const done=()=>{if(focus)el.focus({preventScroll:true});live.textContent=el.querySelector('h3,h4').textContent;return true;};
   if(!cam.active){if(focus)el.scrollIntoView({behavior:reduceMQ.matches||instant?'auto':'smooth',block:'start'});return Promise.resolve(done());}
   stop();measure();const r=rectOf(el);if(el.dataset.camH){r.y+=+el.dataset.camY;r.h=+el.dataset.camH;}const t=targetFor(r);
+  if(keep){const k=rectOf(keep);
+    if(k.x<t.x+pad)t.x=k.x-pad;else if(k.x+k.w>t.x+cam.vw-pad)t.x=k.x+k.w-cam.vw+pad;
+    if(k.y<t.y+padTop)t.y=k.y-padTop;else if(k.y+k.h>t.y+cam.vh-pad)t.y=k.y+k.h-cam.vh+pad;
+    t.x=clamp(t.x,cam.W,cam.vw);t.y=clamp(t.y,cam.H,cam.vh);}
   if(instant||reduceMQ.matches||dur<=0){setCam(t.x,t.y);return Promise.resolve(done());}
   const x0=cam.x,y0=cam.y,t0=performance.now();
   return new Promise(res=>{const f=now=>{const k=Math.min((now-t0)/dur,1),e=ease(k);
@@ -182,8 +187,24 @@ function setMode(){cam.active=!stackMQ.matches;stop();
   if(cam.active){measure();setCam(cam.x,cam.y);}else world.style.transform='';}
 
 /* input: wheel on both axes, drag, arrow keys; all no-ops in the mobile stack */
-board.addEventListener('wheel',e=>{if(!cam.active||e.ctrlKey)return;e.preventDefault();
-  const k=e.deltaMode===1?16:e.deltaMode===2?cam.vh:1;panBy(e.deltaX*k,e.deltaY*k);},{passive:false});
+/* scroll handoff (DESIGN.md §5.7): a vertical wheel first docks the board under the sticky header (scrolls the page until
+   the board's top meets the header), then pans the camera; at the camera's top/bottom edge it is not prevented, so the page
+   scrolls on to the end block or back to the intro. Horizontal gestures always pan. */
+const hdr=$('#hdr'),dockTop=()=>hdr?hdr.getBoundingClientRect().height:0;
+const yMin=()=>clamp(-Infinity,cam.H,cam.vh),yMax=()=>clamp(Infinity,cam.H,cam.vh);
+const xMin=()=>clamp(-Infinity,cam.W,cam.vw),xMax=()=>clamp(Infinity,cam.W,cam.vw);
+const canPanY=d=>d>0?cam.y<yMax()-.5:d<0?cam.y>yMin()+.5:false;
+board.addEventListener('wheel',e=>{if(!cam.active||e.ctrlKey)return;
+  const k=e.deltaMode===1?16:e.deltaMode===2?cam.vh:1;let dx=e.deltaX*k,dy=e.deltaY*k;
+  if(Math.abs(dx)>Math.abs(dy)){e.preventDefault();panBy(dx,dy);return;}   // horizontal gesture: always the camera
+  measure();
+  // 1. dock: bring the board fully into view below the header before the camera moves
+  const top=digest.getBoundingClientRect().top,dock=dockTop();let docked=0;
+  if(dy>0&&top>dock+.5)docked=Math.min(dy,top-dock);else if(dy<0&&top<dock-.5)docked=Math.max(dy,top-dock);
+  if(docked){e.preventDefault();scrollBy(0,docked);dy-=docked;if(dy)panBy(dx,canPanY(dy)?dy:0);return;}
+  // 2. camera, or 3. hand off to the page at the camera's edge
+  if(!canPanY(dy))return;
+  e.preventDefault();panBy(dx,dy);},{passive:false});
 let drag=null;
 // a press on the world focuses the board (for arrow keys), never a section, so focusin doesn't re-aim the camera mid-drag
 const CONTROLS='button,a,input,label,select,textarea';
@@ -204,16 +225,21 @@ document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!cam.active||e.altKey|
     after=(x,y)=>x.compareDocumentPosition(y)&Node.DOCUMENT_POSITION_FOLLOWING,list=tabbables().filter(n=>!same(n));
   const next=e.shiftKey?list.filter(n=>after(n,cur)).pop():list.find(n=>after(cur,n));
   if(!next||!world.contains(next))return;
-  e.preventDefault();next.focus({preventScroll:true});goTo(next.closest('[data-section]').dataset.section,{focus:false});});
+  e.preventDefault();next.focus({preventScroll:true});goTo(next.closest('[data-section]').dataset.section,{focus:false,keep:next});});
 board.addEventListener('keydown',e=>{const d=KEYS[e.key];if(!cam.active||!d||e.altKey||e.metaKey||e.ctrlKey)return;
   e.preventDefault();panBy(d[0]*step,d[1]*step);});
+// Page Down / Page Up / Home / End pan the camera by a screen or to its edge; at the edge they are not prevented, so the page scrolls
+const PAGE={PageDown:1,PageUp:-1,End:Infinity,Home:-Infinity};
+board.addEventListener('keydown',e=>{const d=PAGE[e.key];if(!cam.active||!d||e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,textarea,select'))return;
+  measure();if(!canPanY(d))return;e.preventDefault();
+  if(Math.abs(d)===Infinity)panBy(0,(d>0?yMax():yMin())-cam.y);else panBy(0,d*cam.vh*.9);});
 board.addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b)goTo(b.dataset.goto);});
 // overflow:hidden still scrolls when focus lands off-screen; undo that and move the camera instead
 board.addEventListener('scroll',()=>{board.scrollLeft=0;board.scrollTop=0;});
 board.addEventListener('focusin',e=>{if(!cam.active||cam.anim||e.target===board||!e.target.matches(':focus-visible'))return;board.scrollLeft=0;board.scrollTop=0;
   const r=e.target.getBoundingClientRect(),b=board.getBoundingClientRect();
   if(r.left<b.left||r.top<b.top||r.right>b.right||r.bottom>b.bottom){
-    const s=e.target.closest('[data-section]');if(s)goTo(s.dataset.section,{focus:false});}});
+    const s=e.target.closest('[data-section]');if(s)goTo(s.dataset.section,{focus:false,keep:e.target});}});
 new ResizeObserver(()=>{if(cam.active){measure();setCam(cam.x,cam.y);}}).observe(board);
 stackMQ.addEventListener('change',setMode);
 
@@ -228,7 +254,8 @@ window.camera={goTo,panBy,get x(){return cam.x},get y(){return cam.y},get bounds
 /* ---------- glass droplet cursor (DESIGN.md §5.2), ported from prototype; off inside .digest ---------- */
 const FX={dprMax:1.5,drop:{radius:{off:0,read:5,default:16,md:30,lg:72},follow:.2,grow:.12,magnet:.18,drawMin:.4,lensMin:2,settleMs:1200,box:192}};
 const dc=$('#drop'),lens=$('#lens');
-const gl=(!reduceMQ.matches&&!coarse)?dc.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false}):null;
+// the droplet is deferred (backlog #25: #drop/#lens are display:none in the page style), so don't start WebGL for a hidden canvas
+const gl=(!reduceMQ.matches&&!coarse&&getComputedStyle(dc).display!=='none')?dc.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false}):null;
 if(!gl)return;
 const DPR=()=>Math.min(devicePixelRatio||1,FX.dprMax);
 const tasks=[];let looping=false,scrolled=false;
