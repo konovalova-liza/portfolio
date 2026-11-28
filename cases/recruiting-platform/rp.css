@@ -9,7 +9,6 @@
 .case-rp{
   --rp-warm:#f0ebe9;          /* cover + About band */
   --rp-gray:#f6f6f6;          /* design process band */
-  --rp-word:#e9e9e9;          /* "DesignProcess-" background word, decorative */
   --rp-dark:#080a10;          /* persona → designed screens band */
   --rp-white:#ffffff;         /* steps → pop-up band */
   --rp-sw-1:#1c2321; --rp-sw-2:#949796; --rp-sw-3:#e3dff2; --rp-sw-4:#158d45;   /* product palette */
@@ -23,7 +22,6 @@
   --rp-t-steps:2rem;          /* 32 → 40 (1024): Steps for vacancy posting */
   --rp-t-lead:1.125rem;       /* 18 → 24 (1024): large body text */
   --rp-t-stage:2rem;          /* 32 → 48 (1024): process stage list */
-  --rp-t-word:6rem;           /* 96 → 160 (768) → 216 (1024): background word */
   --rp-t-display:2.5rem;      /* 40 → 64 (1024): "Designed screens" */
   --rp-t-spec:4.5rem;         /* 72 → 100 (1024): Poppins specimen */
 
@@ -37,10 +35,10 @@
   --rp-star:6.25rem;          /* 100 */
   --rp-phone-w:20rem;         /* 320: mobile screens */
 }
-@media (min-width:768px){.case-rp{--rp-sec:7rem;--rp-t-word:10rem}}
+@media (min-width:768px){.case-rp{--rp-sec:7rem}}
 @media (min-width:1024px){.case-rp{
   --rp-t-label-md:2rem;--rp-t-label-lg:3rem;--rp-t-steps:2.5rem;--rp-t-lead:1.5rem;--rp-t-stage:3rem;
-  --rp-t-word:13.5rem;--rp-t-display:4rem;--rp-t-spec:6.25rem;--rp-sec:10rem;
+  --rp-t-display:4rem;--rp-t-spec:6.25rem;--rp-sec:10rem;
 }}
 
 /* the area behind the intro's and end block's rounded corners: warm above, white below (the page is far taller than
@@ -93,20 +91,20 @@ main.rp{color:var(--text)}
 
 /* 3 · Design process: background word, stage list over it, three staggered columns */
 .rp-process>.shell{position:relative;z-index:var(--z-decor);padding-top:var(--rp-sec);padding-bottom:var(--rp-sec)}
-.rp-bigword{position:absolute;left:-1.5rem;top:7rem;font-size:var(--rp-t-word);font-weight:300;line-height:1;letter-spacing:-.03em;white-space:nowrap;color:var(--rp-word);pointer-events:none;user-select:none}
+.rp-bigword{position:absolute;left:0;top:7rem;display:block;width:100%;height:auto;pointer-events:none;user-select:none}   /* the band is full-bleed, so 100% = the viewport edge to edge; letters are cropped in the image */
 .rp-stages{display:grid;gap:1rem;font-size:var(--rp-t-stage);line-height:1.2;letter-spacing:-.03em}
 .rp-stages-img .rp-img{width:12.5rem}
 .rp-pcols{position:relative;display:grid;gap:3rem;margin-top:5rem}
 .rp-star--process{position:absolute;right:0;top:-2.1875rem}
 .rp-plist{margin-top:1.5rem;line-height:1.75}
-.rp-pcol--1 .rp-num{margin-top:3rem}
 @media (min-width:1024px){
   .rp-process>.shell{padding-top:10.375rem;padding-bottom:7.5rem}
-  .rp-bigword{left:-5.9375rem;top:18.8125rem}                    /* x -95, y 1717 of the frame */
+  .rp-bigword{top:18.8125rem}                                     /* y 1717 of the frame */
   .rp-stages{margin-left:63.5%;gap:2.5rem}                        /* x 895 */
   .rp-pcols{grid-template-columns:var(--rp-col-2) calc(var(--rp-col-3) - var(--rp-col-2)) 1fr;gap:0;margin-top:6.5rem}
-  .rp-pcol--1{display:flex;flex-direction:column}
-  .rp-pcol--1 .rp-num{margin-top:auto}
+  .rp-pcol--1,.rp-pcol--2,.rp-pcol--3,.rp-pnum{grid-row:1}
+  .rp-pcol--1{grid-column:1}.rp-pcol--2{grid-column:2}.rp-pcol--3{grid-column:3}
+  .rp-pnum{grid-column:1;align-self:end}                /* "01" at the bottom of column 1; below 1024 it follows the Design column */
   .rp-pcol--2{margin-top:15.375rem}                               /* y 2461 vs 2215 */
   .rp-pcol--3{margin-top:21rem}                                   /* y 2551 */
   .rp-star--process{right:auto;left:90.6%;top:-2.1875rem}         /* (1246, 2180) */
@@ -143,6 +141,7 @@ main.rp{color:var(--text)}
 .rp-cjm tbody tr:last-child{border-bottom:1px solid var(--on-ink)}
 .rp-cjm tbody td+td{border-left:1px solid var(--on-ink)}
 .rp-cell{display:grid;grid-template:"st st" 1fr "tx rw" auto / minmax(0,1fr) auto;gap:.75rem;min-height:16.25rem;padding:.75rem 1rem}   /* rows 260 tall */
+@media (max-width:767px){.rp-cell{min-height:10rem}}             /* 160: mobile rows hold their text with little empty space */
 .rp-cjm td:nth-child(2) .rp-cell{padding-left:0}
 .rp-cell-st{grid-area:st;font-size:.75rem;line-height:1.4;max-width:10rem}
 .rp-cell p{grid-area:tx;align-self:end;font-size:.875rem;line-height:1.3;max-width:11rem}
