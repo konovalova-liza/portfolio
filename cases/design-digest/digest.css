@@ -82,6 +82,13 @@
 .digest .dg-ref[hidden]{display:none}
 .digest .dg-status{position:absolute;left:var(--dg-cam-pad);top:var(--dg-cam-pad);font-size:.875rem;color:var(--text-2)}
 
+/* activation hint (§5.7): bottom centre of the board while it is inactive, the .dg-pill look; fades out while .is-active */
+.digest .dg-hint{position:absolute;left:50%;bottom:var(--dg-bar-top);z-index:var(--z-raised);transform:translateX(-50%);display:inline-flex;white-space:nowrap;
+  border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--surface);padding:4px 12px;font-family:var(--dg-font);font-size:var(--dg-fs-md);line-height:26px;color:var(--text);
+  pointer-events:none;transition:opacity var(--dur-micro) var(--ease-hover)}
+.digest .dg-board.is-active + .dg-hint{opacity:0}
+@media (prefers-reduced-motion:reduce){.digest .dg-hint{transition:none}}
+
 /* sections: Figma frames at board px; content is positioned per element (.dg-at) on desktop and flows on mobile */
 .digest .dg-sec{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);font-family:var(--dg-font);color:var(--text)}
 .digest .dg-sec:focus{outline:none}
@@ -243,6 +250,7 @@
   .digest .dg-board{overflow:visible;touch-action:auto;cursor:auto}
   .digest .dg-world{position:static;width:auto;height:auto;transform:none!important;display:flex;flex-direction:column;gap:3rem;padding:1.5rem max(1.25rem, env(safe-area-inset-left, 0px)) 3rem}
   .digest .dg-status{position:static}
+  .digest .dg-hint{display:none}
   .digest :is(.dg-ref,.dg-trail,.dg-props){display:none}
   .digest .dg-sec{position:relative;left:auto;top:auto;width:100%;height:auto;display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem}
   .digest .dg-sec[data-section="hero"]{aspect-ratio:var(--aw) / var(--ah)}

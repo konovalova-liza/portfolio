@@ -183,28 +183,21 @@ function goTo(id,{instant=false,focus=true,keep=null}={}){
     cam.anim=requestAnimationFrame(f);});
 }
 
-function setMode(){cam.active=!stackMQ.matches;stop();
+function setMode(){cam.active=!stackMQ.matches;stop();if(!cam.active)board.classList.remove('is-active');
   if(cam.active){measure();setCam(cam.x,cam.y);}else world.style.transform='';}
 
 /* input: wheel on both axes, drag, arrow keys; all no-ops in the mobile stack */
-/* scroll handoff (DESIGN.md §5.7): a vertical wheel first docks the board under the sticky header (scrolls the page until
-   the board's top meets the header), then pans the camera; at the camera's top/bottom edge it is not prevented, so the page
-   scrolls on to the end block or back to the intro. Horizontal gestures always pan. */
-const hdr=$('#hdr'),dockTop=()=>hdr?hdr.getBoundingClientRect().height:0;
-const yMin=()=>clamp(-Infinity,cam.H,cam.vh),yMax=()=>clamp(Infinity,cam.H,cam.vh);
-const xMin=()=>clamp(-Infinity,cam.W,cam.vw),xMax=()=>clamp(Infinity,cam.W,cam.vw);
-const canPanY=d=>d>0?cam.y<yMax()-.5:d<0?cam.y>yMin()+.5:false;
-board.addEventListener('wheel',e=>{if(!cam.active||e.ctrlKey)return;
-  const k=e.deltaMode===1?16:e.deltaMode===2?cam.vh:1;let dx=e.deltaX*k,dy=e.deltaY*k;
-  if(Math.abs(dx)>Math.abs(dy)){e.preventDefault();panBy(dx,dy);return;}   // horizontal gesture: always the camera
-  measure();
-  // 1. dock: bring the board fully into view below the header before the camera moves
-  const top=digest.getBoundingClientRect().top,dock=dockTop();let docked=0;
-  if(dy>0&&top>dock+.5)docked=Math.min(dy,top-dock);else if(dy<0&&top<dock-.5)docked=Math.max(dy,top-dock);
-  if(docked){e.preventDefault();scrollBy(0,docked);dy-=docked;if(dy)panBy(dx,canPanY(dy)?dy:0);return;}
-  // 2. camera, or 3. hand off to the page at the camera's edge
-  if(!canPanY(dy))return;
-  e.preventDefault();panBy(dx,dy);},{passive:false});
+/* click to activate (DESIGN.md §5.7): the wheel scrolls the page until the board is activated by a click or a drag start;
+   while .is-active the wheel pans the camera. Pointer leaving the board, Esc and focus leaving the board deactivate it.
+   ctrl/⌘ + wheel (zoom) is always left to the browser. */
+const activate=()=>{if(cam.active)board.classList.add('is-active');};
+const deactivate=()=>board.classList.remove('is-active');
+board.addEventListener('pointerdown',e=>{if(e.button===0)activate();});
+board.addEventListener('pointerleave',deactivate);
+board.addEventListener('focusout',e=>{if(!board.contains(e.relatedTarget))deactivate();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')deactivate();});
+board.addEventListener('wheel',e=>{if(!cam.active||e.ctrlKey||e.metaKey||!board.classList.contains('is-active'))return;
+  e.preventDefault();const k=e.deltaMode===1?16:e.deltaMode===2?cam.vh:1;panBy(e.deltaX*k,e.deltaY*k);},{passive:false});
 let drag=null;
 // a press on the world focuses the board (for arrow keys), never a section, so focusin doesn't re-aim the camera mid-drag
 const CONTROLS='button,a,input,label,select,textarea';
@@ -228,11 +221,6 @@ document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!cam.active||e.altKey|
   e.preventDefault();next.focus({preventScroll:true});goTo(next.closest('[data-section]').dataset.section,{focus:false,keep:next});});
 board.addEventListener('keydown',e=>{const d=KEYS[e.key];if(!cam.active||!d||e.altKey||e.metaKey||e.ctrlKey)return;
   e.preventDefault();panBy(d[0]*step,d[1]*step);});
-// Page Down / Page Up / Home / End pan the camera by a screen or to its edge; at the edge they are not prevented, so the page scrolls
-const PAGE={PageDown:1,PageUp:-1,End:Infinity,Home:-Infinity};
-board.addEventListener('keydown',e=>{const d=PAGE[e.key];if(!cam.active||!d||e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,textarea,select'))return;
-  measure();if(!canPanY(d))return;e.preventDefault();
-  if(Math.abs(d)===Infinity)panBy(0,(d>0?yMax():yMin())-cam.y);else panBy(0,d*cam.vh*.9);});
 board.addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b)goTo(b.dataset.goto);});
 // overflow:hidden still scrolls when focus lands off-screen; undo that and move the camera instead
 board.addEventListener('scroll',()=>{board.scrollLeft=0;board.scrollTop=0;});
