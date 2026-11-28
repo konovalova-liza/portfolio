@@ -96,8 +96,16 @@ img{display:block}
 .prog .row b{font-weight:inherit;color:rgba(255,255,255,.8)}
 
 /* header */
-/* sticky on every page (DESIGN.md §4.7): solid --ink bar; the negative margin keeps the hero starting at the page top under it, as when the header was absolute */
-header.top{position:sticky;top:0;z-index:var(--z-header);background:var(--ink);margin-bottom:calc(-1 * var(--hdr-h))}
+/* sticky on every page (DESIGN.md §4.7). Homepage: transparent over the hero (as before the sticky change), the solid --ink bar
+   once the hero has passed under it (.is-solid, set by an IntersectionObserver on #heroEnd). The negative margin keeps the hero
+   starting at the page top under the bar. The transition list keeps the .rv reveal (opacity/transform) and adds background-color;
+   reduced motion switches instantly (the global transition:none). */
+header.top{position:sticky;top:0;z-index:var(--z-header);background-color:transparent;margin-bottom:calc(-1 * var(--hdr-h));
+  transition:opacity .8s var(--ease-spring),transform .8s var(--ease-spring),background-color var(--dur-micro) var(--ease-hover);
+  transition-delay:var(--d,0ms),var(--d,0ms),0ms}
+header.top.is-solid{background-color:var(--ink)}
+/* sentinel: crosses the viewport top when the hero's bottom edge reaches the header's bottom edge */
+.hero-end{position:absolute;left:0;bottom:var(--hdr-h);width:1px;height:1px;pointer-events:none}
 header.top .shell{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.25rem;min-height:var(--hdr-h)}
 @media (min-width:640px){header.top .shell{padding-block:1.5rem}}
 .logo{display:flex;align-items:center;gap:.5rem;font-size:1.125rem;font-weight:600;letter-spacing:-.01em;transition:transform .35s var(--ease-hover)}
@@ -179,7 +187,8 @@ header.top .shell{display:flex;align-items:center;justify-content:space-between;
 header.top.dark{color:#fff}
 header.top.dark .logo .ico{color:var(--holo-2)}
 header.top.dark .chip,header.top.dark .menu-btn{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:rgba(255,255,255,.75)}
-header.top.dark .chip .lbl{color:rgba(255,255,255,.5)}header.top.dark .chip .t{color:#fff}header.top.dark .chip .sep{color:rgba(255,255,255,.35)}
+/* label --on-ink-2 like the case-page chip: .5 measured 4.07:1 over the hero photo (DESIGN.md §4.7) */
+header.top.dark .chip .lbl{color:var(--on-ink-2)}header.top.dark .chip .t{color:#fff}header.top.dark .chip .sep{color:rgba(255,255,255,.35)}
 header.top.dark .menu-btn{color:#fff}
 @media (hover:hover){header.top.dark .menu-btn:hover{background:rgba(255,255,255,.2)}}
 
@@ -505,6 +514,7 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
       <span class="mid">Kyiv · remote, worldwide</span>
       <span>Scroll to explore ↓</span>
     </div>
+    <div class="hero-end" id="heroEnd" aria-hidden="true"></div>
   </section>
 
   <section id="about">
@@ -802,6 +812,12 @@ function show(i,dir){const el=document.createElement('div');el.className='item';
 show(0,1);
 function step(s){ci=(ci+s+items.length)%items.length;show(ci,s);}
 $('#carousel').addEventListener('click',e=>{if(e.target.closest('#prev'))step(-1);else step(1);});
+
+/* ---------- header: transparent over the hero, solid after it (DESIGN.md §4.7) ---------- */
+{const hdr=$('#hdr'),end=$('#heroEnd');
+ if(hdr&&end&&'IntersectionObserver' in window){
+   new IntersectionObserver(([e])=>hdr.classList.toggle('is-solid',!e.isIntersecting&&e.boundingClientRect.top<(e.rootBounds?e.rootBounds.top:0))).observe(end);
+ }else if(hdr)hdr.classList.add('is-solid');}
 
 /* ---------- nav + modal ---------- */
 const nav=$('#nav'),modal=$('#modal');
