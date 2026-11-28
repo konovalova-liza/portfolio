@@ -44,7 +44,10 @@
   --dur-pulse:2000ms; /* in-progress dot, one breath (DESIGN.md §4.19) */
   --on-ink:#ffffff; --on-ink-2:rgba(255,255,255,.7); --line-on-ink:rgba(255,255,255,.1);
   --border-on-ink:rgba(255,255,255,.4); --ring-ink:var(--on-ink); --z-header:50; /* §2.0 tokens used by the shared back-to-top button (§4.20) */
+  --hdr-h:5.25rem; /* sticky header height (DESIGN.md §4.7): 84 / 92 (640–1023) / 84 */
 }
+@media (min-width:640px) and (max-width:1023px){:root{--hdr-h:5.75rem}}
+html{scroll-padding-top:var(--hdr-h)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:clamp(16px, calc(5.3333px + .5555vw), 21.3333px);-webkit-font-smoothing:antialiased}
 html.lenis,html.lenis body{height:auto}
@@ -93,8 +96,9 @@ img{display:block}
 .prog .row b{font-weight:inherit;color:rgba(255,255,255,.8)}
 
 /* header */
-header.top{position:absolute;inset-inline:0;top:0;z-index:50}
-header.top .shell{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.25rem}
+/* sticky on every page (DESIGN.md §4.7): solid --ink bar; the negative margin keeps the hero starting at the page top under it, as when the header was absolute */
+header.top{position:sticky;top:0;z-index:var(--z-header);background:var(--ink);margin-bottom:calc(-1 * var(--hdr-h))}
+header.top .shell{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.25rem;min-height:var(--hdr-h)}
 @media (min-width:640px){header.top .shell{padding-block:1.5rem}}
 .logo{display:flex;align-items:center;gap:.5rem;font-size:1.125rem;font-weight:600;letter-spacing:-.01em;transition:transform .35s var(--ease-hover)}
 .logo .ico{font-size:1.25rem;color:var(--accent)}
@@ -747,7 +751,8 @@ const H=document.documentElement;
 function stopScroll(){lenis&&lenis.stop();H.style.position='relative';H.style.overflow='hidden';H.style.height='100%';}
 function startScroll(){lenis&&lenis.start();H.style.removeProperty('position');H.style.removeProperty('overflow');H.style.removeProperty('height');}
 function go(id){const el=document.getElementById(id);if(!el)return;
-  if(lenis){lenis.scrollTo(el,{offset:0});kick();}else scrollTo({top:el.getBoundingClientRect().top+pageYOffset,behavior:reduce?'auto':'smooth'});}
+  const off=$('#hdr').offsetHeight; /* land below the sticky header */
+  if(lenis){lenis.scrollTo(el,{offset:-off});kick();}else scrollTo({top:el.getBoundingClientRect().top+pageYOffset-off,behavior:reduce?'auto':'smooth'});}
 try{scrollTo(0,0);}catch(e){}
 
 /* ---------- loader ---------- */

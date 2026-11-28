@@ -140,6 +140,7 @@ Contrast ratios are WCAG 2.x, computed after alpha-compositing over the stated b
 
   /* Z-index (v1 names, v0 values) */
   --z-bg:0; --z-decor:1; --z-raised:10; --z-content:20; --z-header:50;
+  --hdr-h:5.25rem;                                       /* (2026-11-28) sticky header height: 84px; 5.75rem (92px) at 640–1023; §4.7 */
   --z-lens:99; --z-cursor:100; --z-modal:110; --z-nav:115; --z-loader:120; --z-skip:130;
 
   /* Motion (T6) */
@@ -469,6 +470,13 @@ Tokens refer to §2. Where a component's v0 values are unchanged, the section do
 
 - **`aria-current`:** updates to the section in view and on nav click (T10).
 - **Burger (2026-11-27, homepage):** `.menu-btn` is **icon-only** (`#i-menu`, `1rem`; `aria-label="Open menu"`, `aria-haspopup="dialog"`), a `2.75rem` square (44px tap target, the `.totop` size, §4.20) with the existing glass styles. It shows **exactly where `.pnav` is hidden: below 1024px**, and is `display:none` from 1024, where the inline nav takes over. It opens the existing menu overlay (§4.10). The Kyiv time chip is unchanged (from 768). Case pages and About get the same burger and menu from the case shell (§4.17).
+- **Sticky (2026-11-28, every page):** `header.top` is `position:sticky; top:0` on the homepage, About, every case page and the template, at all widths. Same look as before (logo, nav, Kyiv time chip, burger); no blur on the bar, no hide-on-scroll, no shrink.
+  - **Placement:** a direct child of `body` (sticky only lasts as long as its parent, so on the case shell it sits *before* the `.ink.case-hero` sheet, not inside it, with class `ink`).
+  - **Background:** solid `--ink` (`.ink` on the case shell, `background:var(--ink)` on the homepage), so it stays readable over light and dark case bodies.
+  - **Height:** `--hdr-h` (§2.0): `5.25rem` (84px) below 640 and from 1024, `5.75rem` (92px) at 640–1023, set as `min-height` on `header.top .shell`, so the bar is exactly that tall (at ≥1024 it was 82.8px; +1.2px).
+  - **z-index:** `--z-header` (50): above every case layer (`--z-bg` … `--z-content`, demos and iframes, NXP's fixed cube). Above it stay the cursor lens/droplet (99/100), the contact modal (110), the menu `#nav` (115), the loader (120) and the skip link (130). The back-to-top button shares 50 and never overlaps it.
+  - **Offsets:** `html{scroll-padding-top:var(--hdr-h)}` on every page, so hash jumps (`#works`, `#case-end`, back links) land below the bar. The homepage `go()` (Lenis or native) subtracts the header's height. Sticky elements inside pages add the header: `--cb-sticky-top` = `--hdr-h + 2rem` (§4.17); `.cb-section` `scroll-margin-top` is `2rem` on top of the scroll padding.
+  - **Homepage:** the bar has `margin-bottom:calc(-1 * var(--hdr-h))`, so the hero still starts at the page top underneath it (as when the header was `absolute`); the solid bar now covers the top 84–92px of the hero photo. The reveal (`.rv`, `--y:-14px`) is unchanged: it only animates `transform`/`opacity`, which do not affect stickiness, and reduced motion shows it at rest (§5.4).
 - **Items (2026-11-13):** Home · Work · About · Contact, on the homepage, every case page and the About page. Approach and Numbers are no longer nav items (their homepage sections stay). Home and Work scroll the homepage (`data-go` there; elsewhere Home links to the site root with no hash and Work to `#works`; a visit to `/#home` drops the hash on load, 2026-11-27); **About is a link to `about/`**; Contact opens the contact modal (§4.9), via `#contact` on the site root (`../#contact`, `../../#contact`) from other pages. All links are clean directory URLs (§4.21). On the homepage the About `a` takes the `.pnav` button styles.
 
 ### 4.8 Band "Research / Design / → / Ship"
@@ -664,11 +672,12 @@ Every case page shares one shell. (v1, 2026-11-05)
   - **No process-meta section.** Case pages have no "How it's built", "Under the hood" or similar section about how the page was made. A case ends with its body, then the end block. (2026-11-05: removed from Digest.)
   - Load order: case stylesheet(s), then `shared/type.css`, then `shared/components.css`, then `case.css`, then the page's own `<style>`.
   - **Case fonts (2026-11-05).** A case body may use its project's own font plus at most one more font proposed in that case's chat: **two own fonts per case at most**. They are used only inside `<main>` under the case scope class (like `.digest`), never in the shell. The case's own sizes go into a short case token scale under its prefix (like `--dg-*`), documented in its §5.x section. **Minimum 12px for any text, 14px for reading text** (paragraphs, list items, answers).
-- **Header** (`header.top` inside `.ink.case-hero`, §4.7 single on-ink variant):
+- **Header** (`header.top.ink`, a direct child of `body` just before the `.ink.case-hero` sheet, sticky, §4.7 single on-ink variant; 2026-11-28, it used to sit inside the sheet):
   - Logo → `../../`; `.pnav` Home / Work (`aria-current="page"`) → the site root `../../` (Home, no hash; 2026-11-27) and the anchor `../../#works`, About → `../../about/`, Contact → `../../#contact` (2026-11-13, §4.7 items); `.chip` Kyiv clock (`data-time`, `data-date`, filled by `case.js`). Below 1024 an icon-only burger (§4.7) sits right of the chip in a `.hr` group (`case.js` moves the chip into it) and opens the menu overlay (§4.10).
-  - `.shell` row, `justify-content:space-between`, gap `1.5rem`, padding-block `1.25rem` → `1.5rem` (640). `.pnav` from 1024, `.chip` from 768.
+  - `.shell` row, `justify-content:space-between`, gap `1.5rem`, padding-block `1.25rem` → `1.5rem` (640), `min-height:var(--hdr-h)`. `.pnav` from 1024, `.chip` from 768.
+  - Sticky, `--z-header`, `scroll-padding-top:var(--hdr-h)` on `html`: the shell rule in §4.7 "Sticky".
   - States per §4.7: logo `scale(1.04)`; pnav `translateY(-2px)` + `--on-ink`; ring `--ring-ink`.
-- **Dark intro block** (`section.shell.intro`, same `.ink` sheet as the header; sheet corners `0 0 var(--r-card) var(--r-card)`):
+- **Dark intro block** (`section.shell.intro` in the `.ink.case-hero` sheet, which starts right under the header; sheet corners `0 0 var(--r-card) var(--r-card)`):
   - Padding `2.5rem 0 5rem`, `3rem 0 7rem` at ≥1024.
   - In order: `.back` "← All work" (→ `../../#works`; `.t-label`, `--on-ink-2` → `--on-ink`, hover/focus `translateX(-4px)`, `--dur-micro` `--ease-hover`); `.eyebrow.t-mono` "Case study" (on ink, `margin-top:3rem`); `h1#intro-title` (`tabindex="-1"` so scripts can focus it; `.t-h1`, `max-width:18ch`; **text fill `--holo-gradient`** via `background-clip:text` (2026-11-13, D1 amendment; solid `--on-ink` fallback, `CanvasText` in forced colors, `padding-bottom:.12em; margin-bottom:-.12em` for descenders, `width:fit-content` so the gradient spans the words rather than the 18ch box; set once in `cases/shared/case.css`, so it applies to every page on the shell, the About page included); no ring on programmatic focus, `--ring-ink` on keyboard focus); `.sum` (`.t-body`, `--on-ink-2`, `max-width:40rem`, `margin-top:1.5rem`); `ul.tags` fact chips (`li` = `<b>` label + value: `1px --line-on-ink`, `--r-pill`, `.5rem 1rem`, `.t-body-sm` on the `ul`, `--on-ink-2`; label `<b class="t-mono">` `--on-ink-3`; gap `.5rem`, `margin-top:2rem`); `.ctx` context paragraph (`.t-body`, case text, `--on-ink-2`, `max-width:40rem`, `margin-top:3rem`).
 - **End block** (`section.ink.case-end#case-end`, `aria-label="Next"`; the board's "Skip the board" link targets `#case-end`):
@@ -689,7 +698,7 @@ Every case page shares one shell. (v1, 2026-11-05)
     |---|---|---|
     | `--cb-measure` | `62ch` | Max line length of prose, leads, captions, summary items, feature text: a comfortable reading measure |
     | `--cb-col` | `48rem` | Text column: section head, prose block, inset figure, decision text, outcomes, quote, todo. Wide enough for an inset screenshot, narrower than the 88rem shell |
-    | `--cb-sticky-top` | `2rem` | Feature-row text `top` while sticky, and `scroll-margin-top` of sections. The case header is not sticky (§4.17 Header), so this is only the gap to the viewport top |
+    | `--cb-sticky-top` | `calc(var(--hdr-h) + 2rem)` | Feature-row text `top` while sticky: below the sticky header (§4.7) plus a `2rem` gap (2026-11-28; was `2rem`). Sections use `scroll-margin-top:2rem`, added to the `html` scroll padding |
     | `--cb-crop` | `16/10` | Window of the crop figure: shows the top of a tall dashboard at the usual screen ratio |
     | `--cb-step-w` | `80%` | Steps item width below 1024: the next item peeks by 20%, which is the overflow hint |
     | `--cb-step-w-lg` | `40%` | Steps item width at ≥1024: about 2.5 items in view, so form screenshots stay readable (~500px wide at 1440) and the next item peeks in as the overflow hint. Replaces the old equal-columns row (2026-11-09) |

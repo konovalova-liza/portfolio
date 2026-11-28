@@ -21,6 +21,7 @@
   --shadow-sm:0 1px 2px rgba(0,0,0,.05); --shadow-panel:0 25px 50px -12px rgba(0,0,0,.25); --ring-hairline:0 0 0 1px;
   --blur-ctl:blur(4px); --blur-card:blur(12px); --blur-overlay:blur(16px); --blur-lens:blur(1.4px) saturate(1.8);
   --z-bg:0; --z-decor:1; --z-raised:10; --z-content:20; --z-header:50;
+  --hdr-h:5.25rem;            /* sticky header height: 84 (<640) / 92 (640–1023) / 84 (≥1024); also scroll-padding-top (DESIGN.md §4.7) */
   --z-lens:99; --z-cursor:100; --z-modal:110; --z-nav:115; --z-loader:120; --z-skip:130;
   --ease-spring:cubic-bezier(.22,1,.36,1); --ease-line:cubic-bezier(.215,.61,.355,1);
   --ease-word:cubic-bezier(.165,.84,.44,1); --ease-hover:cubic-bezier(.2,.8,.2,1);
@@ -33,6 +34,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:clamp(16px, calc(5.3333px + .5555vw), 21.3333px);-webkit-font-smoothing:antialiased}
 html{background:var(--ink)} /* overscroll / toolbar area below the end block stays ink (DESIGN.md §4.17) */
+@media (min-width:640px) and (max-width:1023px){:root{--hdr-h:5.75rem}}
+html{scroll-padding-top:var(--hdr-h)} /* anchor jumps land below the sticky header */
 body{background:var(--background);color:var(--text);font-family:var(--font);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
@@ -56,8 +59,9 @@ ul,ol{list-style:none}
 .case-hero{border-radius:0 0 var(--r-card) var(--r-card)}
 
 /* header (§4.7, single on-ink variant; no menu button on case pages) */
-header.top{position:relative;z-index:var(--z-header)}
-header.top .shell{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.25rem}
+/* sticky on every page (§4.7): a direct child of body, solid --ink (.ink), above case content; #nav, modals and the skip link stay above it */
+header.top{position:sticky;top:0;z-index:var(--z-header)}
+header.top .shell{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.25rem;min-height:var(--hdr-h)}
 @media (min-width:640px){header.top .shell{padding-block:1.5rem}}
 .logo{display:flex;align-items:center;gap:.5rem;font-size:1.125rem;font-weight:600;letter-spacing:-.01em;transition:transform var(--dur-micro) var(--ease-hover)}
 .logo .ico{font-size:1.25rem;color:var(--holo-2)}
@@ -143,12 +147,12 @@ html.nav-open,html.nav-open body{overflow:hidden}
 :root{
   --cb-measure:62ch;          /* prose line length */
   --cb-col:48rem;             /* text column: section head, prose block, inset figure */
-  --cb-sticky-top:2rem;       /* feature-row text offset; the case header is not sticky, so this is the gap to the viewport top */
+  --cb-sticky-top:calc(var(--hdr-h) + 2rem);   /* feature-row text offset: below the sticky header, plus a 2rem gap */
   --cb-crop:16/10;            /* crop figure window for tall screenshots */
   --cb-step-w:80%;            /* steps strip item width below 1024: the next item peeks as the overflow hint */
   --cb-step-w-lg:40%;         /* steps strip item width at >=1024: about 2.5 items in view, so form screenshots stay readable and the next one peeks in */
 }
-.cb-section{padding-block:2.5rem;scroll-margin-top:var(--cb-sticky-top)}
+.cb-section{padding-block:2.5rem;scroll-margin-top:2rem}   /* plus html scroll-padding-top (the header) */
 @media (min-width:1024px){.cb-section{padding-block:3.5rem}}
 main>.cb-section:last-child{padding-bottom:5rem}
 @media (min-width:1024px){main>.cb-section:last-child{padding-bottom:7rem}}
