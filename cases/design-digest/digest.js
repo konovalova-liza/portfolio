@@ -234,7 +234,9 @@ stackMQ.addEventListener('change',setMode);
 $('#dgClose').addEventListener('click',()=>{const h=$('#intro-title');
   $('#intro').scrollIntoView({behavior:reduceMQ.matches?'auto':'smooth',block:'start'});h.focus({preventScroll:true});});
 
-fetch('board.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(build).catch(err=>{
+// board.json carries digest.js's own ?v=, so a release bump also refreshes the board data
+const VER=document.currentScript?new URL(document.currentScript.src).search:'';
+fetch('board.json'+VER).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(build).catch(err=>{
   $('#dgStatus').textContent='Board data could not load. Serve the folder over http (file:// blocks fetch)';console.warn('board.json',err);});
 
 window.camera={goTo,panBy,get x(){return cam.x},get y(){return cam.y},get bounds(){return{W:cam.W,H:cam.H,vw:cam.vw,vh:cam.vh}},get active(){return cam.active}};
