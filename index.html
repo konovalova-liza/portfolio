@@ -222,15 +222,6 @@ header.top.dark .menu-btn{color:#fff}
 .soc>*{transition:transform .3s var(--ease-hover)}
 @media (hover:hover){.soc:hover>*{transform:scale(1.18)}}
 
-/* band */
-.band{display:flex;flex-direction:column;gap:.75rem;padding-block:2.5rem}
-@media (min-width:640px){.band{flex-direction:row;gap:1rem}}
-.band li{flex:1;--y:28px}
-/* principle strip: a sequence of steps, not controls (portfolio feedback 2026-12): no pill shape, no fill, no accent text */
-.bt{display:grid;place-items:center;height:6rem;border-block:1px solid var(--line);cursor:default}
-@media (min-width:640px){.bt{height:10rem}}
-.bt.d{color:var(--text-3)}.bt.d .ico{font-size:2.25rem}
-@media (min-width:640px){.bt.d .ico{font-size:3rem}}
 
 /* work */
 .sec{padding-block:2.5rem 5rem}
@@ -258,14 +249,15 @@ header.top.dark .menu-btn{color:#fff}
 
 /* other projects: small project card (DESIGN.md §4.15) */
 .op{margin-top:5rem}
-.op h3{margin-bottom:2rem;text-align:center}
+.op h3{margin-bottom:2rem}
+/* same grid as Selected work (.cards): one column, two from 768, edges line up with the case cards above */
 .pcards{display:grid;grid-template-columns:1fr;gap:1.5rem}
-@media (min-width:640px){.pcards{grid-template-columns:1fr 1fr}}
-/* two finished earlier cases (feedback 2026-12: unfinished "Soon" cards removed); back to 3 columns at 3+ cards */
-@media (min-width:1024px){.pcards{max-width:56rem;margin-inline:auto}}
+@media (min-width:768px){.pcards{grid-template-columns:1fr 1fr}}
 .pcards li{--y:24px}
 .pc{display:flex;flex-direction:column;height:100%;min-height:14rem;border-radius:var(--r-card-sm);background:var(--ink);padding:1.5rem;color:var(--on-ink);box-shadow:0 0 0 1px var(--line-on-ink);transition:transform var(--dur-surface) var(--ease-hover)}
-.pc p{margin-top:.5rem;color:var(--on-ink-2)}
+/* on the Selected work grid: same inner padding as .wc from 640, so titles and tags line up with the case cards above */
+@media (min-width:640px){.pc{padding:2rem}}
+.pc p{margin-top:.5rem;max-width:32rem;color:var(--on-ink-2)}
 .pc .tags{margin-top:auto;padding-top:1.25rem}
 .pc .tags span{border-color:var(--line-on-ink);color:var(--on-ink-2)}
 @media (hover:hover){.pc:not([aria-disabled]):hover{transform:translateY(-8px) scale(1.012)}}
@@ -550,14 +542,6 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
     </div>
   </section>
 
-  <section aria-label="Principle">
-    <ul class="shell band">
-      <li class="rv" style="--d:0ms"><div class="bt l t-h3">Research</div></li>
-      <li class="rv" style="--d:120ms"><div class="bt h t-h3">Design</div></li>
-      <li class="rv" style="--d:240ms"><div class="bt d"><svg class="ico"><use href="#i-r"/></svg></div></li>
-      <li class="rv" style="--d:360ms"><div class="bt g t-h3">Ship</div></li>
-    </ul>
-  </section>
 
   <section id="works">
     <div class="shell sec">

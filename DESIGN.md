@@ -481,7 +481,8 @@ Tokens refer to §2. Where a component's v0 values are unchanged, the section do
   - **Contrast** (worst photo pixel behind each glyph box, hero `.vig` composited; solid = on `--ink`). 1440: logo 18.7 / 19.8, nav (`.8` opacity) ≥10.8 / 12.6, chip time 11.1 / 15.8, chip date 6.9 / 9.4, chip label 6.3 / 8.4. 390: logo 16.5 / 19.8, burger icon 10.8 / 15.8. The chip label was `rgba(255,255,255,.5)`, 4.07:1 over the photo; the hero's own overlay (`.vig` top stop, `rgba(0,0,0,.28)`) reaches only 4.24–4.41 behind it, so the label is now `--on-ink-2`, the same as the case-page chip (no new colour).
 - **Items (2026-11-13):** Home · Work · About · Contact, on the homepage, every case page and the About page. Approach and Numbers are no longer nav items (their homepage sections stay). Home and Work scroll the homepage (`data-go` there; elsewhere Home links to the site root with no hash and Work to `#works`; a visit to `/#home` drops the hash on load, 2026-11-27); **About is a link to `about/`**; Contact opens the contact modal (§4.9), via `#contact` on the site root (`../#contact`, `../../#contact`) from other pages. All links are clean directory URLs (§4.21). On the homepage the About `a` takes the `.pnav` button styles.
 
-### 4.8 Band "Research / Design / → / Ship"
+### 4.8 Band "Research / Design / → / Ship" (removed 2026-12-17)
+**Removed from the homepage on 2026-12-17** (Liza, after portfolio feedback: it read as buttons and added nothing). The notes below are history only
 - **Status:** Placeholder words (D5). The first word changed from "I" to "Research" on 2026-11-04.
 - **Fills:**
 
