@@ -63,7 +63,7 @@
 .digest .dg-nav{position:absolute;top:var(--dg-bar-top);left:0;right:0;z-index:var(--z-raised);display:flex;justify-content:center;align-items:center;gap:var(--dg-bar-gap);padding-inline:max(1.25rem, env(safe-area-inset-left, 0px));pointer-events:none}
 .digest .dg-tabs{min-width:0;display:flex;gap:2px;padding:6px;overflow-x:auto;scrollbar-width:none;background:var(--dg-bar-bg);border-radius:var(--dg-bar-r);box-shadow:var(--dg-bar-shadow);pointer-events:auto}
 .digest .dg-tabs::-webkit-scrollbar{display:none}
-.digest .dg-tab{display:inline-flex;white-space:nowrap;border-radius:8px;padding:8px 16px;font-family:var(--font);font-size:.875rem;font-weight:500;line-height:1.25rem;color:var(--dg-bar-text)}
+.digest .dg-tab{position:relative;display:inline-flex;white-space:nowrap;border-radius:8px;padding:8px 16px;font-family:var(--font);font-size:.875rem;font-weight:500;line-height:1.25rem;color:var(--dg-bar-text)}
 .digest .dg-tab[aria-current]{background:var(--dg-bar-active);color:var(--on-ink)}
 .digest .dg-tab[aria-current]:focus-visible{outline:2px solid var(--on-ink);outline-offset:2px}
 .digest .dg-tab[aria-disabled="true"]{cursor:not-allowed;opacity:var(--dg-tab-off)}

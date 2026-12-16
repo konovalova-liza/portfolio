@@ -928,7 +928,7 @@ Values introduced by the Design Digest case page (`cases/design-digest/`, added 
 | `--dg-bar-gap` | `32px` | Bar → close ✕ |
 | `--dg-wwd-scale` / `--dg-wwd-lift` / `--dg-wwd-delay` | `.62` / `168px` / `60ms` | What We Do hover: image scale (origin top centre), title rise, description delay |
 | `--dg-lost-min` | `.12` | Share of the board viewport covered by content (pictures, text, controls) below which `.dg-reset` turns dark (`.is-lost`), so a visitor who drifted into empty canvas sees the way back. Added 2026-12-17 after portfolio feedback |
-| `--dg-tab-off` | `.45` | Opacity of the other digest tabs (`aria-disabled`, `cursor:not-allowed`, title and sr text "made by teammates, not part of this rebuild"). They looked clickable and read as broken navigation |
+| `--dg-tab-off` | `.45` | Opacity of the other digest tabs (`aria-disabled`, `cursor:not-allowed`, title and sr text "made by teammates, not part of this rebuild"). They looked clickable and read as broken navigation. Each `.dg-tab` is `position:relative` so its absolutely positioned `.sr` text stays inside the scrolling `.dg-tabs`; without it the hidden text escaped the scroller and widened the page to 684px at 390 (fixed 2026-12-17) |
 | `--dg-key-step` | `120px` | Arrow-key pan step while the board has focus |
 | `--dg-ref-opacity` | `.3` | Dev-only overlay of `assets/ref/board.png` (git-ignored), toggled with `G` on localhost / `file:` / `?dev` |
 | `--dg-font` | `"Shantell Sans", var(--font)` | Handwritten Digest text (quiz, hero title and subtitle; labels later). Never used in the portfolio shell |
