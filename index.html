@@ -226,13 +226,11 @@ header.top.dark .menu-btn{color:#fff}
 .band{display:flex;flex-direction:column;gap:.75rem;padding-block:2.5rem}
 @media (min-width:640px){.band{flex-direction:row;gap:1rem}}
 .band li{flex:1;--y:28px}
-.bt{display:grid;place-items:center;height:6rem;border-radius:9999px;cursor:default}
+/* principle strip: a sequence of steps, not controls (portfolio feedback 2026-12): no pill shape, no fill, no accent text */
+.bt{display:grid;place-items:center;height:6rem;border-block:1px solid var(--line);cursor:default}
 @media (min-width:640px){.bt{height:10rem}}
-.bt.l{background:var(--surface)}
-.bt.h{background:linear-gradient(135deg,var(--holo-1),var(--holo-2) 55%,var(--holo-3));color:#111}
-.bt.d{background:var(--ink);color:#fff}.bt.d .ico{font-size:2.25rem}
+.bt.d{color:var(--text-3)}.bt.d .ico{font-size:2.25rem}
 @media (min-width:640px){.bt.d .ico{font-size:3rem}}
-.bt.g{background:var(--surface-soft);color:var(--accent)}
 
 /* work */
 .sec{padding-block:2.5rem 5rem}
@@ -263,7 +261,8 @@ header.top.dark .menu-btn{color:#fff}
 .op h3{margin-bottom:2rem;text-align:center}
 .pcards{display:grid;grid-template-columns:1fr;gap:1.5rem}
 @media (min-width:640px){.pcards{grid-template-columns:1fr 1fr}}
-@media (min-width:1024px){.pcards{grid-template-columns:repeat(3,1fr)}}
+/* two finished earlier cases (feedback 2026-12: unfinished "Soon" cards removed); back to 3 columns at 3+ cards */
+@media (min-width:1024px){.pcards{max-width:56rem;margin-inline:auto}}
 .pcards li{--y:24px}
 .pc{display:flex;flex-direction:column;height:100%;min-height:14rem;border-radius:var(--r-card-sm);background:var(--ink);padding:1.5rem;color:var(--on-ink);box-shadow:0 0 0 1px var(--line-on-ink);transition:transform var(--dur-surface) var(--ease-hover)}
 .pc p{margin-top:.5rem;color:var(--on-ink-2)}
@@ -570,17 +569,17 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
         <li class="rv" style="--d:0ms"><a class="wc" href="cases/romper/" data-holo="lg">
           <div class="meta t-mono"><span>Idea management — Research</span><span class="badge"><svg class="ico"><use href="#i-ur"/></svg></span></div>
           <div class="mark"><span class="t-display">Romper</span></div>
-          <div class="bot"><h3 class="t-h4">Romper</h3><p class="t-body-sm">A team tool for choosing the strongest ideas through step-by-step selection, with admin and teammate roles</p><div class="tags t-body-sm"><span>User interviews</span><span>Idea testing</span><span>Product design</span></div></div>
+          <div class="bot"><h3 class="t-h4">Romper</h3><p class="t-body-sm">A team tool for choosing the strongest ideas through step-by-step selection, with admin and teammate roles</p><div class="tags t-body-sm"><span>User interviews</span><span>Dashboards</span><span>Product design</span></div></div>
         </a></li>
         <li class="rv" style="--d:90ms"><a class="wc" href="cases/gaapt/" data-holo="lg">
-          <div class="meta t-mono"><span>ERP — Financial reporting</span><span class="badge"><svg class="ico"><use href="#i-ur"/></svg></span></div>
+          <div class="meta t-mono"><span>Enterprise forecasting — Redesign</span><span class="badge"><svg class="ico"><use href="#i-ur"/></svg></span></div>
           <div class="mark"><span class="t-display">GAAPT</span></div>
-          <div class="bot"><h3 class="t-h4">GAAPT</h3><p class="t-body-sm">Chart and table views for P&amp;L, headcount and levels inside a large reporting suite</p><div class="tags t-body-sm"><span>Data visualisation</span><span>Tables</span><span>Design system</span></div></div>
+          <div class="bot"><h3 class="t-h4">GAAPT</h3><p class="t-body-sm">A forecasting platform rebuilt around how leaders read a forecast: countries in view, four focused tabs, tables by level</p><div class="tags t-body-sm"><span>Data visualisation</span><span>Tables</span><span>Discovery</span></div></div>
         </a></li>
         <li class="rv" style="--d:180ms"><a class="wc" href="cases/nxp/" data-holo="lg">
           <div class="meta t-mono"><span>Developer platform — Use-case catalog</span><span class="badge"><svg class="ico"><use href="#i-ur"/></svg></span></div>
           <div class="mark"><span class="t-display">NXP</span></div>
-          <div class="bot"><h3 class="t-h4">Next Experience Platform</h3><p class="t-body-sm">An AI-assisted catalog of ready-made industry use cases for developers</p><div class="tags t-body-sm"><span>Product design</span><span>Lean UX</span></div></div>
+          <div class="bot"><h3 class="t-h4">Next Experience Platform</h3><p class="t-body-sm">A catalog of ready-made industry use cases for developers, prototyped in three weeks</p><div class="tags t-body-sm"><span>Product design</span><span>Lean UX</span></div></div>
         </a></li>
         <li class="rv" style="--d:270ms"><a class="wc" href="cases/design-digest/" data-holo="lg">
           <div class="meta t-mono"><span>Interactive — Design engineering</span><span class="badge"><svg class="ico"><use href="#i-ur"/></svg></span></div>
@@ -589,18 +588,10 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
         </a></li>
       </ul>
       <div class="op">
-        <h3 class="t-h4 rv">Other projects</h3>
-        <aside class="wip rv" role="note" aria-label="Portfolio in progress">
-          <span class="eyebrow t-mono">In progress</span>
-          <p class="t-body-sm">Some of these projects are still being rebuilt as case studies and will be added very soon&nbsp;c:</p>
-        </aside>
+        <h3 class="t-h4 rv">Earlier work</h3>
         <ul class="pcards">
-        <li class="rv" style="--d:0ms"><a class="pc" href="cases/trashout/" data-holo="lg"><div class="pc-hd"><h4 class="t-h5">TrashOut</h4></div><p class="t-body-sm">Mobile app that helps people sort household waste, built on a full double-diamond process</p><div class="tags t-body-sm"><span>Mobile app</span></div></a></li>
-        <li class="rv" style="--d:80ms"><a class="pc" href="cases/recruiting-platform/" data-holo="lg"><div class="pc-hd"><h4 class="t-h5">Recruiting platform</h4></div><p class="t-body-sm">Hiring platform shaped by in-depth interviews and journey mapping, through to adaptive UI</p><div class="tags t-body-sm"><span>Research-led</span></div></a></li>
-        <li class="rv" style="--d:160ms"><a class="pc" role="link" aria-disabled="true"><div class="pc-hd"><h4 class="t-h5">TAX Pulse</h4><span class="pc-soon t-mono">Soon</span></div><p class="t-body-sm">Enterprise tax platform: dashboards, flows and a design system, taken through to client presentation</p><div class="tags t-body-sm"><span>Enterprise dashboard</span></div></a></li>
-        <li class="rv" style="--d:240ms"><a class="pc" role="link" aria-disabled="true"><div class="pc-hd"><h4 class="t-h5">DataOps Performance Suite</h4><span class="pc-soon t-mono">Soon</span></div><p class="t-body-sm">UX audit and dashboard redesign for a data operations suite, within tight system constraints</p><div class="tags t-body-sm"><span>Dashboard redesign</span></div></a></li>
-        <li class="rv" style="--d:320ms"><a class="pc" role="link" aria-disabled="true"><div class="pc-hd"><h4 class="t-h5">Cloud Spend Dashboard</h4><span class="pc-soon t-mono">Soon</span></div><p class="t-body-sm">Accessible redesign of a cloud cost dashboard, built within Power BI&#39;s limits</p><div class="tags t-body-sm"><span>Power BI</span></div></a></li>
-        <li class="rv" style="--d:400ms"><a class="pc" role="link" aria-disabled="true"><div class="pc-hd"><h4 class="t-h5">Appmatrix</h4><span class="pc-soon t-mono">Soon</span></div><p class="t-body-sm">Description TBD</p><div class="tags t-body-sm"><span>Tag</span></div></a> <!-- TBD: Appmatrix description and tag --></li>
+        <li class="rv" style="--d:0ms"><a class="pc" href="cases/trashout/" data-holo="lg"><div class="pc-hd"><h4 class="t-h5">TrashOut</h4></div><p class="t-body-sm">Mobile app that helps people sort household waste, built on a full double-diamond process</p><div class="tags t-body-sm"><span>Mobile app</span><span>2021</span></div></a></li>
+        <li class="rv" style="--d:80ms"><a class="pc" href="cases/recruiting-platform/" data-holo="lg"><div class="pc-hd"><h4 class="t-h5">Recruiting platform</h4></div><p class="t-body-sm">Hiring platform shaped by in-depth interviews and journey mapping, through to adaptive UI</p><div class="tags t-body-sm"><span>Research-led</span><span>2021</span></div></a></li>
         </ul>
       </div>
     </div>
@@ -613,7 +604,7 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
       <ul class="acc">
         <li class="rv" style="--d:0ms">
           <h3><button class="srow" id="sv1" aria-expanded="false" aria-controls="sv1-p" data-holo="md"><span class="ix t-label">01</span><span class="st t-h3">Product &amp; UX design</span><span class="ar" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></button></h3>
-          <div class="sp" id="sv1-p" role="region" aria-labelledby="sv1"><div><div class="spi"><p class="t-body">Research, flows and interfaces for complex products, from first interview to tested UI</p><a class="cl t-label" href="cases/romper/">Romper case study<svg class="ico" aria-hidden="true"><use href="#i-r"/></svg></a></div></div></div>
+          <div class="sp" id="sv1-p" role="region" aria-labelledby="sv1"><div><div class="spi"><p class="t-body">Research, flows and interfaces for complex products, from first interview to developer handoff</p><a class="cl t-label" href="cases/romper/">Romper case study<svg class="ico" aria-hidden="true"><use href="#i-r"/></svg></a></div></div></div>
         </li>
         <li class="rv" style="--d:80ms">
           <h3><button class="srow" id="sv2" aria-expanded="false" aria-controls="sv2-p" data-holo="md"><span class="ix t-label">02</span><span class="st t-h3">Data-heavy interfaces</span><span class="ar" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></button></h3>
@@ -621,7 +612,7 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
         </li>
         <li class="rv" style="--d:160ms">
           <h3><button class="srow" id="sv3" aria-expanded="false" aria-controls="sv3-p" data-holo="md"><span class="ix t-label">03</span><span class="st t-h3">Design systems</span><span class="ar" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></button></h3>
-          <div class="sp" id="sv3-p" role="region" aria-labelledby="sv3"><div><div class="spi"><p class="t-body">Components, tokens and rules that keep large products consistent</p><a class="cl t-label" href="cases/nxp/">Next Experience Platform case study<svg class="ico" aria-hidden="true"><use href="#i-r"/></svg></a></div></div></div>
+          <div class="sp" id="sv3-p" role="region" aria-labelledby="sv3"><div><div class="spi"><p class="t-body">Components, tokens and rules that keep large products consistent</p></div></div></div>
         </li>
         <li class="rv" style="--d:240ms">
           <h3><button class="srow" id="sv4" aria-expanded="false" aria-controls="sv4-p" data-holo="md"><span class="ix t-label">04</span><span class="st t-h3">Design engineering</span><span class="ar" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></button></h3>
@@ -637,7 +628,7 @@ form input:disabled,form textarea:disabled{opacity:.6;cursor:not-allowed}
         <span class="eyebrow t-mono light">By the numbers</span>
         <h2 class="t-h3 lines"><span class="ln"><span style="--d:120ms">Proof in the work,</span></span><span class="ln"><span style="--d:220ms">not the words</span></span></h2>
         <ul class="sg">
-          <li class="rv" style="--d:0ms"><div class="n t-stat" data-count="5" data-suf="+">0</div><p class="t-body-sm">Years in UI/UX design</p></li>
+          <li class="rv" style="--d:0ms"><div class="n t-stat" data-count="5" data-suf="+">0</div><p class="t-body-sm">Years in UX/UI design</p></li>
           <li class="rv" style="--d:90ms"><div class="n t-stat" data-count="10" data-suf="+">0</div><p class="t-body-sm">Products designed</p></li>
           <li class="rv" style="--d:180ms"><div class="n t-stat" data-count="20" data-suf="+">0</div><p class="t-body-sm">Usability tests run</p></li>
           <li class="rv" style="--d:270ms"><div class="n t-stat" data-count="4" data-suf="×">0</div><p class="t-body-sm">Faster concept to prototype</p></li>
