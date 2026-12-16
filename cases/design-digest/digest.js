@@ -22,6 +22,8 @@ function bezier(css){const [x1,y1,x2,y2]=css.match(/-?[\d.]+/g).map(Number);
 
 /* ---------- board ---------- */
 const cam={x:0,y:0,W:0,H:0,vw:0,vh:0,order:[],anim:0,active:false};
+// reload always starts at the top of the page with the camera at Start (feedback: no stuck position after refresh)
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 let ease=t=>t,dur=600,pad=48,padTop=88,step=120;
 
 function build(data){
@@ -149,11 +151,21 @@ if(DEV)document.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='g'||e.m
   if(!refImg.src)refImg.src='assets/ref/board.png';refImg.hidden=!refImg.hidden;});
 
 function readTokens(){ease=bezier(tok('--ease-spring')||'cubic-bezier(.22,1,.36,1)');dur=ms(tok('--dur-camera')||'600ms');
-  pad=parseFloat(tok('--dg-cam-pad'))||48;padTop=parseFloat(tok('--dg-cam-pad-top'))||88;step=parseFloat(tok('--dg-key-step'))||120;}
+  pad=parseFloat(tok('--dg-cam-pad'))||48;lostMin=parseFloat(tok('--dg-lost-min'))||.2;padTop=parseFloat(tok('--dg-cam-pad-top'))||88;step=parseFloat(tok('--dg-key-step'))||120;}
 function measure(){cam.vw=board.clientWidth;cam.vh=board.clientHeight;}
 // world smaller than the viewport on an axis → centre it; otherwise keep the view inside the world
 const clamp=(v,size,view)=>size<=view?(size-view)/2:Math.min(Math.max(v,0),size-view);
-function apply(){world.style.transform=`translate3d(${-cam.x}px,${-cam.y}px,0)`;}
+function apply(){world.style.transform=`translate3d(${-cam.x}px,${-cam.y}px,0)`;markLost();}
+// share of the viewport covered by section frames; below --dg-lost-min the Reset view button is highlighted
+const resetBtn=$('#dgReset');let lostMin=.2;
+// content rects in world px (pictures, text, controls), measured once per layout; section frames are mostly white space
+let content=null;const CONTENT='.dg-sec img,.dg-sec svg,.dg-sec h3,.dg-sec h4,.dg-sec p,.dg-sec li,.dg-sec button,.dg-sec fieldset,.dg-props img';
+function markLost(){if(!resetBtn||!cam.vw)return;let a=0;
+  if(!content){content=$$(CONTENT).map(rectOf).filter(r=>r.w&&r.h);}
+  for(const r of content){const ox=Math.min(r.x+r.w,cam.x+cam.vw)-Math.max(r.x,cam.x),oy=Math.min(r.y+r.h,cam.y+cam.vh)-Math.max(r.y,cam.y);if(ox>0&&oy>0)a+=ox*oy;}
+  resetBtn.classList.toggle('is-lost',a/(cam.vw*cam.vh)<lostMin);}
+// how far the camera can still move from here: >0 means there is room in that direction
+const room=(v,size,view,d)=>size<=view?0:d>0?(size-view)-v:v;
 function setCam(x,y){cam.x=clamp(x,cam.W,cam.vw);cam.y=clamp(y,cam.H,cam.vh);apply();}
 function stop(){if(cam.anim){cancelAnimationFrame(cam.anim);cam.anim=0;}}
 function panBy(dx,dy){stop();setCam(cam.x+dx,cam.y+dy);}
@@ -197,14 +209,21 @@ board.addEventListener('pointerleave',deactivate);
 board.addEventListener('focusout',e=>{if(!board.contains(e.relatedTarget))deactivate();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')deactivate();});
 board.addEventListener('wheel',e=>{if(!cam.active||e.ctrlKey||e.metaKey||!board.classList.contains('is-active'))return;
-  e.preventDefault();const k=e.deltaMode===1?16:e.deltaMode===2?cam.vh:1;panBy(e.deltaX*k,e.deltaY*k);},{passive:false});
+  const k=e.deltaMode===1?16:e.deltaMode===2?cam.vh:1,dx=e.deltaX*k,dy=e.deltaY*k;
+  // at the edge of the board the wheel goes back to the page, so the board can never trap the scroll
+  const vert=Math.abs(dy)>=Math.abs(dx);
+  if(vert?room(cam.y,cam.H,cam.vh,dy)<1:room(cam.x,cam.W,cam.vw,dx)<1){if(vert)deactivate();return;}
+  e.preventDefault();panBy(dx,dy);},{passive:false});
 let drag=null;
 // a press on the world focuses the board (for arrow keys), never a section, so focusin doesn't re-aim the camera mid-drag
 const CONTROLS='button,a,input,label,select,textarea';
 board.addEventListener('mousedown',e=>{if(e.target.closest(CONTROLS))return;e.preventDefault();board.focus({preventScroll:true});});
 board.addEventListener('pointerdown',e=>{if(!cam.active||e.button!==0||e.target.closest(CONTROLS))return;
-  stop();drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y};board.setPointerCapture(e.pointerId);board.classList.add('is-dragging');});
-board.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;setCam(drag.cx-(e.clientX-drag.x),drag.cy-(e.clientY-drag.y));});
+  stop();drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,over:0};board.setPointerCapture(e.pointerId);board.classList.add('is-dragging');});
+board.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+  const wantY=drag.cy-(e.clientY-drag.y);setCam(drag.cx-(e.clientX-drag.x),wantY);
+  // touch-action:none blocks native page scroll on the board: hand the part of a touch drag the camera can't take to the page
+  if(e.pointerType==='touch'){const over=wantY-cam.y-(drag.over||0);if(Math.abs(over)>0.5){scrollBy(0,over);drag.over=(drag.over||0)+over;}}});
 const endDrag=e=>{if(!drag||e.pointerId!==drag.id)return;drag=null;board.classList.remove('is-dragging');};
 board.addEventListener('pointerup',endDrag);board.addEventListener('pointercancel',endDrag);
 const KEYS={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
@@ -228,9 +247,10 @@ board.addEventListener('focusin',e=>{if(!cam.active||cam.anim||e.target===board|
   const r=e.target.getBoundingClientRect(),b=board.getBoundingClientRect();
   if(r.left<b.left||r.top<b.top||r.right>b.right||r.bottom>b.bottom){
     const s=e.target.closest('[data-section]');if(s)goTo(s.dataset.section,{focus:false,keep:e.target});}});
-new ResizeObserver(()=>{if(cam.active){measure();setCam(cam.x,cam.y);}}).observe(board);
+new ResizeObserver(()=>{content=null;if(cam.active){measure();setCam(cam.x,cam.y);}}).observe(board);
 stackMQ.addEventListener('change',setMode);
 
+if(resetBtn)resetBtn.addEventListener('click',()=>goTo(cam.order[0]));
 $('#dgClose').addEventListener('click',()=>{const h=$('#intro-title');
   $('#intro').scrollIntoView({behavior:reduceMQ.matches?'auto':'smooth',block:'start'});h.focus({preventScroll:true});});
 

@@ -927,6 +927,8 @@ Values introduced by the Design Digest case page (`cases/design-digest/`, added 
 | `--dg-bar-text` | `rgba(255,255,255,.7)` | Inactive tabs (`#ffffffb3`), 7.7:1 on the bar; `aria-disabled`, no hover |
 | `--dg-bar-gap` | `32px` | Bar → close ✕ |
 | `--dg-wwd-scale` / `--dg-wwd-lift` / `--dg-wwd-delay` | `.62` / `168px` / `60ms` | What We Do hover: image scale (origin top centre), title rise, description delay |
+| `--dg-lost-min` | `.12` | Share of the board viewport covered by content (pictures, text, controls) below which `.dg-reset` turns dark (`.is-lost`), so a visitor who drifted into empty canvas sees the way back. Added 2026-12-17 after portfolio feedback |
+| `--dg-tab-off` | `.45` | Opacity of the other digest tabs (`aria-disabled`, `cursor:not-allowed`, title and sr text "made by teammates, not part of this rebuild"). They looked clickable and read as broken navigation |
 | `--dg-key-step` | `120px` | Arrow-key pan step while the board has focus |
 | `--dg-ref-opacity` | `.3` | Dev-only overlay of `assets/ref/board.png` (git-ignored), toggled with `G` on localhost / `file:` / `?dev` |
 | `--dg-font` | `"Shantell Sans", var(--font)` | Handwritten Digest text (quiz, hero title and subtitle; labels later). Never used in the portfolio shell |
@@ -949,6 +951,8 @@ Values introduced by the Design Digest case page (`cases/design-digest/`, added 
 | `--dg-wag` / `--dg-wag-angle` | `1.6s` / `10deg` | Cat tail: one left-right loop, `--dg-ease-draw`, infinite |
 | `--dg-cat-peek` | `64px` | How far the cat sits below the card edge at rest; ears, eyes and nose stay visible |
 | `--dg-fs-h` / `--dg-fs-xl` / `--dg-fs-lg` / `--dg-fs-md` | `40` / `64` / `22` / `18px` | Board text: section headings / "That's all, folks" / card labels, group headings, recipe list / roles, notes, pill. Mobile: headings 28px, folks 40px |
+
+**Board navigation (2026-12-17, portfolio feedback).** The board must never trap the visitor. (1) Wheel: once the camera reaches the board edge in the wheel's direction, the event is not prevented, so the page scrolls on and the board deactivates. (2) Touch on tablets (≥768, `touch-action:none`): the part of a vertical drag the camera cannot take is passed to `scrollBy`, so a swipe at the top or bottom edge moves the page. (3) `Reset view` button, bottom right of the board, always visible on the desktop board, glides to Start. (4) `history.scrollRestoration='manual'`: a reload starts at the top of the page with the camera at Start
 
 **Font.** Shantell Sans (SIL OFL 1.1), self-hosted at `assets/fonts/shantell-sans-latin-wght.woff2` with `OFL.txt` beside it. One variable file, `wght 400–600`, latin subset, `font-display:swap`. Weights used: 400 (options, hero subtitle), 600 (quiz title, questions, score, hero title). Figma Hand, used in the Figma file, is free only inside Figma products and **not** licensed for web. Text inside the board uses **board px** fitted to `board.png`, not the §2.2 rem scale (rem grows with the viewport, the board doesn't): quiz title `24px`, questions and options `18px` (line `24px`); hero title `60px`, subtitle `30px`, both scaled with the section via `cqw` so the mobile stack keeps the layout. Score and "Try again" stay `.875rem`.
 

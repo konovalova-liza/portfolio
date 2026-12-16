@@ -77,12 +77,12 @@
     <nav class="dg-nav" aria-label="Digest issues">
       <ul class="dg-tabs">
         <li><a class="dg-tab" href="#digest" aria-current="page">DX: Enterprise</a></li>
-        <li><a class="dg-tab" aria-disabled="true" role="link">Projects</a></li>
-        <li><a class="dg-tab" aria-disabled="true" role="link">Cheers</a></li>
-        <li><a class="dg-tab" aria-disabled="true" role="link">Recommendations</a></li>
-        <li><a class="dg-tab" aria-disabled="true" role="link">Design Lab</a></li>
-        <li><a class="dg-tab" aria-disabled="true" role="link">Survey</a></li>
-        <li><a class="dg-tab" aria-disabled="true" role="link">Volunteering</a></li>
+        <li><a class="dg-tab" aria-disabled="true" role="link" title="Made by teammates, not part of this rebuild">Projects<span class="sr"> (made by teammates, not part of this rebuild)</span></a></li>
+        <li><a class="dg-tab" aria-disabled="true" role="link" title="Made by teammates, not part of this rebuild">Cheers<span class="sr"> (made by teammates, not part of this rebuild)</span></a></li>
+        <li><a class="dg-tab" aria-disabled="true" role="link" title="Made by teammates, not part of this rebuild">Recommendations<span class="sr"> (made by teammates, not part of this rebuild)</span></a></li>
+        <li><a class="dg-tab" aria-disabled="true" role="link" title="Made by teammates, not part of this rebuild">Design Lab<span class="sr"> (made by teammates, not part of this rebuild)</span></a></li>
+        <li><a class="dg-tab" aria-disabled="true" role="link" title="Made by teammates, not part of this rebuild">Survey<span class="sr"> (made by teammates, not part of this rebuild)</span></a></li>
+        <li><a class="dg-tab" aria-disabled="true" role="link" title="Made by teammates, not part of this rebuild">Volunteering<span class="sr"> (made by teammates, not part of this rebuild)</span></a></li>
       </ul>
       <button class="dg-close" id="dgClose" type="button" aria-label="Close Design Digest"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M4.6 4.2c6.4 6 12.6 12.4 18.8 19.4M23.2 4.6C16.8 10.4 10.8 16.8 4.4 23.6"/></svg></button>
     </nav>
@@ -93,6 +93,8 @@
     </div>
     <!-- wheel scrolls the page until the board is activated (DESIGN.md §5.7); keyboard users have the skip link, tabs and arrow keys -->
     <p class="dg-hint" aria-hidden="true">Click to explore · drag to move</p>
+    <!-- always reachable way back to the start of the board; highlighted when the view shows almost no content (§5.7) -->
+    <button class="dg-reset" id="dgReset" type="button">Reset view</button>
     <p class="sr" id="dgLive" role="status" aria-live="polite"></p>
 
     <!-- Hero: positions in hero px measured from assets/ref/board.png. Stickers sit at the default frame (square top-left minus the image's

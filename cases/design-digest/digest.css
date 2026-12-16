@@ -17,7 +17,9 @@
   --dg-bar-r:12px;
   --dg-bar-shadow:0 4px 16px rgba(0,0,0,.16),0 1px 3px rgba(0,0,0,.12);
   --dg-bar-top:16px;
-  --dg-bar-gap:32px;             /* bar → close ✕ */
+  --dg-bar-gap:32px;
+  --dg-lost-min:.12;             /* viewport share covered by content (pictures, text, controls) below which Reset view is highlighted */
+  --dg-tab-off:.45;              /* tabs of other issues: not part of the rebuild */             /* bar → close ✕ */
   --dg-wwd-scale:.62;            /* What We Do image on hover */
   --dg-wwd-lift:168px;           /* title rise on hover */
   --dg-wwd-delay:60ms;           /* description after the image */
@@ -64,7 +66,7 @@
 .digest .dg-tab{display:inline-flex;white-space:nowrap;border-radius:8px;padding:8px 16px;font-family:var(--font);font-size:.875rem;font-weight:500;line-height:1.25rem;color:var(--dg-bar-text)}
 .digest .dg-tab[aria-current]{background:var(--dg-bar-active);color:var(--on-ink)}
 .digest .dg-tab[aria-current]:focus-visible{outline:2px solid var(--on-ink);outline-offset:2px}
-.digest .dg-tab[aria-disabled="true"]{cursor:default}
+.digest .dg-tab[aria-disabled="true"]{cursor:not-allowed;opacity:var(--dg-tab-off)}
 .digest .dg-close{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:8px;background:var(--background);color:var(--text);pointer-events:auto;transition:transform var(--dur-micro) var(--ease-hover)}
 .digest .dg-close svg{width:28px;height:28px}
 @media (hover:hover){.digest .dg-close:hover{transform:rotate(-8deg) scale(1.06)}}
@@ -87,6 +89,14 @@
 .digest .dg-hint{position:absolute;left:50%;bottom:var(--dg-bar-top);z-index:var(--z-raised);transform:translateX(-50%);display:inline-flex;white-space:nowrap;
   border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--surface);padding:4px 12px;font-family:var(--dg-font);font-size:var(--dg-fs-md);line-height:26px;color:var(--text);
   pointer-events:none}
+
+/* Reset view (§5.7): bottom-right of the board, same pill look as the hint; .is-lost when the view is mostly empty */
+.digest .dg-reset{position:absolute;right:var(--dg-bar-top);bottom:var(--dg-bar-top);z-index:var(--z-raised);min-height:44px;
+  border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--surface);padding:4px 16px;font-family:var(--dg-font);font-size:var(--dg-fs-md);line-height:26px;color:var(--text);cursor:pointer;
+  transition:background-color var(--dur-micro) var(--ease-hover),color var(--dur-micro) var(--ease-hover)}
+.digest .dg-reset:focus-visible{outline:2px solid var(--ring-light);outline-offset:2px}
+.digest .dg-reset.is-lost{background:var(--dg-bar-bg);color:var(--on-ink);border-color:var(--dg-bar-bg)}
+@media (hover:hover){.digest .dg-reset:hover{background:var(--dg-paw-yellow)}.digest .dg-reset.is-lost:hover{background:var(--text)}}
 
 /* sections: Figma frames at board px; content is positioned per element (.dg-at) on desktop and flows on mobile */
 .digest .dg-sec{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);font-family:var(--dg-font);color:var(--text)}
@@ -249,7 +259,7 @@
   .digest .dg-board{overflow:visible;touch-action:auto;cursor:auto}
   .digest .dg-world{position:static;width:auto;height:auto;transform:none!important;display:flex;flex-direction:column;gap:3rem;padding:1.5rem max(1.25rem, env(safe-area-inset-left, 0px)) 3rem}
   .digest .dg-status{position:static}
-  .digest .dg-hint{display:none}
+  .digest .dg-hint,.digest .dg-reset{display:none}
   .digest :is(.dg-ref,.dg-trail,.dg-props){display:none}
   .digest .dg-sec{position:relative;left:auto;top:auto;width:100%;height:auto;display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem}
   .digest .dg-sec[data-section="hero"]{aspect-ratio:var(--aw) / var(--ah)}
