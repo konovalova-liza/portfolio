@@ -86,6 +86,8 @@ main.nxp{
 .nx-p-c1{grid-column:1}.nx-p-c2{grid-column:3}.nx-p-c3{grid-column:5}
 .nx-p-loop{display:flex;align-items:center;gap:.5rem}
 .nx-p-loop svg{width:1.25rem;height:1.25rem;flex:none;color:var(--nx-accent)}
+/* the loop label repeats every week, so it is shown once (week 1); weeks 2–3 keep the space for alignment (portfolio feedback 2026-12) */
+.nx-p-c2 .nx-p-loop,.nx-p-c3 .nx-p-loop{visibility:hidden}
 .nx-p-block{flex:1;padding:1.5rem}
 .nx-p-block ul{margin-top:1rem;display:grid;gap:.5rem;color:var(--nx-text)}
 /* a tick from each block down to the line */
